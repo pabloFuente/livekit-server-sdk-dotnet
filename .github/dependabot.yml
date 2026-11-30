@@ -73,3 +73,16 @@ updates:
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"
+  # The container images of the integration tests (test-images/Dockerfile, never built; the
+  # fixtures read it). livekit/livekit-server is not in it: the tests run :master and :latest on
+  # purpose. The LiveKit images move together
+  - package-ecosystem: "docker"
+    directory: "/test-images"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      livekit:
+        patterns:
+          - "livekit/*"

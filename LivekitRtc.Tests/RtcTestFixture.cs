@@ -4,6 +4,7 @@ using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
 using DotNet.Testcontainers.Networks;
 using Livekit.Server.Sdk.Dotnet;
+using LiveKit.TestSupport;
 
 namespace LiveKit.Rtc.Tests;
 
@@ -15,10 +16,12 @@ public class RtcTestFixture : IAsyncLifetime
     public const string API_KEY = "devkey";
     public const string API_SECRET = "secretsecretsecretsecretsecretsecretsecret";
 
+    // Floating on purpose, for early warning of server changes (ReliabilityServerFixture runs the
+    // same). The other images are pinned in test-images/Dockerfile, which Dependabot bumps
     private const string LIVEKIT_SERVER_IMAGE = "livekit/livekit-server:latest";
-    private const string REDIS_IMAGE = "redis:latest";
-    private const string CHROME_IMAGE = "selenium/standalone-chrome:latest";
-    private const string HTTP_SERVER_IMAGE = "nginx:alpine";
+    private static string REDIS_IMAGE => TestImages.Get("redis");
+    private static string CHROME_IMAGE => TestImages.Get("chrome");
+    private static string HTTP_SERVER_IMAGE => TestImages.Get("nginx");
 
     private INetwork? _network;
     private IContainer? _redisContainer;

@@ -295,8 +295,16 @@ Both test projects are xUnit on `net10.0`. Integration tests start real services
   does with encryption on (`Room.E2EEManager.GetFrameCryptors()`), or compare tone power in the
   frequency domain. `E2EETests` has both accepted styles; `E2EEOptionsMappingTests` only checks
   the `RoomOptions.ToProto()` mapping.
-- Images are mutable tags (`master`, `latest`), and so is `livekit-client@latest`; a sudden
-  failure may come from an upstream LiveKit change rather than from this repo.
+- Every image of both test projects except `livekit/livekit-server` is pinned to a version tag in
+  `test-images/Dockerfile` (never built), one `FROM <image> AS <stage>` line per image. The
+  fixtures read it through `TestImages.Get("<stage>")` (`test-images/TestImages.cs`, linked into
+  both projects, which copy the Dockerfile to their output), Dependabot's `docker` entry bumps it,
+  and the unit test `TestImagesTest` fails on a tag that is not a version. A new image goes there,
+  never in a fixture.
+- `livekit/livekit-server` floats on purpose: `master` for the API tests, which follow features
+  that livekit/protocol releases before a server release ships them, and `latest` for the RTC and
+  reliability tests, for early warning. So does `livekit-client@latest`. A sudden failure may come
+  from one of those upstream changes rather than from this repo.
 
 **Coverage**
 
@@ -618,7 +626,8 @@ two commits. As with `sync-protocol.yml`, a version whose branch exists is skipp
   (`The package ... is not compatible` in its log): that is why `CSharpier.MSBuild` was dropped.
   A `gomod` entry does the same for `tools/go.mod`: the Twirp
   plugin and its dependencies, all marked `// indirect` (as Go marks a tool's), hence its
-  `allow: all`. A `dotnet-sdk` entry moves the SDK in `global.json` within 10.0.
+  `allow: all`. A `dotnet-sdk` entry moves the SDK in `global.json` within 10.0, and a `docker`
+  entry bumps the test images of `test-images/Dockerfile`, the LiveKit ones in one pull request.
 - Workflows pin every action to a full commit SHA, never a tag or branch, with the release in a
   comment on the same line (`uses: actions/checkout@<40-char sha> # v4.4.0`). Dependabot's
   `github-actions` entry bumps both together. Pin a new action the same way: resolve the release

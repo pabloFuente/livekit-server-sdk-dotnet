@@ -21,4 +21,13 @@
   <ItemGroup>
     <ProjectReference Include="..\LivekitApi\LivekitApi.csproj" />
   </ItemGroup>
+  <!-- The container images of the integration tests (see test-images/Dockerfile) -->
+  <ItemGroup>
+    <Compile Include="../test-images/TestImages.cs" Link="TestImages.cs" />
+    <None
+      Include="../test-images/Dockerfile"
+      Link="test-images/Dockerfile"
+      CopyToOutputDirectory="PreserveNewest"
+    />
+  </ItemGroup>
 </Project>
