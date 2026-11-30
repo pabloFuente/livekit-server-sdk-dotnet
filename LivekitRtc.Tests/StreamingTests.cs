@@ -1396,19 +1396,19 @@ namespace LiveKit.Rtc.Tests
             var received = new TaskCompletionSource<string>(
                 TaskCreationOptions.RunContinuationsAsynchronously
             );
-            _receiverRoom!.RegisterTextStreamHandler(topic, (reader, identity) => _ = Task.Run(
-                    async () =>
+            _receiverRoom!.RegisterTextStreamHandler(topic, (reader, identity) =>
+                _ = Task.Run(async () =>
+                {
+                    try
                     {
-                        try
-                        {
-                            received.TrySetResult(await reader.ReadAllAsync());
-                        }
-                        catch (Exception ex)
-                        {
-                            received.TrySetException(ex);
-                        }
+                        received.TrySetResult(await reader.ReadAllAsync());
                     }
-                ));
+                    catch (Exception ex)
+                    {
+                        received.TrySetException(ex);
+                    }
+                })
+            );
 
             var response = Internal.FfiClient.Instance.SendRequest(
                 new Proto.FfiRequest
@@ -1446,19 +1446,19 @@ namespace LiveKit.Rtc.Tests
             var received = new TaskCompletionSource<byte[]>(
                 TaskCreationOptions.RunContinuationsAsynchronously
             );
-            _receiverRoom!.RegisterByteStreamHandler(topic, (reader, identity) => _ = Task.Run(
-                    async () =>
+            _receiverRoom!.RegisterByteStreamHandler(topic, (reader, identity) =>
+                _ = Task.Run(async () =>
+                {
+                    try
                     {
-                        try
-                        {
-                            received.TrySetResult(await reader.ReadAllAsync());
-                        }
-                        catch (Exception ex)
-                        {
-                            received.TrySetException(ex);
-                        }
+                        received.TrySetResult(await reader.ReadAllAsync());
                     }
-                ));
+                    catch (Exception ex)
+                    {
+                        received.TrySetException(ex);
+                    }
+                })
+            );
 
             var response = Internal.FfiClient.Instance.SendRequest(
                 new Proto.FfiRequest
@@ -1497,20 +1497,20 @@ namespace LiveKit.Rtc.Tests
             var outcome = new TaskCompletionSource<Exception?>(
                 TaskCreationOptions.RunContinuationsAsynchronously
             );
-            limitedRoom.RegisterTextStreamHandler("limited", (reader, identity) => _ = Task.Run(
-                    async () =>
+            limitedRoom.RegisterTextStreamHandler("limited", (reader, identity) =>
+                _ = Task.Run(async () =>
+                {
+                    try
                     {
-                        try
-                        {
-                            await reader.ReadAllAsync();
-                            outcome.TrySetResult(null);
-                        }
-                        catch (Exception ex)
-                        {
-                            outcome.TrySetResult(ex);
-                        }
+                        await reader.ReadAllAsync();
+                        outcome.TrySetResult(null);
                     }
-                ));
+                    catch (Exception ex)
+                    {
+                        outcome.TrySetResult(ex);
+                    }
+                })
+            );
             await limitedRoom.ConnectAsync(
                 _fixture.LiveKitUrl,
                 _fixture.CreateToken("limited-receiver", _senderRoom!.Name!),

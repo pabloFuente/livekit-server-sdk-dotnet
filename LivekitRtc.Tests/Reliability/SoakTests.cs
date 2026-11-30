@@ -289,11 +289,13 @@ public class SoakTests
                 break;
         }
         // Bounded too; the using declarations only cover a session that failed earlier
-        await StepAsync(identity, "dispose the audio track and source", () => Task.Run(() =>
+        await StepAsync(identity, "dispose the audio track and source", () =>
+            Task.Run(() =>
             {
                 audioTrack.Dispose();
                 audioSource.Dispose();
-            }));
+            })
+        );
         return packets;
     }
 }
