@@ -64,3 +64,17 @@ updates:
         update-types:
           - "minor"
           - "patch"
+  # The .NET SDK floor in global.json (rollForward: latestFeature), across every feature band of
+  # 10.0. The workflows install the newest 10.0.x anyway, but Dependabot's NuGet updater, and
+  # anyone building locally, need at least this version. Moving to the next major SDK is a
+  # decision of its own, not a bump
+  - package-ecosystem: "dotnet-sdk"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
