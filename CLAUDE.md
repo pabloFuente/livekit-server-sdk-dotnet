@@ -55,7 +55,12 @@ a public API change that breaks them. Build them explicitly after changing publi
   regenerates installs from it. Do not repeat the version number elsewhere. Another `protoc` can
   rewrite every generated file of both packages (3.21 reorders the options embedded in the
   serialized descriptors), so move its pin in a change of its own, never inside a sync. Dependabot
-  cannot read that file; nothing moves it automatically.
+  cannot read that file: `.github/workflows/sync-protoc.yml` moves it weekly, without Claude. It
+  takes the newest GA protobuf release at least 7 days old whose `Google.Protobuf` (`3.A.B` for
+  protoc `A.B`) is on nuget.org, runs `generate_proto.sh`, raises `Google.Protobuf` when it would
+  be older than protoc, builds, and opens a pull request from `sync-protoc/vX.Y` with two commits,
+  `Update protoc to vX.Y` and `Regenerate proto C# files`, and no changelog entry. A version whose
+  branch exists is skipped.
 - `.github/workflows/generated-code.yml` reruns `generate_proto.sh` on every pull request that
   touches a submodule, the script, `proto-tools.env`, `tools/go.mod` or `go.sum` (so every
   Dependabot bump of the plugin) or the generated files, and fails unless the committed code is

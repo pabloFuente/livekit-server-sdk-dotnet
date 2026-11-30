@@ -398,7 +398,7 @@ LIVEKIT_STRESS=extended dotnet test LivekitRtc.Tests --filter "Category=Reliabil
 Prerequisites:
 
 - [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), at least the version in [global.json](../global.json), which Dependabot keeps at the newest 10.0 release (Linux distribution packages, limited to the 10.0.1xx band, may be too old). The package itself targets `netstandard2.1`
-- [protoc](https://github.com/protocolbuffers/protobuf/releases/latest)
+- [protoc](https://github.com/protocolbuffers/protobuf/releases) at the version pinned in [proto-tools.env](../proto-tools.env): it reproduces the committed generated code, and `generate_proto.sh` refuses to run with another
 - [Rust](https://www.rust-lang.org/tools/install) (only if also building native libraries from source)
 
 ### 1. Get native FFI libraries
