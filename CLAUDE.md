@@ -155,18 +155,18 @@ dotnet pack -c Debug -p:IncludeSymbols=true -p:SymbolPackageFormat=snupkg   # ru
 
 Formatting:
 
-- CSharpier is pinned twice: in `.config/dotnet-tools.json` (the tool) and as the `CSharpier.MSBuild`
-  package (`Directory.Packages.props`) that `LivekitApi.csproj` references. Keep both at the same
-  version, or build-time and hook formatting disagree; Dependabot's `csharpier` group bumps them
-  in one pull request. Default settings (no `.csharpierrc`).
+- CSharpier is pinned once, as a tool in `.config/dotnet-tools.json`, which Dependabot bumps. Default
+  settings (no `.csharpierrc`).
   It also formats `.csproj` and `.xml` files, which is why csproj attributes are one per line. Do not
   reflow those by hand.
-- `LivekitApi.csproj` references `CSharpier.MSBuild`: a Debug build of that project reformats its
-  sources, and a Release build fails on unformatted ones (check mode). `LivekitRtc` has no such
-  hook.
-- The PR workflow (`dotnet.yml`, Debug) does not enforce formatting. The release workflow
-  (`publish.yml`, Release) fails on unformatted `LivekitApi` code through that check mode;
-  `LivekitRtc` is never checked. Always format before pushing.
+- `.csharpierignore` keeps out the two submodules and the generated code (`LivekitApi/proto/`,
+  `LivekitRtc/Proto/`), which `generated-code.yml` requires to match `generate_proto.sh` byte for
+  byte. A new generated path goes there too.
+- The `build` job of `dotnet.yml` runs `dotnet csharpier check .` on every pull request, so
+  unformatted code in either package fails the required check. No build formats or checks
+  anything (there is no `CSharpier.MSBuild`): format before pushing. A Dependabot bump of
+  `csharpier` that formats differently fails that check until its pull request also reformats
+  the repository.
 - A `PostToolUse` hook (`.claude/hooks/format-dotnet.sh`) runs CSharpier on every `.cs`/`.csproj`
   file changed with `Edit`/`Write`. Files changed through shell commands are not covered: format
   them yourself.
@@ -609,8 +609,10 @@ two commits. As with `sync-protocol.yml`, a version whose branch exists is skipp
   `PackageVersion` there instead. Tools run by scripts or workflows are pinned in
   `.config/dotnet-tools.json` and run through `dotnet tool restore`, never installed unpinned.
 - Dependabot updates both files weekly from a single `nuget` entry, one pull request per dependency
-  across all projects (`group-by: dependency-name`); the CSharpier tool and package, and the
-  Testcontainers packages, come grouped. A `gomod` entry does the same for `tools/go.mod`: the Twirp
+  across all projects (`group-by: dependency-name`); the Testcontainers packages come grouped. It
+  cannot bump a package that ships no asset for `netstandard2.0` in a project that targets it
+  (`The package ... is not compatible` in its log): that is why `CSharpier.MSBuild` was dropped.
+  A `gomod` entry does the same for `tools/go.mod`: the Twirp
   plugin and its dependencies, all marked `// indirect` (as Go marks a tool's), hence its
   `allow: all`.
 - Workflows pin every action to a full commit SHA, never a tag or branch, with the release in a
