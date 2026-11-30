@@ -133,9 +133,13 @@ tests and examples run on `net10.0`.
   period. `<inheritdoc/>` satisfies all of it. `.editorconfig` switches the checks off only for
   the generated protobuf files. The comments are what IntelliSense and the published API
   reference show, so write them for the user of the package, not for the maintainer.
-- The .NET 10 SDK is required: `global.json` pins it (`rollForward: latestFeature`) and both
-  workflows install `10.0.x`. The libraries still target .NET Standard, so the packages keep
-  working on older runtimes; only building, testing and the examples need .NET 10.
+- The .NET 10 SDK is required: `global.json` sets the minimum (`rollForward: latestFeature`) and
+  the workflows install the newest `10.0.x`. Dependabot (`dotnet-sdk` entry) keeps that minimum at
+  the newest 10.0 release of any feature band, so a local build needs an SDK at least as new;
+  Linux distribution packages ship only the 10.0.1xx band, so install it from Microsoft
+  (`dotnet-install.sh` or packages.microsoft.com). Moving to .NET 11 is manual. The libraries still
+  target .NET Standard, so the packages keep working on older runtimes; only building, testing and
+  the examples need .NET 10.
 
 ## Build, format, test
 
@@ -614,7 +618,7 @@ two commits. As with `sync-protocol.yml`, a version whose branch exists is skipp
   (`The package ... is not compatible` in its log): that is why `CSharpier.MSBuild` was dropped.
   A `gomod` entry does the same for `tools/go.mod`: the Twirp
   plugin and its dependencies, all marked `// indirect` (as Go marks a tool's), hence its
-  `allow: all`.
+  `allow: all`. A `dotnet-sdk` entry moves the SDK in `global.json` within 10.0.
 - Workflows pin every action to a full commit SHA, never a tag or branch, with the release in a
   comment on the same line (`uses: actions/checkout@<40-char sha> # v4.4.0`). Dependabot's
   `github-actions` entry bumps both together. Pin a new action the same way: resolve the release

@@ -516,7 +516,7 @@ git clone --recurse-submodules https://github.com/pabloFuente/livekit-server-sdk
 
 Pre-requisites:
 
-- [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (`global.json` pins it; the package itself targets `netstandard2.0`)
+- [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), at least the version in [global.json](../global.json), which Dependabot keeps at the newest 10.0 release (Linux distribution packages, limited to the 10.0.1xx band, may be too old). The package itself targets `netstandard2.0`
 - [protoc](https://github.com/protocolbuffers/protobuf/releases) at the version pinned in [proto-tools.env](../proto-tools.env): it reproduces the committed generated code, and `generate_proto.sh` refuses to run with another
 - [Go](https://go.dev/dl/), with which `generate_proto.sh` builds the Twirp code generator, [twirp-csharp](https://github.com/pabloFuente/twirp-csharp), at the version pinned in [tools/go.mod](../tools/go.mod)
 
