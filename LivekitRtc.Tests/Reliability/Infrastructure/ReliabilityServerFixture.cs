@@ -15,6 +15,7 @@ namespace LiveKit.Rtc.Tests.Reliability;
 /// </summary>
 public sealed class ReliabilityServerFixture : IAsyncLifetime
 {
+    // Floating on purpose, like RtcTestFixture's server: not in test-images/Dockerfile
     private const string Image = "livekit/livekit-server:latest";
 
     private IContainer? _server;

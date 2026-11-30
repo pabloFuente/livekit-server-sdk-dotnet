@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
+using LiveKit.TestSupport;
 using Newtonsoft.Json.Linq;
 
 namespace Livekit.Server.Sdk.Dotnet.Test;
@@ -24,12 +25,15 @@ public class ServiceClientFixture : IDisposable
     public const string TEST_API_KEY = "devkey";
     public const string TEST_API_SECRET = "secretsecretsecretsecretsecretsecretsecret";
 
+    // A branch, not a version, on purpose: these tests follow features that livekit/protocol
+    // releases before a server release ships them. The other images are pinned in
+    // test-images/Dockerfile, which Dependabot bumps
     private const string LIVEKIT_SERVER_IMAGE = "livekit/livekit-server:master";
-    private const string LIVEKIT_EGRESS_IMAGE = "livekit/egress:latest";
-    private const string LIVEKIT_INGRESS_IMAGE = "livekit/ingress:latest";
-    private const string LIVEKIT_SIP_IMAGE = "livekit/sip:latest";
-    private const string LIVEKIT_CLI_IMAGE = "livekit/livekit-cli:latest";
-    private const string REDIS_IMAGE = "redis:latest";
+    private static string LIVEKIT_EGRESS_IMAGE => TestImages.Get("egress");
+    private static string LIVEKIT_INGRESS_IMAGE => TestImages.Get("ingress");
+    private static string LIVEKIT_SIP_IMAGE => TestImages.Get("sip");
+    private static string LIVEKIT_CLI_IMAGE => TestImages.Get("livekit-cli");
+    private static string REDIS_IMAGE => TestImages.Get("redis");
 
     private string egressYaml =
         @"api_key: "
