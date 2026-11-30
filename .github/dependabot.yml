@@ -86,3 +86,10 @@ updates:
       livekit:
         patterns:
           - "livekit/*"
+  # livekit-client, which the browser pages of the RTC tests load (LivekitRtc.Tests/web-deps)
+  - package-ecosystem: "npm"
+    directory: "/LivekitRtc.Tests/web-deps"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7

@@ -85,13 +85,7 @@ public class VideoPublishTests : IAsyncLifetime
         Log("Tokens created");
 
         // Load the video receiver HTML in Chrome via the HTTP server
-        var receiverHtmlPath = Path.Combine(_fixture.WebFilesPath, "video-receiver.html");
-        Assert.True(
-            File.Exists(receiverHtmlPath),
-            $"Video receiver HTML not found at: {receiverHtmlPath}"
-        );
-
-        var receiverUrl = $"{_fixture.WebFilesInternalUrl}/video-receiver.html";
+        var receiverUrl = _fixture.PageUrl("video-receiver.html");
         Log($"Navigating Chrome to: {receiverUrl}");
         _driver!.Navigate().GoToUrl(receiverUrl);
         Log("Navigation complete, waiting for page load");

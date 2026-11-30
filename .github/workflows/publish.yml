@@ -128,6 +128,9 @@ jobs:
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: 10.0.x
+      # The livekit-client bundle of the RTC browser test pages, pinned in LivekitRtc.Tests/web-deps
+      - name: Install the test pages' livekit-client
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix LivekitRtc.Tests/web-deps
       - name: Run tests
         run: dotnet test -c Release
       # An RTC release also runs the extended reliability tier (long stress loops, server outages;
