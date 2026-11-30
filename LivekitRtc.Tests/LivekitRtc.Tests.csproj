@@ -36,4 +36,21 @@
       CopyToOutputDirectory="PreserveNewest"
     />
   </ItemGroup>
+  <!--
+    The livekit-client bundle of the browser pages, pinned in web-deps/package-lock.json and
+    installed by npm ci in web-deps. nginx serves it from the output as web/vendor/. Without it
+    the build still works (the native-only jobs do not install it), and RtcTestFixture.PageUrl
+    fails the browser tests with the command to run.
+  -->
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);web-deps/node_modules/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <None
+      Include="web-deps/node_modules/livekit-client/dist/livekit-client.umd.js"
+      Link="web/vendor/livekit-client.umd.js"
+      CopyToOutputDirectory="PreserveNewest"
+      Condition="Exists('web-deps/node_modules/livekit-client/dist/livekit-client.umd.js')"
+    />
+  </ItemGroup>
 </Project>

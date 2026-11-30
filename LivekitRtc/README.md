@@ -376,8 +376,10 @@ git clone --recurse-submodules https://github.com/pabloFuente/livekit-server-sdk
 ## Run tests
 
 All E2E tests automatically launch necessary services as Docker containers with [Testcontainers](https://testcontainers.com/).
+The browser tests load a `livekit-client` bundle pinned in [LivekitRtc.Tests/web-deps](../LivekitRtc.Tests/web-deps/package.json): install it once with npm (Node.js required) before building.
 
 ```bash
+npm ci --ignore-scripts --prefix LivekitRtc.Tests/web-deps
 dotnet test LivekitRtc.Tests
 ```
 

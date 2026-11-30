@@ -1,0 +1,8 @@
+{
+  "name": "livekit-rtc-tests-web-deps",
+  "private": true,
+  "description": "Pins the livekit-client bundle that the browser pages of LivekitRtc.Tests load. Bumped by Dependabot (npm entry).",
+  "dependencies": {
+    "livekit-client": "2.25.0"
+  }
+}

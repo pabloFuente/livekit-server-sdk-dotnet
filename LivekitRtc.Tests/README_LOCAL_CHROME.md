@@ -2,6 +2,8 @@
 
 The audio publish tests now support using either a containerized Chrome (default) or your local Chrome browser for debugging.
 
+Both need the `livekit-client` bundle that the pages load, pinned in `web-deps`: run `npm ci --ignore-scripts --prefix LivekitRtc.Tests/web-deps` once from the repository root before building.
+
 ## Environment Variable
 
 Set the `USE_LOCAL_CHROME` environment variable to `true` to use your local Chrome browser:

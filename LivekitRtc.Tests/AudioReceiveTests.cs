@@ -268,13 +268,7 @@ public class AudioReceiveTests : IAsyncLifetime
         Log($"Receiver connected to room: {receiverRoom.Name}");
 
         // Load the publisher HTML in Chrome
-        var publisherHtmlPath = Path.Combine(_fixture.WebFilesPath, "publisher.html");
-        Assert.True(
-            File.Exists(publisherHtmlPath),
-            $"Publisher HTML not found at: {publisherHtmlPath}"
-        );
-
-        var publisherUrl = $"{_fixture.WebFilesInternalUrl}/publisher.html";
+        var publisherUrl = _fixture.PageUrl("publisher.html");
         Log($"Navigating Chrome to: {publisherUrl}");
         _driver!.Navigate().GoToUrl(publisherUrl);
         await Task.Delay(3000);

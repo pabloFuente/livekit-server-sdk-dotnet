@@ -55,6 +55,25 @@ public class RtcTestFixture : IAsyncLifetime
     public string WebFilesInternalUrl { get; private set; } = string.Empty;
 
     /// <summary>
+    /// The URL from which the browser loads <paramref name="page"/> of LivekitRtc.Tests/web. Fails
+    /// the test when the page, or the livekit-client bundle the pages load (installed by npm from
+    /// LivekitRtc.Tests/web-deps), is not in the output.
+    /// </summary>
+    public string PageUrl(string page)
+    {
+        var pagePath = Path.Combine(WebFilesPath, page);
+        Assert.True(File.Exists(pagePath), $"Page not found at: {pagePath}");
+        var bundlePath = Path.Combine(WebFilesPath, "vendor", "livekit-client.umd.js");
+        Assert.True(
+            File.Exists(bundlePath),
+            $"The livekit-client bundle of the browser pages is not at {bundlePath}. Install it "
+                + "with 'npm ci --ignore-scripts --prefix LivekitRtc.Tests/web-deps' from the "
+                + "repository root, then rebuild LivekitRtc.Tests."
+        );
+        return $"{WebFilesInternalUrl}/{page}";
+    }
+
+    /// <summary>
     /// Whether to use a local Chrome instance instead of a Docker container.
     /// Controlled by the USE_LOCAL_CHROME environment variable.
     /// </summary>

@@ -85,13 +85,7 @@ public class AudioPublishTests : IAsyncLifetime
         Log("Tokens created");
 
         // Load the receiver HTML in Chrome via the HTTP server (accessible from container)
-        var receiverHtmlPath = Path.Combine(_fixture.WebFilesPath, "receiver.html");
-        Assert.True(
-            File.Exists(receiverHtmlPath),
-            $"Receiver HTML not found at: {receiverHtmlPath}"
-        );
-
-        var receiverUrl = $"{_fixture.WebFilesInternalUrl}/receiver.html";
+        var receiverUrl = _fixture.PageUrl("receiver.html");
         Log($"Navigating Chrome to: {receiverUrl}");
         _driver!.Navigate().GoToUrl(receiverUrl);
         Log("Navigation complete, waiting for page load");

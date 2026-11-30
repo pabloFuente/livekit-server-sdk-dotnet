@@ -78,8 +78,12 @@ jobs:
         with:
           go-version: stable
           cache: false
+      # The .NET tools, and the livekit-client bundle of the RTC browser test pages
+      # (LivekitRtc.Tests/web-deps), which the e2e classes the skill may run load
       - name: Install tools
-        run: dotnet tool restore
+        run: |
+          dotnet tool restore
+          npm ci --ignore-scripts --no-audit --no-fund --prefix LivekitRtc.Tests/web-deps
 
       # Done here because .claude/settings.json asks before download_ffi.sh, and nobody can answer
       # It checks each archive's SHA-256 digest and copies nothing unless all six match

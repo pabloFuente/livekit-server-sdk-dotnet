@@ -144,6 +144,7 @@ tests and examples run on `net10.0`.
 ## Build, format, test
 
 ```bash
+npm ci --ignore-scripts --prefix LivekitRtc.Tests/web-deps   # once, before building: livekit-client of the RTC browser tests
 dotnet build                                   # libraries + tests (not the examples)
 dotnet tool restore && dotnet csharpier format . # format; `dotnet csharpier check .` to verify
 dotnet test LivekitApi.Tests --filter "Category=Unit"         # no Docker
@@ -268,8 +269,14 @@ Both test projects are xUnit on `net10.0`. Integration tests start real services
   behavior. A leak or race test must be shown to fail without its fix.
 - `RtcTestFixture` starts, per fixture instance, a private network with redis,
   `livekit/livekit-server:latest`, nginx serving `LivekitRtc.Tests/web/*.html` and
-  `selenium/standalone-chrome`. The HTML pages load `livekit-client@latest` from unpkg, so the
-  browser tests need internet access. Test classes are spread over several xUnit collections and
+  `selenium/standalone-chrome`. The HTML pages load the `livekit-client` bundle pinned in
+  `LivekitRtc.Tests/web-deps` (`package.json` and lockfile, bumped by Dependabot's `npm` entry),
+  which the build copies to `web/vendor/` once `npm ci --ignore-scripts --prefix
+  LivekitRtc.Tests/web-deps` has installed it (Node and npm needed). Without it the build still
+  works, but `RtcTestFixture.PageUrl` fails the browser tests (`AudioPublishTests`,
+  `AudioReceiveTests`, `VideoPublishTests`) with that command; a new page is opened through
+  `PageUrl` too. The workflows that run those tests (`dotnet.yml` `build` and `rtc-linux-arm64`,
+  `publish.yml`, `sync-rust-sdks.yml`) install it first. Test classes are spread over several xUnit collections and
   `IClassFixture` usages, so a full run starts several of these stacks; always filter to the class
   or test you are working on.
 - `USE_LOCAL_CHROME=true` swaps the Chrome container for a local Chrome and ChromeDriver
@@ -303,8 +310,8 @@ Both test projects are xUnit on `net10.0`. Integration tests start real services
   never in a fixture.
 - `livekit/livekit-server` floats on purpose: `master` for the API tests, which follow features
   that livekit/protocol releases before a server release ships them, and `latest` for the RTC and
-  reliability tests, for early warning. So does `livekit-client@latest`. A sudden failure may come
-  from one of those upstream changes rather than from this repo.
+  reliability tests, for early warning. A sudden failure may come from one of those upstream
+  changes rather than from this repo.
 
 **Coverage**
 
@@ -342,7 +349,8 @@ Both test projects are xUnit on `net10.0`. Integration tests start real services
   Dependabot raises no alerts for actions pinned by SHA. The script, not the alerts page, decides.
 - The Twirp plugin pinned in `tools/go.mod` is a build-time tool, never shipped, and the script does
   not scan it: the dependency graph reads `go.mod` natively, so Dependabot (`gomod` entry) and
-  dependency review cover it.
+  dependency review cover it. The same goes for `LivekitRtc.Tests/web-deps/package-lock.json`, the
+  `livekit-client` of the browser test pages (`npm` entry).
 - The native scan uses `cargo tree -p livekit-ffi -e normal --target all`, not `Cargo.lock`: the
   workspace lockfile also lists crates of examples and tools that the library does not link.
 - Fix a finding by moving the version in `Directory.Packages.props` (a transitive package through
@@ -626,8 +634,9 @@ two commits. As with `sync-protocol.yml`, a version whose branch exists is skipp
   (`The package ... is not compatible` in its log): that is why `CSharpier.MSBuild` was dropped.
   A `gomod` entry does the same for `tools/go.mod`: the Twirp
   plugin and its dependencies, all marked `// indirect` (as Go marks a tool's), hence its
-  `allow: all`. A `dotnet-sdk` entry moves the SDK in `global.json` within 10.0, and a `docker`
-  entry bumps the test images of `test-images/Dockerfile`, the LiveKit ones in one pull request.
+  `allow: all`. A `dotnet-sdk` entry moves the SDK in `global.json` within 10.0, a `docker` entry
+  bumps the test images of `test-images/Dockerfile`, the LiveKit ones in one pull request, and an
+  `npm` entry bumps `livekit-client` in `LivekitRtc.Tests/web-deps`.
 - Workflows pin every action to a full commit SHA, never a tag or branch, with the release in a
   comment on the same line (`uses: actions/checkout@<40-char sha> # v4.4.0`). Dependabot's
   `github-actions` entry bumps both together. Pin a new action the same way: resolve the release
