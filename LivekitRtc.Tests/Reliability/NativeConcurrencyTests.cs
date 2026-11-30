@@ -101,27 +101,22 @@ public class NativeConcurrencyTests
         var samplesOut = 0L;
         var calls = StressLevel.Scale(400, 4000);
 
-        Parallel.For(
-            0,
-            calls,
-            new ParallelOptions { MaxDegreeOfParallelism = 8 },
-            i =>
+        Parallel.For(0, calls, new ParallelOptions { MaxDegreeOfParallelism = 8 }, i =>
+        {
+            try
             {
-                try
+                var frames = i % 10 == 9 ? resampler.Flush() : resampler.Push(input);
+                foreach (var frame in frames)
                 {
-                    var frames = i % 10 == 9 ? resampler.Flush() : resampler.Push(input);
-                    foreach (var frame in frames)
-                    {
-                        Assert.Equal(frame.SamplesPerChannel, frame.Data.Length);
-                        Interlocked.Add(ref samplesOut, frame.SamplesPerChannel);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    errors.Enqueue(ex);
+                    Assert.Equal(frame.SamplesPerChannel, frame.Data.Length);
+                    Interlocked.Add(ref samplesOut, frame.SamplesPerChannel);
                 }
             }
-        );
+            catch (Exception ex)
+            {
+                errors.Enqueue(ex);
+            }
+        });
 
         Assert.Empty(errors);
         Assert.True(samplesOut > 0);
@@ -141,26 +136,21 @@ public class NativeConcurrencyTests
         var pressure = StartGcPressure(stop.Token);
         try
         {
-            Parallel.For(
-                0,
-                iterations,
-                new ParallelOptions { MaxDegreeOfParallelism = 4 },
-                i =>
-                {
-                    // A fresh copy each time, so the source array is young and movable
-                    var copy = new VideoFrame(
-                        frame.Width,
-                        frame.Height,
-                        VideoBufferType.Rgba,
-                        (byte[])frame.DataBytes.Clone()
-                    );
-                    var converted = copy.Convert(VideoBufferType.I420).DataBytes;
-                    Assert.True(
-                        converted.AsSpan().SequenceEqual(reference),
-                        $"conversion {i} read other pixels than the frame's"
-                    );
-                }
-            );
+            Parallel.For(0, iterations, new ParallelOptions { MaxDegreeOfParallelism = 4 }, i =>
+            {
+                // A fresh copy each time, so the source array is young and movable
+                var copy = new VideoFrame(
+                    frame.Width,
+                    frame.Height,
+                    VideoBufferType.Rgba,
+                    (byte[])frame.DataBytes.Clone()
+                );
+                var converted = copy.Convert(VideoBufferType.I420).DataBytes;
+                Assert.True(
+                    converted.AsSpan().SequenceEqual(reference),
+                    $"conversion {i} read other pixels than the frame's"
+                );
+            });
         }
         finally
         {
@@ -196,21 +186,16 @@ public class NativeConcurrencyTests
         var pressure = StartGcPressure(stop.Token);
         try
         {
-            Parallel.For(
-                0,
-                iterations,
-                new ParallelOptions { MaxDegreeOfParallelism = 4 },
-                i =>
-                {
-                    var output = Resample(input);
-                    Assert.Equal(reference.Length, output.Length);
-                    var worst = output.Zip(reference, (a, b) => Math.Abs(a - b)).Max();
-                    Assert.True(
-                        worst <= Tolerance,
-                        $"resampling {i} differs by {worst} from the reference: it read other samples than the input's"
-                    );
-                }
-            );
+            Parallel.For(0, iterations, new ParallelOptions { MaxDegreeOfParallelism = 4 }, i =>
+            {
+                var output = Resample(input);
+                Assert.Equal(reference.Length, output.Length);
+                var worst = output.Zip(reference, (a, b) => Math.Abs(a - b)).Max();
+                Assert.True(
+                    worst <= Tolerance,
+                    $"resampling {i} differs by {worst} from the reference: it read other samples than the input's"
+                );
+            });
         }
         finally
         {
@@ -360,13 +345,12 @@ public class NativeConcurrencyTests
         using var audio = new AudioStream(audioTrack);
         using var video = new VideoStream(videoTrack);
 
-        var subscribers =
-            (
-                (Delegate?)
-                    typeof(FfiClient)
-                        .GetField("EventReceived", BindingFlags.NonPublic | BindingFlags.Instance)!
-                        .GetValue(FfiClient.Instance)
-            )?.GetInvocationList() ?? Array.Empty<Delegate>();
+        var subscribers = (
+            (Delegate?)
+                typeof(FfiClient)
+                    .GetField("EventReceived", BindingFlags.NonPublic | BindingFlags.Instance)!
+                    .GetValue(FfiClient.Instance)
+        )?.GetInvocationList() ?? Array.Empty<Delegate>();
         Assert.DoesNotContain(subscribers, d => d.Target == audio || d.Target == video);
     }
 

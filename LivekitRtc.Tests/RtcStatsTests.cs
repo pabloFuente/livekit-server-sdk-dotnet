@@ -130,9 +130,8 @@ namespace LiveKit.Rtc.Tests
             }
 
             Log($"Track stats: {string.Join(", ", stats.Select(s => s.StatsCase))}");
-            var outbound = Assert.Single(
-                stats,
-                s => s.StatsCase == Proto.RtcStats.StatsOneofCase.OutboundRtp
+            var outbound = Assert.Single(stats, s =>
+                s.StatsCase == Proto.RtcStats.StatsOneofCase.OutboundRtp
             );
             Assert.Equal("audio", outbound.OutboundRtp.Stream.Kind);
 

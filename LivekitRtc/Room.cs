@@ -2358,21 +2358,17 @@ namespace LiveKit.Rtc
                 return;
             }
 
-            var reader = new TextStreamReader(
-                info,
-                evt.ParticipantIdentity,
-                ended =>
+            var reader = new TextStreamReader(info, evt.ParticipantIdentity, ended =>
+            {
+                lock (_lock)
                 {
-                    lock (_lock)
-                    {
-                        if (
-                            _textStreamReaders.TryGetValue(ended.Info.StreamId, out var current)
-                            && current == ended
-                        )
-                            _textStreamReaders.Remove(ended.Info.StreamId);
-                    }
+                    if (
+                        _textStreamReaders.TryGetValue(ended.Info.StreamId, out var current)
+                        && current == ended
+                    )
+                        _textStreamReaders.Remove(ended.Info.StreamId);
                 }
-            );
+            });
             lock (_lock)
             {
                 _textStreamReaders[info.StreamId] = reader;
@@ -2403,21 +2399,17 @@ namespace LiveKit.Rtc
                 return;
             }
 
-            var reader = new ByteStreamReader(
-                info,
-                evt.ParticipantIdentity,
-                ended =>
+            var reader = new ByteStreamReader(info, evt.ParticipantIdentity, ended =>
+            {
+                lock (_lock)
                 {
-                    lock (_lock)
-                    {
-                        if (
-                            _byteStreamReaders.TryGetValue(ended.Info.StreamId, out var current)
-                            && current == ended
-                        )
-                            _byteStreamReaders.Remove(ended.Info.StreamId);
-                    }
+                    if (
+                        _byteStreamReaders.TryGetValue(ended.Info.StreamId, out var current)
+                        && current == ended
+                    )
+                        _byteStreamReaders.Remove(ended.Info.StreamId);
                 }
-            );
+            });
             lock (_lock)
             {
                 _byteStreamReaders[info.StreamId] = reader;

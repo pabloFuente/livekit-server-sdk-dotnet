@@ -118,22 +118,16 @@ public class RoomResourceLeakTests
             {
                 if (identity != "receiver")
                     return;
-                room.RegisterTextStreamHandler(
-                    "handled",
-                    (reader, _) =>
-                    {
-                        reader.ReadAllAsync().AsTask().GetAwaiter().GetResult();
-                        Interlocked.Increment(ref read);
-                    }
-                );
-                room.RegisterByteStreamHandler(
-                    "handled",
-                    (reader, _) =>
-                    {
-                        reader.ReadAllAsync().AsTask().GetAwaiter().GetResult();
-                        Interlocked.Increment(ref read);
-                    }
-                );
+                room.RegisterTextStreamHandler("handled", (reader, _) =>
+                {
+                    reader.ReadAllAsync().AsTask().GetAwaiter().GetResult();
+                    Interlocked.Increment(ref read);
+                });
+                room.RegisterByteStreamHandler("handled", (reader, _) =>
+                {
+                    reader.ReadAllAsync().AsTask().GetAwaiter().GetResult();
+                    Interlocked.Increment(ref read);
+                });
             }
         );
         var sender = group["sender"].LocalParticipant!;

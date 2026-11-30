@@ -976,13 +976,11 @@ public class E2EETests : IAsyncLifetime
         // encryption, and no frame cryptors are ever created -> these collections are empty.
         Assert.NotEmpty(publisherCryptors);
         Assert.NotEmpty(receiverCryptors);
-        Assert.All(
-            publisherCryptors,
-            cryptor => Assert.True(cryptor.Enabled, "publisher frame cryptor should be enabled")
+        Assert.All(publisherCryptors, cryptor =>
+            Assert.True(cryptor.Enabled, "publisher frame cryptor should be enabled")
         );
-        Assert.All(
-            receiverCryptors,
-            cryptor => Assert.True(cryptor.Enabled, "receiver frame cryptor should be enabled")
+        Assert.All(receiverCryptors, cryptor =>
+            Assert.True(cryptor.Enabled, "receiver frame cryptor should be enabled")
         );
         Log("✓ Enabled frame cryptors created on both ends — E2EE is actually applied");
 

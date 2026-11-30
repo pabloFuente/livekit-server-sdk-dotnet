@@ -721,9 +721,8 @@ public class ParticipantEventsTests
         try
         {
             var listenerArgs = await listenerTcs.Task.WaitAsync(TimeSpan.FromSeconds(20));
-            var speaker = Assert.Single(
-                listenerArgs.Speakers,
-                s => s.Identity == publisherIdentity
+            var speaker = Assert.Single(listenerArgs.Speakers, s =>
+                s.Identity == publisherIdentity
             );
             Assert.Same(listenerRoom.RemoteParticipants[publisherIdentity], speaker);
 

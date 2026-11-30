@@ -186,9 +186,8 @@ namespace Livekit.Server.Sdk.Dotnet.Test
             await ingress.ListIngress(new ListIngressRequest());
 
             var version = typeof(RoomServiceClient).Assembly.GetName().Version!.ToString(3);
-            Assert.All(
-                handler.Requests,
-                r => Assert.Equal($"MyApp/1.0 livekit-server-sdk-dotnet/{version}", r.UserAgent)
+            Assert.All(handler.Requests, r =>
+                Assert.Equal($"MyApp/1.0 livekit-server-sdk-dotnet/{version}", r.UserAgent)
             );
         }
 

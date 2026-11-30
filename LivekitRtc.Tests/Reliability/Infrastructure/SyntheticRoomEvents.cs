@@ -21,11 +21,11 @@ internal sealed class SyntheticRoomEvents
 
     public SyntheticRoomEvents(Room room)
     {
-        var field =
-            typeof(Room).GetField("_roomHandle", BindingFlags.NonPublic | BindingFlags.Instance)
-            ?? throw new InvalidOperationException("Room._roomHandle was renamed");
-        _roomHandle =
-            ((FfiHandle?)field.GetValue(room))?.HandleId
+        var field = typeof(Room).GetField(
+            "_roomHandle",
+            BindingFlags.NonPublic | BindingFlags.Instance
+        ) ?? throw new InvalidOperationException("Room._roomHandle was renamed");
+        _roomHandle = ((FfiHandle?)field.GetValue(room))?.HandleId
             ?? throw new InvalidOperationException("The room is not connected");
     }
 
@@ -67,11 +67,10 @@ internal sealed class SyntheticRoomEvents
     public static void DeliverFfiEvent(FfiEvent ffiEvent)
     {
         var data = ffiEvent.ToByteArray();
-        var callback =
-            typeof(FfiClient).GetMethod(
-                "OnFfiCallback",
-                BindingFlags.NonPublic | BindingFlags.Instance
-            ) ?? throw new InvalidOperationException("FfiClient.OnFfiCallback was renamed");
+        var callback = typeof(FfiClient).GetMethod(
+            "OnFfiCallback",
+            BindingFlags.NonPublic | BindingFlags.Instance
+        ) ?? throw new InvalidOperationException("FfiClient.OnFfiCallback was renamed");
         unsafe
         {
             fixed (byte* pointer = data)

@@ -411,14 +411,11 @@ public class CallbackConcurrencyTests
             }
         );
         var server = group["server"];
-        server.LocalParticipant!.RegisterRpcMethod(
-            "echo",
-            async data =>
-            {
-                await Task.Yield();
-                return $"{data.CallerIdentity}:{data.Payload}";
-            }
-        );
+        server.LocalParticipant!.RegisterRpcMethod("echo", async data =>
+        {
+            await Task.Yield();
+            return $"{data.CallerIdentity}:{data.Payload}";
+        });
 
         await group.SendSequenceAsync("caller-a", "server", 1);
         await inHandler.Task.Within(Settle, "the server's chain is blocked");

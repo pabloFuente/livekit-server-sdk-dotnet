@@ -121,9 +121,8 @@ namespace Livekit.Server.Sdk.Dotnet.Test
             var participants = await client.ListParticipants(
                 new ListParticipantsRequest { Room = TestConstants.ROOM_NAME }
             );
-            Assert.Contains(
-                participants.Participants,
-                p => p.Identity == TestConstants.PARTICIPANT_IDENTITY
+            Assert.Contains(participants.Participants, p =>
+                p.Identity == TestConstants.PARTICIPANT_IDENTITY
             );
             var request = new RoomParticipantIdentity
             {
@@ -134,9 +133,8 @@ namespace Livekit.Server.Sdk.Dotnet.Test
             participants = await client.ListParticipants(
                 new ListParticipantsRequest { Room = TestConstants.ROOM_NAME }
             );
-            Assert.DoesNotContain(
-                participants.Participants,
-                p => p.Identity == TestConstants.PARTICIPANT_IDENTITY
+            Assert.DoesNotContain(participants.Participants, p =>
+                p.Identity == TestConstants.PARTICIPANT_IDENTITY
             );
         }
 
@@ -361,9 +359,8 @@ namespace Livekit.Server.Sdk.Dotnet.Test
             var destParticipants = await client.ListParticipants(
                 new ListParticipantsRequest { Room = destRoom }
             );
-            Assert.DoesNotContain(
-                destParticipants.Participants,
-                p => p.Identity == participantIdentity
+            Assert.DoesNotContain(destParticipants.Participants, p =>
+                p.Identity == participantIdentity
             );
         }
 
@@ -404,9 +401,8 @@ namespace Livekit.Server.Sdk.Dotnet.Test
             var sourceParticipants = await client.ListParticipants(
                 new ListParticipantsRequest { Room = sourceRoom }
             );
-            Assert.DoesNotContain(
-                sourceParticipants.Participants,
-                p => p.Identity == participantIdentity
+            Assert.DoesNotContain(sourceParticipants.Participants, p =>
+                p.Identity == participantIdentity
             );
 
             // Check participant and track in destination room

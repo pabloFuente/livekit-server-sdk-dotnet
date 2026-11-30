@@ -224,14 +224,10 @@ namespace LiveKit.Rtc.Tests
             }
 
             // 2. Act: Bombard with callbacks from multiple threads
-            Parallel.For(
-                0,
-                count,
-                i =>
-                {
-                    SimulateNativeCallback(CreateMockEvent((ulong)i));
-                }
-            );
+            Parallel.For(0, count, i =>
+            {
+                SimulateNativeCallback(CreateMockEvent((ulong)i));
+            });
 
             // 3. Assert
             await Task.WhenAll(tasks);
@@ -311,15 +307,10 @@ namespace LiveKit.Rtc.Tests
             // Fire events as fast as possible from multiple threads
             await Task.Run(() =>
             {
-                Parallel.For(
-                    0,
-                    count,
-                    new ParallelOptions { MaxDegreeOfParallelism = 10 },
-                    i =>
-                    {
-                        SimulateNativeCallback(CreateMockEvent((ulong)i));
-                    }
-                );
+                Parallel.For(0, count, new ParallelOptions { MaxDegreeOfParallelism = 10 }, i =>
+                {
+                    SimulateNativeCallback(CreateMockEvent((ulong)i));
+                });
             });
 
             // All should complete
@@ -396,15 +387,11 @@ namespace LiveKit.Rtc.Tests
             // Task 2: Fire events rapidly
             var fireTask = Task.Run(() =>
             {
-                Parallel.For(
-                    0,
-                    eventCount,
-                    i =>
-                    {
-                        SimulateNativeCallback(CreateMockEvent((ulong)(20000 + i)));
-                        Thread.Sleep(1); // Small delay to spread events
-                    }
-                );
+                Parallel.For(0, eventCount, i =>
+                {
+                    SimulateNativeCallback(CreateMockEvent((ulong)(20000 + i)));
+                    Thread.Sleep(1); // Small delay to spread events
+                });
             });
 
             await Task.WhenAll(subscribeTask, fireTask);
@@ -614,15 +601,10 @@ namespace LiveKit.Rtc.Tests
             // Fire all events from multiple threads
             await Task.Run(() =>
             {
-                Parallel.For(
-                    0,
-                    count,
-                    new ParallelOptions { MaxDegreeOfParallelism = 8 },
-                    i =>
-                    {
-                        SimulateNativeCallback(CreateMockEvent((ulong)(70000 + i)));
-                    }
-                );
+                Parallel.For(0, count, new ParallelOptions { MaxDegreeOfParallelism = 8 }, i =>
+                {
+                    SimulateNativeCallback(CreateMockEvent((ulong)(70000 + i)));
+                });
             });
 
             await Task.WhenAll(tasks);

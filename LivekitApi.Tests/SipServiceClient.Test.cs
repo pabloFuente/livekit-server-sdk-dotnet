@@ -238,9 +238,8 @@ namespace Livekit.Server.Sdk.Dotnet.Test
                 new ListSIPDispatchRuleRequest { }
             );
             Assert.NotNull(allDispatchRules);
-            Assert.Contains(
-                allDispatchRules.Items,
-                r => r.SipDispatchRuleId == dispatchRule.SipDispatchRuleId
+            Assert.Contains(allDispatchRules.Items, r =>
+                r.SipDispatchRuleId == dispatchRule.SipDispatchRuleId
             );
             // Delete dispatch rule
             var deleteRequest = new DeleteSIPDispatchRuleRequest
@@ -251,9 +250,8 @@ namespace Livekit.Server.Sdk.Dotnet.Test
             allDispatchRules = await sipClient.ListSIPDispatchRule(
                 new ListSIPDispatchRuleRequest { }
             );
-            Assert.DoesNotContain(
-                allDispatchRules.Items,
-                r => r.SipDispatchRuleId == dispatchRule.SipDispatchRuleId
+            Assert.DoesNotContain(allDispatchRules.Items, r =>
+                r.SipDispatchRuleId == dispatchRule.SipDispatchRuleId
             );
         }
 

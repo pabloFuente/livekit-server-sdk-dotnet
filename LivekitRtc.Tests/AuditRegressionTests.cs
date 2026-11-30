@@ -187,13 +187,8 @@ public class AuditRegressionTests
                 + new string('b', 100)
                 + "日本語 ñ 🎉";
             var received = Tcs<string>();
-            receiver.RegisterTextStreamHandler(
-                "utf8",
-                (reader, identity) =>
-                    reader
-                        .ReadAllAsync()
-                        .AsTask()
-                        .ContinueWith(t => received.TrySetResult(t.Result))
+            receiver.RegisterTextStreamHandler("utf8", (reader, identity) =>
+                reader.ReadAllAsync().AsTask().ContinueWith(t => received.TrySetResult(t.Result))
             );
 
             var writer = await sender.LocalParticipant!.StreamTextAsync(topic: "utf8");
@@ -216,13 +211,8 @@ public class AuditRegressionTests
         using (receiver)
         {
             var received = Tcs<string>();
-            receiver.RegisterTextStreamHandler(
-                "dispose",
-                (reader, identity) =>
-                    reader
-                        .ReadAllAsync()
-                        .AsTask()
-                        .ContinueWith(t => received.TrySetResult(t.Result))
+            receiver.RegisterTextStreamHandler("dispose", (reader, identity) =>
+                reader.ReadAllAsync().AsTask().ContinueWith(t => received.TrySetResult(t.Result))
             );
 
             using (var writer = await sender.LocalParticipant!.StreamTextAsync(topic: "dispose"))
@@ -249,13 +239,11 @@ public class AuditRegressionTests
         using (receiver)
         {
             var outcome = Tcs<Exception?>();
-            receiver.RegisterTextStreamHandler(
-                "abandon",
-                (reader, identity) =>
-                    reader
-                        .ReadAllAsync()
-                        .AsTask()
-                        .ContinueWith(t => outcome.TrySetResult(t.Exception?.GetBaseException()))
+            receiver.RegisterTextStreamHandler("abandon", (reader, identity) =>
+                reader
+                    .ReadAllAsync()
+                    .AsTask()
+                    .ContinueWith(t => outcome.TrySetResult(t.Exception?.GetBaseException()))
             );
 
             var writer = await sender.LocalParticipant!.StreamTextAsync(topic: "abandon");
@@ -280,10 +268,8 @@ public class AuditRegressionTests
         using (receiver)
         {
             var received = Tcs<string>();
-            receiver.RegisterTextStreamHandler(
-                "blocking",
-                (reader, _) =>
-                    received.TrySetResult(reader.ReadAllAsync().AsTask().GetAwaiter().GetResult())
+            receiver.RegisterTextStreamHandler("blocking", (reader, _) =>
+                received.TrySetResult(reader.ReadAllAsync().AsTask().GetAwaiter().GetResult())
             );
 
             var writer = await sender.LocalParticipant!.StreamTextAsync(topic: "blocking");
@@ -371,23 +357,20 @@ public class AuditRegressionTests
         await subscribed.Task.WaitAsync(TimeSpan.FromSeconds(10));
         await Task.Delay(500);
 
-        var cryptor = Assert.Single(
-            publisherRoom.E2EEManager!.GetFrameCryptors(),
-            c => c.TrackSid == publication.Sid
+        var cryptor = Assert.Single(publisherRoom.E2EEManager!.GetFrameCryptors(), c =>
+            c.TrackSid == publication.Sid
         );
         Assert.True(cryptor.Enabled);
 
         cryptor.SetEnabled(false);
-        var disabled = Assert.Single(
-            publisherRoom.E2EEManager.GetFrameCryptors(),
-            c => c.TrackSid == publication.Sid
+        var disabled = Assert.Single(publisherRoom.E2EEManager.GetFrameCryptors(), c =>
+            c.TrackSid == publication.Sid
         );
         Assert.False(disabled.Enabled);
 
         cryptor.SetEnabled(true);
-        var reenabled = Assert.Single(
-            publisherRoom.E2EEManager.GetFrameCryptors(),
-            c => c.TrackSid == publication.Sid
+        var reenabled = Assert.Single(publisherRoom.E2EEManager.GetFrameCryptors(), c =>
+            c.TrackSid == publication.Sid
         );
         Assert.True(reenabled.Enabled);
 
