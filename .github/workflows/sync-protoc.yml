@@ -1,0 +1,127 @@
+# Opens a pull request that moves the protoc pin of proto-tools.env to the newest GA protobuf
+# release that is at least 7 days old (the cooldown of dependabot.yml), regenerates the code of
+# both packages with generate_proto.sh and raises Google.Protobuf in Directory.Packages.props when
+# it would be older than protoc. generated-code.yml and dotnet.yml check the pull request.
+# Dependabot cannot read proto-tools.env, and a protoc move must be a change of its own, never
+# part of a sync of livekit/protocol or rust-sdks. Plain shell: nothing here needs Claude.
+# A version that already has a sync-protoc/vX.Y branch is skipped: delete the branch to retry it.
+
+name: sync-protoc
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # weekly, on Mondays
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: sync-protoc
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.latest.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Find a protobuf release newer than the pin
+        id: latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current=$(grep -oP '^PROTOC_VERSION=\K.+' proto-tools.env)
+          cutoff=$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          # Not releases/latest: a backport release of an older series (v25.9, v29.6...) can be
+          # newer. GA tags only (vA.B or vA.B.C), published before the cutoff
+          version=$(gh api "repos/protocolbuffers/protobuf/releases?per_page=100" --jq '
+            .[] | select((.prerelease or .draft) | not) | select(.published_at < "'"$cutoff"'")
+            | .tag_name | select(test("^v[0-9]+\\.[0-9]+(\\.[0-9]+)?$")) | ltrimstr("v")' |
+            sort -V | tail -1)
+          echo "proto-tools.env pins $current, the newest GA release past the cooldown is ${version:-none}"
+          if [ -z "$version" ] || [ "$version" = "$current" ] ||
+             [ "$(printf '%s\n%s\n' "$current" "$version" | sort -V | tail -1)" != "$version" ]; then
+            exit 0
+          fi
+          # The matching runtime (protoc A.B is Google.Protobuf 3.A.B) must be on nuget.org, or the
+          # pull request cannot restore
+          if ! curl -fsS https://api.nuget.org/v3-flatcontainer/google.protobuf/index.json |
+               jq -e --arg v "3.$version" 'any(.versions[]; . == $v)' > /dev/null; then
+            echo "Google.Protobuf 3.$version is not on nuget.org yet"
+            exit 0
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/sync-protoc/v$version" --silent 2>/dev/null; then
+            echo "Branch sync-protoc/v$version exists: delete it to retry this version"
+            exit 0
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  sync:
+    needs: check
+    if: needs.check.outputs.version
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+      BRANCH: sync-protoc/v${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true # generate_proto.sh reads both protocol and rust-sdks
+          persist-credentials: false # the last step pushes with its own token
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Move the protoc pin
+        run: sed -i "s/^PROTOC_VERSION=.*/PROTOC_VERSION=$VERSION/" proto-tools.env
+      - uses: arduino/setup-protoc@c65c819552d16ad3c9b72d9dfd5ba5237b9c906b # v3.0.0
+        with:
+          version: ${{ env.VERSION }}
+          repo-token: ${{ github.token }}
+      # generate_proto.sh builds the Twirp plugin that tools/go.mod pins with Go
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+      - name: Regenerate
+        run: ./generate_proto.sh
+      - name: Keep Google.Protobuf at least as new as protoc
+        id: runtime
+        run: |
+          current=$(grep -oP '(?<=Include="Google.Protobuf" Version=")[^"]+' Directory.Packages.props)
+          wanted="3.$VERSION"
+          if [ "$(printf '%s\n%s\n' "$current" "$wanted" | sort -V | tail -1)" != "$current" ]; then
+            sed -i "s|Include=\"Google.Protobuf\" Version=\"[^\"]*\"|Include=\"Google.Protobuf\" Version=\"$wanted\"|" Directory.Packages.props
+            echo "moved=$current to $wanted" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build
+        run: dotnet build
+      - name: Commit and open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNTIME_MOVED: ${{ steps.runtime.outputs.moved }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY"
+          git switch -c "$BRANCH"
+          commit() { git add -A -- "${@:2}" && { git diff --cached --quiet || git commit -qm "$1"; }; }
+          commit "Update protoc to v$VERSION" proto-tools.env Directory.Packages.props
+          commit "Regenerate proto C# files" LivekitApi/proto LivekitRtc/Proto
+          git push origin "$BRANCH"
+          {
+            echo "Moves the protoc pin of \`proto-tools.env\` to [v$VERSION](https://github.com/protocolbuffers/protobuf/releases/tag/v$VERSION) and regenerates the code of both packages."
+            echo
+            if [ -n "$RUNTIME_MOVED" ]; then
+              echo "- \`Google.Protobuf\`: $RUNTIME_MOVED, a runtime dependency of both packages."
+            else
+              echo "- \`Google.Protobuf\` was already at least as new."
+            fi
+            echo "- Changelog entries, if any, are left to the maintainer."
+          } > "$RUNNER_TEMP/pr-body.md"
+          gh pr create --head "$BRANCH" --title "Update protoc to v$VERSION" --body-file "$RUNNER_TEMP/pr-body.md"
