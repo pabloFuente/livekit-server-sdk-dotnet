@@ -33,64 +33,58 @@ try
     Console.WriteLine($"  Local participant: {room.LocalParticipant?.Identity}\n");
 
     // Register RPC method handlers
-    room.LocalParticipant!.RegisterRpcMethod(
-        "greet",
-        (data) =>
+    room.LocalParticipant!.RegisterRpcMethod("greet", (data) =>
+    {
+        Console.WriteLine($"[RPC Received] 'greet' from {data.CallerIdentity}");
+        var response = $"Hello, {data.CallerIdentity}! I'm {room.LocalParticipant.Identity}";
+        Console.WriteLine($"[RPC Response] Sending: {response}");
+        return Task.FromResult(response);
+    });
+
+    room.LocalParticipant.RegisterRpcMethod("calculate", (data) =>
+    {
+        Console.WriteLine($"[RPC Received] 'calculate' from {data.CallerIdentity}");
+        Console.WriteLine($"  Payload: {data.Payload}");
+
+        try
         {
-            Console.WriteLine($"[RPC Received] 'greet' from {data.CallerIdentity}");
-            var response = $"Hello, {data.CallerIdentity}! I'm {room.LocalParticipant.Identity}";
-            Console.WriteLine($"[RPC Response] Sending: {response}");
-            return Task.FromResult(response);
-        }
-    );
+            var request = JsonSerializer.Deserialize<CalculateRequest>(data.Payload);
 
-    room.LocalParticipant.RegisterRpcMethod(
-        "calculate",
-        (data) =>
+            if (request == null)
+            {
+                Console.WriteLine($"[RPC Error] Invalid payload");
+                throw new RpcError(RpcErrorCode.ApplicationError, "Invalid payload");
+            }
+
+            double result = request.Operation switch
+            {
+                "add" => request.A + request.B,
+                "subtract" => request.A - request.B,
+                "multiply" => request.A * request.B,
+                "divide" => request.B != 0
+                    ? request.A / request.B
+                    : throw new RpcError(RpcErrorCode.ApplicationError, "Division by zero"),
+                _ => throw new RpcError(
+                    RpcErrorCode.UnsupportedMethod,
+                    $"Unknown operation: {request.Operation}"
+                ),
+            };
+
+            var response = new CalculateResponse { Result = result };
+            var responseJson = JsonSerializer.Serialize(response);
+            Console.WriteLine($"[RPC Response] Sending: {responseJson}");
+            return Task.FromResult(responseJson);
+        }
+        catch (RpcError)
         {
-            Console.WriteLine($"[RPC Received] 'calculate' from {data.CallerIdentity}");
-            Console.WriteLine($"  Payload: {data.Payload}");
-
-            try
-            {
-                var request = JsonSerializer.Deserialize<CalculateRequest>(data.Payload);
-
-                if (request == null)
-                {
-                    Console.WriteLine($"[RPC Error] Invalid payload");
-                    throw new RpcError(RpcErrorCode.ApplicationError, "Invalid payload");
-                }
-
-                double result = request.Operation switch
-                {
-                    "add" => request.A + request.B,
-                    "subtract" => request.A - request.B,
-                    "multiply" => request.A * request.B,
-                    "divide" => request.B != 0
-                        ? request.A / request.B
-                        : throw new RpcError(RpcErrorCode.ApplicationError, "Division by zero"),
-                    _ => throw new RpcError(
-                        RpcErrorCode.UnsupportedMethod,
-                        $"Unknown operation: {request.Operation}"
-                    ),
-                };
-
-                var response = new CalculateResponse { Result = result };
-                var responseJson = JsonSerializer.Serialize(response);
-                Console.WriteLine($"[RPC Response] Sending: {responseJson}");
-                return Task.FromResult(responseJson);
-            }
-            catch (RpcError)
-            {
-                throw;
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"[RPC Error] {ex.Message}");
-                throw new RpcError(RpcErrorCode.ApplicationError, ex.Message);
-            }
+            throw;
         }
-    );
+        catch (Exception ex)
+        {
+            Console.WriteLine($"[RPC Error] {ex.Message}");
+            throw new RpcError(RpcErrorCode.ApplicationError, ex.Message);
+        }
+    });
 
     Console.WriteLine("✓ Registered RPC methods: 'greet', 'calculate'\n");
 

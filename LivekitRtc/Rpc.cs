@@ -46,8 +46,8 @@ namespace LiveKit.Rtc
         )
         {
             RequestId = requestId ?? throw new ArgumentNullException(nameof(requestId));
-            CallerIdentity =
-                callerIdentity ?? throw new ArgumentNullException(nameof(callerIdentity));
+            CallerIdentity = callerIdentity
+                ?? throw new ArgumentNullException(nameof(callerIdentity));
             Payload = payload ?? string.Empty;
             ResponseTimeout = responseTimeout;
         }

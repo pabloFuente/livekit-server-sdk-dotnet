@@ -328,13 +328,11 @@ public class RemoteTrackEventOrderTests
 
         Assert.Empty(raised);
         Assert.True(WasReleased(strangerTrack), "the stranger's track handle was released");
-        Assert.Contains(
-            log.Problems(),
-            l => l.Contains("TrackSubscribed: Participant stranger not found")
+        Assert.Contains(log.Problems(), l =>
+            l.Contains("TrackSubscribed: Participant stranger not found")
         );
-        Assert.Contains(
-            log.Problems(),
-            l => l.Contains("TrackUnsubscribed: Participant stranger not found")
+        Assert.Contains(log.Problems(), l =>
+            l.Contains("TrackUnsubscribed: Participant stranger not found")
         );
     }
 

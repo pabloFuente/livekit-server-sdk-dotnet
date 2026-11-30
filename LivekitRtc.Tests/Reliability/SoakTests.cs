@@ -53,20 +53,17 @@ public class SoakTests
                 .GetOrAdd(parts[0], _ => new ConcurrentQueue<int>())
                 .Enqueue(int.Parse(parts[1]));
         };
-        observer.RegisterTextStreamHandler(
-            "soak",
-            (reader, _) =>
+        observer.RegisterTextStreamHandler("soak", (reader, _) =>
+        {
+            try
             {
-                try
-                {
-                    reader.ReadAllAsync().AsTask().GetAwaiter().GetResult();
-                }
-                catch (StreamException)
-                {
-                    // Expected when a session ends before its stream's trailer reached the observer
-                }
+                reader.ReadAllAsync().AsTask().GetAwaiter().GetResult();
             }
-        );
+            catch (StreamException)
+            {
+                // Expected when a session ends before its stream's trailer reached the observer
+            }
+        });
 
         int Received(string identity) => received.TryGetValue(identity, out var q) ? q.Count : 0;
         await RunSessionAsync(roomName, "warmup", new Random(0), observer, Received);
@@ -173,10 +170,8 @@ public class SoakTests
     )
     {
         Room room = null!;
-        await StepAsync(
-            identity,
-            "connect",
-            async () => room = await _server.ConnectAsync(identity, roomName)
+        await StepAsync(identity, "connect", async () =>
+            room = await _server.ConnectAsync(identity, roomName)
         );
         using var audioSource = new AudioSource(48000, 1);
         using var audioTrack = LocalAudioTrack.Create("soak-audio", audioSource);
@@ -193,21 +188,17 @@ public class SoakTests
             {
                 case 0:
                 case 1:
-                    await StepAsync(
-                        identity,
-                        "send 20 packets",
-                        async () =>
-                        {
-                            for (var i = 0; i < 20; i++, packets++)
-                                await local.PublishDataAsync(
-                                    Encoding.UTF8.GetBytes($"{identity}:{packets}"),
-                                    new DataPublishOptions
-                                    {
-                                        DestinationIdentities = new[] { "observer" },
-                                    }
-                                );
-                        }
-                    );
+                    await StepAsync(identity, "send 20 packets", async () =>
+                    {
+                        for (var i = 0; i < 20; i++, packets++)
+                            await local.PublishDataAsync(
+                                Encoding.UTF8.GetBytes($"{identity}:{packets}"),
+                                new DataPublishOptions
+                                {
+                                    DestinationIdentities = new[] { "observer" },
+                                }
+                            );
+                    });
                     // Delivered before the next step: data still in flight when the session
                     // reconnects or ends is the transport's business, not the SDK's
                     var expected = packets;
@@ -218,35 +209,25 @@ public class SoakTests
                     );
                     break;
                 case 2:
-                    await StepAsync(
-                        identity,
-                        "publish and unpublish video",
-                        async () =>
-                        {
-                            using var videoSource = new VideoSource(320, 240);
-                            using var videoTrack = LocalVideoTrack.Create(
-                                "soak-video",
-                                videoSource
-                            );
-                            videoSource.CaptureFrame(
-                                VideoFrame.Create(320, 240, Proto.VideoBufferType.I420)
-                            );
-                            var publication = await local.PublishTrackAsync(videoTrack);
-                            await local.UnpublishTrackAsync(publication.Sid);
-                        }
-                    );
+                    await StepAsync(identity, "publish and unpublish video", async () =>
+                    {
+                        using var videoSource = new VideoSource(320, 240);
+                        using var videoTrack = LocalVideoTrack.Create("soak-video", videoSource);
+                        videoSource.CaptureFrame(
+                            VideoFrame.Create(320, 240, Proto.VideoBufferType.I420)
+                        );
+                        var publication = await local.PublishTrackAsync(videoTrack);
+                        await local.UnpublishTrackAsync(publication.Sid);
+                    });
                     break;
                 case 3:
                     var length = random.Next(1, 40000);
-                    await StepAsync(
-                        identity,
-                        $"send a text stream of {length} chars",
-                        () =>
-                            local.SendTextAsync(
-                                new string('s', length),
-                                "soak",
-                                destinationIdentities: new[] { "observer" }
-                            )
+                    await StepAsync(identity, $"send a text stream of {length} chars", () =>
+                        local.SendTextAsync(
+                            new string('s', length),
+                            "soak",
+                            destinationIdentities: new[] { "observer" }
+                        )
                     );
                     break;
                 case 4:
@@ -255,10 +236,8 @@ public class SoakTests
                             ? Proto.SimulateScenarioKind.SimulateFullReconnect
                             : Proto.SimulateScenarioKind.SimulateSignalReconnect;
                     var before = Volatile.Read(ref reconnected);
-                    await StepAsync(
-                        identity,
-                        $"simulate {kind}",
-                        () => room.SimulateScenarioAsync(kind)
+                    await StepAsync(identity, $"simulate {kind}", () =>
+                        room.SimulateScenarioAsync(kind)
                     );
                     await Eventually.TrueAsync(
                         () => Volatile.Read(ref reconnected) > before,
@@ -273,15 +252,11 @@ public class SoakTests
                         .OfType<RemoteAudioTrack>()
                         .FirstOrDefault();
                     if (track != null)
-                        await StepAsync(
-                            identity,
-                            "read the remote audio",
-                            async () =>
-                            {
-                                await using var stream = AudioStream.FromTrack(track);
-                                await stream.ReadAsync();
-                            }
-                        );
+                        await StepAsync(identity, "read the remote audio", async () =>
+                        {
+                            await using var stream = AudioStream.FromTrack(track);
+                            await stream.ReadAsync();
+                        });
                     break;
             }
         }
@@ -294,44 +269,31 @@ public class SoakTests
                 break;
             case 1:
                 await StepAsync(identity, "DisconnectAsync", room.DisconnectAsync);
-                await StepAsync(
-                    identity,
-                    "Dispose after DisconnectAsync",
-                    () => Task.Run(room.Dispose)
+                await StepAsync(identity, "Dispose after DisconnectAsync", () =>
+                    Task.Run(room.Dispose)
                 );
                 break;
             default:
                 var gone = Eventually.Signal<bool>();
                 room.Disconnected += (_, _) => gone.TrySetResult(true);
-                await StepAsync(
-                    identity,
-                    "removed by the server",
-                    async () =>
-                    {
-                        await _server.RoomService.RemoveParticipant(
-                            new RoomParticipantIdentity { Room = roomName, Identity = identity }
-                        );
-                        await gone.Task;
-                    }
-                );
-                await StepAsync(
-                    identity,
-                    "Dispose after the removal",
-                    () => Task.Run(room.Dispose)
+                await StepAsync(identity, "removed by the server", async () =>
+                {
+                    await _server.RoomService.RemoveParticipant(
+                        new RoomParticipantIdentity { Room = roomName, Identity = identity }
+                    );
+                    await gone.Task;
+                });
+                await StepAsync(identity, "Dispose after the removal", () =>
+                    Task.Run(room.Dispose)
                 );
                 break;
         }
         // Bounded too; the using declarations only cover a session that failed earlier
-        await StepAsync(
-            identity,
-            "dispose the audio track and source",
-            () =>
-                Task.Run(() =>
-                {
-                    audioTrack.Dispose();
-                    audioSource.Dispose();
-                })
-        );
+        await StepAsync(identity, "dispose the audio track and source", () => Task.Run(() =>
+            {
+                audioTrack.Dispose();
+                audioSource.Dispose();
+            }));
         return packets;
     }
 }

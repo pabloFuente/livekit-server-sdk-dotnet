@@ -543,32 +543,29 @@ namespace LiveKit.Rtc.Tests
             var receivedData = new TaskCompletionSource<(string identity, string text)>();
             var handlerStarted = new TaskCompletionSource<bool>();
 
-            _receiverRoom!.RegisterTextStreamHandler(
-                "e2e-text",
-                (reader, identity) =>
+            _receiverRoom!.RegisterTextStreamHandler("e2e-text", (reader, identity) =>
+            {
+                _ = Task.Run(async () =>
                 {
-                    _ = Task.Run(async () =>
+                    try
                     {
-                        try
+                        handlerStarted.TrySetResult(true);
+                        var chunks = new List<string>();
+                        await foreach (var chunk in reader)
                         {
-                            handlerStarted.TrySetResult(true);
-                            var chunks = new List<string>();
-                            await foreach (var chunk in reader)
-                            {
-                                chunks.Add(chunk);
-                            }
-                            var fullText = string.Join("", chunks);
-                            receivedData.TrySetResult((identity, fullText));
+                            chunks.Add(chunk);
                         }
-                        catch (Exception ex)
-                        {
-                            Log($"Error in handler: {ex.Message}");
-                            handlerStarted.TrySetException(ex);
-                            receivedData.TrySetException(ex);
-                        }
-                    });
-                }
-            );
+                        var fullText = string.Join("", chunks);
+                        receivedData.TrySetResult((identity, fullText));
+                    }
+                    catch (Exception ex)
+                    {
+                        Log($"Error in handler: {ex.Message}");
+                        handlerStarted.TrySetException(ex);
+                        receivedData.TrySetException(ex);
+                    }
+                });
+            });
 
             // Delay to ensure handler is fully registered and stream infrastructure is ready
             await Task.Delay(500);
@@ -600,31 +597,28 @@ namespace LiveKit.Rtc.Tests
             var receivedData = new TaskCompletionSource<(string identity, byte[] data)>();
             var handlerStarted = new TaskCompletionSource<bool>();
 
-            _receiverRoom!.RegisterByteStreamHandler(
-                "e2e-bytes",
-                (reader, identity) =>
+            _receiverRoom!.RegisterByteStreamHandler("e2e-bytes", (reader, identity) =>
+            {
+                _ = Task.Run(async () =>
                 {
-                    _ = Task.Run(async () =>
+                    try
                     {
-                        try
+                        handlerStarted.TrySetResult(true);
+                        var chunks = new List<byte>();
+                        await foreach (var chunk in reader)
                         {
-                            handlerStarted.TrySetResult(true);
-                            var chunks = new List<byte>();
-                            await foreach (var chunk in reader)
-                            {
-                                chunks.AddRange(chunk.ToArray());
-                            }
-                            receivedData.TrySetResult((identity, chunks.ToArray()));
+                            chunks.AddRange(chunk.ToArray());
                         }
-                        catch (Exception ex)
-                        {
-                            Log($"Error in handler: {ex.Message}");
-                            handlerStarted.TrySetException(ex);
-                            receivedData.TrySetException(ex);
-                        }
-                    });
-                }
-            );
+                        receivedData.TrySetResult((identity, chunks.ToArray()));
+                    }
+                    catch (Exception ex)
+                    {
+                        Log($"Error in handler: {ex.Message}");
+                        handlerStarted.TrySetException(ex);
+                        receivedData.TrySetException(ex);
+                    }
+                });
+            });
 
             var testData = new byte[] { 0x01, 0x02, 0x03, 0x04, 0x05 };
             var writer = await _senderParticipant!.StreamBytesAsync("data.bin", topic: "e2e-bytes");
@@ -654,27 +648,24 @@ namespace LiveKit.Rtc.Tests
             var receivedData = new TaskCompletionSource<(string identity, string text)>();
             var handlerStarted = new TaskCompletionSource<bool>();
 
-            _receiverRoom!.RegisterTextStreamHandler(
-                "readall-test",
-                (reader, identity) =>
+            _receiverRoom!.RegisterTextStreamHandler("readall-test", (reader, identity) =>
+            {
+                _ = Task.Run(async () =>
                 {
-                    _ = Task.Run(async () =>
+                    try
                     {
-                        try
-                        {
-                            handlerStarted.TrySetResult(true);
-                            var fullText = await reader.ReadAllAsync();
-                            receivedData.TrySetResult((identity, fullText));
-                        }
-                        catch (Exception ex)
-                        {
-                            Log($"Error in handler: {ex.Message}");
-                            handlerStarted.TrySetException(ex);
-                            receivedData.TrySetException(ex);
-                        }
-                    });
-                }
-            );
+                        handlerStarted.TrySetResult(true);
+                        var fullText = await reader.ReadAllAsync();
+                        receivedData.TrySetResult((identity, fullText));
+                    }
+                    catch (Exception ex)
+                    {
+                        Log($"Error in handler: {ex.Message}");
+                        handlerStarted.TrySetException(ex);
+                        receivedData.TrySetException(ex);
+                    }
+                });
+            });
 
             // Small delay to ensure handler is registered before stream opens
             await Task.Delay(200);
@@ -707,29 +698,26 @@ namespace LiveKit.Rtc.Tests
             var completed = new TaskCompletionSource<bool>();
             var handlerStarted = new TaskCompletionSource<bool>();
 
-            _receiverRoom!.RegisterTextStreamHandler(
-                "multi-chunk",
-                (reader, identity) =>
+            _receiverRoom!.RegisterTextStreamHandler("multi-chunk", (reader, identity) =>
+            {
+                _ = Task.Run(async () =>
                 {
-                    _ = Task.Run(async () =>
+                    try
                     {
-                        try
+                        handlerStarted.TrySetResult(true);
+                        await foreach (var chunk in reader)
                         {
-                            handlerStarted.TrySetResult(true);
-                            await foreach (var chunk in reader)
-                            {
-                                receivedChunks.Add(chunk);
-                            }
-                            completed.TrySetResult(true);
+                            receivedChunks.Add(chunk);
                         }
-                        catch (Exception ex)
-                        {
-                            handlerStarted.TrySetException(ex);
-                            completed.TrySetException(ex);
-                        }
-                    });
-                }
-            );
+                        completed.TrySetResult(true);
+                    }
+                    catch (Exception ex)
+                    {
+                        handlerStarted.TrySetException(ex);
+                        completed.TrySetException(ex);
+                    }
+                });
+            });
 
             // Small delay to ensure handler is registered before stream opens
             await Task.Delay(200);
@@ -763,28 +751,25 @@ namespace LiveKit.Rtc.Tests
 
             var receivedData = new TaskCompletionSource<byte[]>();
 
-            _receiverRoom!.RegisterByteStreamHandler(
-                "large-bytes",
-                (reader, identity) =>
+            _receiverRoom!.RegisterByteStreamHandler("large-bytes", (reader, identity) =>
+            {
+                Task.Run(async () =>
                 {
-                    Task.Run(async () =>
+                    try
                     {
-                        try
+                        var chunks = new List<byte>();
+                        await foreach (var chunk in reader)
                         {
-                            var chunks = new List<byte>();
-                            await foreach (var chunk in reader)
-                            {
-                                chunks.AddRange(chunk.ToArray());
-                            }
-                            receivedData.TrySetResult(chunks.ToArray());
+                            chunks.AddRange(chunk.ToArray());
                         }
-                        catch (Exception ex)
-                        {
-                            receivedData.TrySetException(ex);
-                        }
-                    });
-                }
-            );
+                        receivedData.TrySetResult(chunks.ToArray());
+                    }
+                    catch (Exception ex)
+                    {
+                        receivedData.TrySetException(ex);
+                    }
+                });
+            });
 
             await Task.Delay(200);
 
@@ -852,13 +837,10 @@ namespace LiveKit.Rtc.Tests
 
             var handlerCalled = false;
 
-            _receiverRoom!.RegisterTextStreamHandler(
-                "unregister-test",
-                (reader, identity) =>
-                {
-                    handlerCalled = true;
-                }
-            );
+            _receiverRoom!.RegisterTextStreamHandler("unregister-test", (reader, identity) =>
+            {
+                handlerCalled = true;
+            });
 
             _receiverRoom!.UnregisterTextStreamHandler("unregister-test");
 
@@ -884,13 +866,10 @@ namespace LiveKit.Rtc.Tests
 
             var handlerCalled = false;
 
-            _receiverRoom!.RegisterByteStreamHandler(
-                "unregister-bytes",
-                (reader, identity) =>
-                {
-                    handlerCalled = true;
-                }
-            );
+            _receiverRoom!.RegisterByteStreamHandler("unregister-bytes", (reader, identity) =>
+            {
+                handlerCalled = true;
+            });
 
             _receiverRoom!.UnregisterByteStreamHandler("unregister-bytes");
 
@@ -921,39 +900,33 @@ namespace LiveKit.Rtc.Tests
             var handler1Started = new TaskCompletionSource<bool>();
             var handler2Started = new TaskCompletionSource<bool>();
 
-            _receiverRoom!.RegisterTextStreamHandler(
-                "topic1",
-                (reader, identity) =>
+            _receiverRoom!.RegisterTextStreamHandler("topic1", (reader, identity) =>
+            {
+                _ = Task.Run(async () =>
                 {
-                    _ = Task.Run(async () =>
+                    handler1Started.TrySetResult(true);
+                    var chunks = new List<string>();
+                    await foreach (var chunk in reader)
                     {
-                        handler1Started.TrySetResult(true);
-                        var chunks = new List<string>();
-                        await foreach (var chunk in reader)
-                        {
-                            chunks.Add(chunk);
-                        }
-                        topic1Data.TrySetResult(string.Join("", chunks));
-                    });
-                }
-            );
+                        chunks.Add(chunk);
+                    }
+                    topic1Data.TrySetResult(string.Join("", chunks));
+                });
+            });
 
-            _receiverRoom!.RegisterTextStreamHandler(
-                "topic2",
-                (reader, identity) =>
+            _receiverRoom!.RegisterTextStreamHandler("topic2", (reader, identity) =>
+            {
+                _ = Task.Run(async () =>
                 {
-                    _ = Task.Run(async () =>
+                    handler2Started.TrySetResult(true);
+                    var chunks = new List<string>();
+                    await foreach (var chunk in reader)
                     {
-                        handler2Started.TrySetResult(true);
-                        var chunks = new List<string>();
-                        await foreach (var chunk in reader)
-                        {
-                            chunks.Add(chunk);
-                        }
-                        topic2Data.TrySetResult(string.Join("", chunks));
-                    });
-                }
-            );
+                        chunks.Add(chunk);
+                    }
+                    topic2Data.TrySetResult(string.Join("", chunks));
+                });
+            });
 
             // Small delay to ensure handler is registered before stream opens
             await Task.Delay(200);
@@ -984,13 +957,10 @@ namespace LiveKit.Rtc.Tests
 
             var readerInfo = new TaskCompletionSource<TextStreamReader>();
 
-            _receiverRoom!.RegisterTextStreamHandler(
-                "metadata-test",
-                (reader, identity) =>
-                {
-                    readerInfo.TrySetResult(reader);
-                }
-            );
+            _receiverRoom!.RegisterTextStreamHandler("metadata-test", (reader, identity) =>
+            {
+                readerInfo.TrySetResult(reader);
+            });
 
             await Task.Delay(200);
 
@@ -1029,13 +999,10 @@ namespace LiveKit.Rtc.Tests
 
             var readerInfo = new TaskCompletionSource<ByteStreamReader>();
 
-            _receiverRoom!.RegisterByteStreamHandler(
-                "byte-metadata",
-                (reader, identity) =>
-                {
-                    readerInfo.TrySetResult(reader);
-                }
-            );
+            _receiverRoom!.RegisterByteStreamHandler("byte-metadata", (reader, identity) =>
+            {
+                readerInfo.TrySetResult(reader);
+            });
 
             await Task.Delay(200);
 
@@ -1063,12 +1030,9 @@ namespace LiveKit.Rtc.Tests
         {
             Log("Testing stream handler cleanup after disconnect");
 
-            _receiverRoom!.RegisterTextStreamHandler(
-                "cleanup-test",
-                (reader, identity) => {
-                    // Handler registered
-                }
-            );
+            _receiverRoom!.RegisterTextStreamHandler("cleanup-test", (reader, identity) => {
+                // Handler registered
+            });
 
             Assert.True(_receiverRoom!.IsConnected);
 
@@ -1108,22 +1072,19 @@ namespace LiveKit.Rtc.Tests
                 var tcs = new TaskCompletionSource<string>();
                 results[topic] = tcs;
 
-                _receiverRoom!.RegisterTextStreamHandler(
-                    topic,
-                    (reader, identity) =>
+                _receiverRoom!.RegisterTextStreamHandler(topic, (reader, identity) =>
+                {
+                    var currentTopic = topic;
+                    Task.Run(async () =>
                     {
-                        var currentTopic = topic;
-                        Task.Run(async () =>
+                        var chunks = new List<string>();
+                        await foreach (var chunk in reader)
                         {
-                            var chunks = new List<string>();
-                            await foreach (var chunk in reader)
-                            {
-                                chunks.Add(chunk);
-                            }
-                            results[currentTopic].TrySetResult(string.Join("", chunks));
-                        });
-                    }
-                );
+                            chunks.Add(chunk);
+                        }
+                        results[currentTopic].TrySetResult(string.Join("", chunks));
+                    });
+                });
             }
 
             await Task.Delay(200);
@@ -1208,27 +1169,24 @@ namespace LiveKit.Rtc.Tests
             var received = new TaskCompletionSource<List<string>>(
                 TaskCreationOptions.RunContinuationsAsynchronously
             );
-            _receiverRoom!.RegisterTextStreamHandler(
-                "chunked-text",
-                (reader, identity) =>
+            _receiverRoom!.RegisterTextStreamHandler("chunked-text", (reader, identity) =>
+            {
+                _ = Task.Run(async () =>
                 {
-                    _ = Task.Run(async () =>
+                    try
                     {
-                        try
-                        {
-                            var chunks = new List<string>();
-                            string? chunk;
-                            while ((chunk = await reader.ReadAsync()) != null)
-                                chunks.Add(chunk);
-                            received.TrySetResult(chunks);
-                        }
-                        catch (Exception ex)
-                        {
-                            received.TrySetException(ex);
-                        }
-                    });
-                }
-            );
+                        var chunks = new List<string>();
+                        string? chunk;
+                        while ((chunk = await reader.ReadAsync()) != null)
+                            chunks.Add(chunk);
+                        received.TrySetResult(chunks);
+                    }
+                    catch (Exception ex)
+                    {
+                        received.TrySetException(ex);
+                    }
+                });
+            });
 
             var writer = await _senderParticipant!.StreamTextAsync(topic: "chunked-text");
             await writer.WriteAsync("first ");
@@ -1248,27 +1206,24 @@ namespace LiveKit.Rtc.Tests
             var received = new TaskCompletionSource<List<byte[]>>(
                 TaskCreationOptions.RunContinuationsAsynchronously
             );
-            _receiverRoom!.RegisterByteStreamHandler(
-                "chunked-bytes",
-                (reader, identity) =>
+            _receiverRoom!.RegisterByteStreamHandler("chunked-bytes", (reader, identity) =>
+            {
+                _ = Task.Run(async () =>
                 {
-                    _ = Task.Run(async () =>
+                    try
                     {
-                        try
-                        {
-                            var chunks = new List<byte[]>();
-                            ReadOnlyMemory<byte>? chunk;
-                            while ((chunk = await reader.ReadAsync()) != null)
-                                chunks.Add(chunk.Value.ToArray());
-                            received.TrySetResult(chunks);
-                        }
-                        catch (Exception ex)
-                        {
-                            received.TrySetException(ex);
-                        }
-                    });
-                }
-            );
+                        var chunks = new List<byte[]>();
+                        ReadOnlyMemory<byte>? chunk;
+                        while ((chunk = await reader.ReadAsync()) != null)
+                            chunks.Add(chunk.Value.ToArray());
+                        received.TrySetResult(chunks);
+                    }
+                    catch (Exception ex)
+                    {
+                        received.TrySetException(ex);
+                    }
+                });
+            });
 
             var writer = await _senderParticipant!.StreamBytesAsync(
                 "chunks.bin",
@@ -1295,35 +1250,32 @@ namespace LiveKit.Rtc.Tests
             var afterDispose = new TaskCompletionSource<string?>(
                 TaskCreationOptions.RunContinuationsAsynchronously
             );
-            _receiverRoom!.RegisterTextStreamHandler(
-                "disposed-text",
-                (reader, identity) =>
+            _receiverRoom!.RegisterTextStreamHandler("disposed-text", (reader, identity) =>
+            {
+                _ = Task.Run(async () =>
                 {
-                    _ = Task.Run(async () =>
+                    try
                     {
-                        try
+                        firstChunk.TrySetResult(await reader.ReadAsync());
+                        if (disposeAsync)
                         {
-                            firstChunk.TrySetResult(await reader.ReadAsync());
-                            if (disposeAsync)
-                            {
-                                await reader.DisposeAsync();
-                                await reader.DisposeAsync();
-                            }
-                            else
-                            {
-                                reader.Dispose();
-                                reader.Dispose();
-                            }
-                            afterDispose.TrySetResult(await reader.ReadAsync());
+                            await reader.DisposeAsync();
+                            await reader.DisposeAsync();
                         }
-                        catch (Exception ex)
+                        else
                         {
-                            firstChunk.TrySetException(ex);
-                            afterDispose.TrySetException(ex);
+                            reader.Dispose();
+                            reader.Dispose();
                         }
-                    });
-                }
-            );
+                        afterDispose.TrySetResult(await reader.ReadAsync());
+                    }
+                    catch (Exception ex)
+                    {
+                        firstChunk.TrySetException(ex);
+                        afterDispose.TrySetException(ex);
+                    }
+                });
+            });
 
             var writer = await _senderParticipant!.StreamTextAsync(topic: "disposed-text");
             await writer.WriteAsync("kept");
@@ -1346,35 +1298,32 @@ namespace LiveKit.Rtc.Tests
             var afterDispose = new TaskCompletionSource<ReadOnlyMemory<byte>?>(
                 TaskCreationOptions.RunContinuationsAsynchronously
             );
-            _receiverRoom!.RegisterByteStreamHandler(
-                "disposed-bytes",
-                (reader, identity) =>
+            _receiverRoom!.RegisterByteStreamHandler("disposed-bytes", (reader, identity) =>
+            {
+                _ = Task.Run(async () =>
                 {
-                    _ = Task.Run(async () =>
+                    try
                     {
-                        try
+                        firstChunk.TrySetResult((await reader.ReadAsync())?.ToArray());
+                        if (disposeAsync)
                         {
-                            firstChunk.TrySetResult((await reader.ReadAsync())?.ToArray());
-                            if (disposeAsync)
-                            {
-                                await reader.DisposeAsync();
-                                await reader.DisposeAsync();
-                            }
-                            else
-                            {
-                                reader.Dispose();
-                                reader.Dispose();
-                            }
-                            afterDispose.TrySetResult(await reader.ReadAsync());
+                            await reader.DisposeAsync();
+                            await reader.DisposeAsync();
                         }
-                        catch (Exception ex)
+                        else
                         {
-                            firstChunk.TrySetException(ex);
-                            afterDispose.TrySetException(ex);
+                            reader.Dispose();
+                            reader.Dispose();
                         }
-                    });
-                }
-            );
+                        afterDispose.TrySetResult(await reader.ReadAsync());
+                    }
+                    catch (Exception ex)
+                    {
+                        firstChunk.TrySetException(ex);
+                        afterDispose.TrySetException(ex);
+                    }
+                });
+            });
 
             var writer = await _senderParticipant!.StreamBytesAsync(
                 "disposed.bin",
@@ -1395,23 +1344,20 @@ namespace LiveKit.Rtc.Tests
             var received = new TaskCompletionSource<byte[]>(
                 TaskCreationOptions.RunContinuationsAsynchronously
             );
-            _receiverRoom!.RegisterByteStreamHandler(
-                "disposed-writer",
-                (reader, identity) =>
+            _receiverRoom!.RegisterByteStreamHandler("disposed-writer", (reader, identity) =>
+            {
+                _ = Task.Run(async () =>
                 {
-                    _ = Task.Run(async () =>
+                    try
                     {
-                        try
-                        {
-                            received.TrySetResult(await reader.ReadAllAsync());
-                        }
-                        catch (Exception ex)
-                        {
-                            received.TrySetException(ex);
-                        }
-                    });
-                }
-            );
+                        received.TrySetResult(await reader.ReadAllAsync());
+                    }
+                    catch (Exception ex)
+                    {
+                        received.TrySetException(ex);
+                    }
+                });
+            });
 
             var writer = await _senderParticipant!.StreamBytesAsync(
                 "unclosed.bin",
@@ -1450,10 +1396,8 @@ namespace LiveKit.Rtc.Tests
             var received = new TaskCompletionSource<string>(
                 TaskCreationOptions.RunContinuationsAsynchronously
             );
-            _receiverRoom!.RegisterTextStreamHandler(
-                topic,
-                (reader, identity) =>
-                    _ = Task.Run(async () =>
+            _receiverRoom!.RegisterTextStreamHandler(topic, (reader, identity) => _ = Task.Run(
+                    async () =>
                     {
                         try
                         {
@@ -1463,8 +1407,8 @@ namespace LiveKit.Rtc.Tests
                         {
                             received.TrySetException(ex);
                         }
-                    })
-            );
+                    }
+                ));
 
             var response = Internal.FfiClient.Instance.SendRequest(
                 new Proto.FfiRequest
@@ -1502,10 +1446,8 @@ namespace LiveKit.Rtc.Tests
             var received = new TaskCompletionSource<byte[]>(
                 TaskCreationOptions.RunContinuationsAsynchronously
             );
-            _receiverRoom!.RegisterByteStreamHandler(
-                topic,
-                (reader, identity) =>
-                    _ = Task.Run(async () =>
+            _receiverRoom!.RegisterByteStreamHandler(topic, (reader, identity) => _ = Task.Run(
+                    async () =>
                     {
                         try
                         {
@@ -1515,8 +1457,8 @@ namespace LiveKit.Rtc.Tests
                         {
                             received.TrySetException(ex);
                         }
-                    })
-            );
+                    }
+                ));
 
             var response = Internal.FfiClient.Instance.SendRequest(
                 new Proto.FfiRequest
@@ -1555,10 +1497,8 @@ namespace LiveKit.Rtc.Tests
             var outcome = new TaskCompletionSource<Exception?>(
                 TaskCreationOptions.RunContinuationsAsynchronously
             );
-            limitedRoom.RegisterTextStreamHandler(
-                "limited",
-                (reader, identity) =>
-                    _ = Task.Run(async () =>
+            limitedRoom.RegisterTextStreamHandler("limited", (reader, identity) => _ = Task.Run(
+                    async () =>
                     {
                         try
                         {
@@ -1569,8 +1509,8 @@ namespace LiveKit.Rtc.Tests
                         {
                             outcome.TrySetResult(ex);
                         }
-                    })
-            );
+                    }
+                ));
             await limitedRoom.ConnectAsync(
                 _fixture.LiveKitUrl,
                 _fixture.CreateToken("limited-receiver", _senderRoom!.Name!),

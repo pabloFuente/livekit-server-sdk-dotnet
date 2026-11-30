@@ -85,14 +85,11 @@ namespace LiveKit.Rtc.Tests
             Log("Testing basic RPC call with echo method");
 
             // Register echo method on responder
-            _responderParticipant!.RegisterRpcMethod(
-                "echo",
-                (data) =>
-                {
-                    Log($"Echo handler received: {data.Payload} from {data.CallerIdentity}");
-                    return Task.FromResult(data.Payload);
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("echo", (data) =>
+            {
+                Log($"Echo handler received: {data.Payload} from {data.CallerIdentity}");
+                return Task.FromResult(data.Payload);
+            });
 
             // Call the method from caller
             var response = await _callerParticipant!.PerformRpcAsync(
@@ -112,16 +109,11 @@ namespace LiveKit.Rtc.Tests
             Log("Testing RPC call with complex JSON payload");
 
             // Register handler that processes JSON
-            _responderParticipant!.RegisterRpcMethod(
-                "greet",
-                (data) =>
-                {
-                    Log($"Greet handler called by {data.CallerIdentity}");
-                    return Task.FromResult(
-                        $"Hello, {data.CallerIdentity}! You sent: {data.Payload}"
-                    );
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("greet", (data) =>
+            {
+                Log($"Greet handler called by {data.CallerIdentity}");
+                return Task.FromResult($"Hello, {data.CallerIdentity}! You sent: {data.Payload}");
+            });
 
             var payload = "{\"name\":\"Alice\",\"age\":30}";
             var response = await _callerParticipant!.PerformRpcAsync(
@@ -141,14 +133,11 @@ namespace LiveKit.Rtc.Tests
         {
             Log("Testing RPC call with empty payload");
 
-            _responderParticipant!.RegisterRpcMethod(
-                "ping",
-                (data) =>
-                {
-                    Log($"Ping handler called");
-                    return Task.FromResult("pong");
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("ping", (data) =>
+            {
+                Log($"Ping handler called");
+                return Task.FromResult("pong");
+            });
 
             var response = await _callerParticipant!.PerformRpcAsync(
                 _responderIdentity,
@@ -167,15 +156,12 @@ namespace LiveKit.Rtc.Tests
             Log("Testing multiple sequential RPC calls");
 
             var callCount = 0;
-            _responderParticipant!.RegisterRpcMethod(
-                "counter",
-                (data) =>
-                {
-                    callCount++;
-                    Log($"Counter handler called: count={callCount}");
-                    return Task.FromResult(callCount.ToString());
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("counter", (data) =>
+            {
+                callCount++;
+                Log($"Counter handler called: count={callCount}");
+                return Task.FromResult(callCount.ToString());
+            });
 
             for (int i = 1; i <= 5; i++)
             {
@@ -199,24 +185,18 @@ namespace LiveKit.Rtc.Tests
             Log("Testing bidirectional RPC calls");
 
             // Register method on caller
-            _callerParticipant!.RegisterRpcMethod(
-                "callerMethod",
-                (data) =>
-                {
-                    Log("callerMethod invoked");
-                    return Task.FromResult("response-from-caller");
-                }
-            );
+            _callerParticipant!.RegisterRpcMethod("callerMethod", (data) =>
+            {
+                Log("callerMethod invoked");
+                return Task.FromResult("response-from-caller");
+            });
 
             // Register method on responder
-            _responderParticipant!.RegisterRpcMethod(
-                "responderMethod",
-                (data) =>
-                {
-                    Log("responderMethod invoked");
-                    return Task.FromResult("response-from-responder");
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("responderMethod", (data) =>
+            {
+                Log("responderMethod invoked");
+                return Task.FromResult("response-from-responder");
+            });
 
             // Call from caller to responder
             var response1 = await _callerParticipant.PerformRpcAsync(
@@ -242,9 +222,8 @@ namespace LiveKit.Rtc.Tests
         [Fact]
         public async Task PerformRpc_WithMaxRoundTripLatency_ReturnsResponse()
         {
-            _responderParticipant!.RegisterRpcMethod(
-                "echo-latency",
-                data => Task.FromResult(data.Payload)
+            _responderParticipant!.RegisterRpcMethod("echo-latency", data =>
+                Task.FromResult(data.Payload)
             );
 
             var response = await _callerParticipant!.PerformRpcAsync(
@@ -302,24 +281,18 @@ namespace LiveKit.Rtc.Tests
             var callCount = 0;
 
             // Register first handler
-            _responderParticipant!.RegisterRpcMethod(
-                "test",
-                (data) =>
-                {
-                    callCount++;
-                    return Task.FromResult("first-handler");
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("test", (data) =>
+            {
+                callCount++;
+                return Task.FromResult("first-handler");
+            });
 
             // Register second handler (should overwrite)
-            _responderParticipant.RegisterRpcMethod(
-                "test",
-                (data) =>
-                {
-                    callCount++;
-                    return Task.FromResult("second-handler");
-                }
-            );
+            _responderParticipant.RegisterRpcMethod("test", (data) =>
+            {
+                callCount++;
+                return Task.FromResult("second-handler");
+            });
 
             var response = await _callerParticipant!.PerformRpcAsync(
                 _responderIdentity,
@@ -338,13 +311,10 @@ namespace LiveKit.Rtc.Tests
         {
             Log("Testing handler unregistration");
 
-            _responderParticipant!.RegisterRpcMethod(
-                "temp",
-                (data) =>
-                {
-                    return Task.FromResult("handler-response");
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("temp", (data) =>
+            {
+                return Task.FromResult("handler-response");
+            });
 
             // Unregister the handler
             _responderParticipant.UnregisterRpcMethod("temp");
@@ -369,17 +339,14 @@ namespace LiveKit.Rtc.Tests
         {
             Log("Testing multiple method registrations");
 
-            _responderParticipant!.RegisterRpcMethod(
-                "method1",
-                (data) => Task.FromResult("response1")
+            _responderParticipant!.RegisterRpcMethod("method1", (data) =>
+                Task.FromResult("response1")
             );
-            _responderParticipant.RegisterRpcMethod(
-                "method2",
-                (data) => Task.FromResult("response2")
+            _responderParticipant.RegisterRpcMethod("method2", (data) =>
+                Task.FromResult("response2")
             );
-            _responderParticipant.RegisterRpcMethod(
-                "method3",
-                (data) => Task.FromResult("response3")
+            _responderParticipant.RegisterRpcMethod("method3", (data) =>
+                Task.FromResult("response3")
             );
 
             var response1 = await _callerParticipant!.PerformRpcAsync(
@@ -418,15 +385,12 @@ namespace LiveKit.Rtc.Tests
 
             string? receivedCallerIdentity = null;
 
-            _responderParticipant!.RegisterRpcMethod(
-                "checkCaller",
-                (data) =>
-                {
-                    receivedCallerIdentity = data.CallerIdentity;
-                    Log($"Handler received caller identity: {data.CallerIdentity}");
-                    return Task.FromResult("ok");
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("checkCaller", (data) =>
+            {
+                receivedCallerIdentity = data.CallerIdentity;
+                Log($"Handler received caller identity: {data.CallerIdentity}");
+                return Task.FromResult("ok");
+            });
 
             await _callerParticipant!.PerformRpcAsync(_responderIdentity, "checkCaller", "", 10.0);
 
@@ -442,14 +406,11 @@ namespace LiveKit.Rtc.Tests
             string? receivedPayload = null;
             var sentPayload = "test-payload-12345";
 
-            _responderParticipant!.RegisterRpcMethod(
-                "checkPayload",
-                (data) =>
-                {
-                    receivedPayload = data.Payload;
-                    return Task.FromResult("ok");
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("checkPayload", (data) =>
+            {
+                receivedPayload = data.Payload;
+                return Task.FromResult("ok");
+            });
 
             await _callerParticipant!.PerformRpcAsync(
                 _responderIdentity,
@@ -469,15 +430,12 @@ namespace LiveKit.Rtc.Tests
 
             string? receivedRequestId = null;
 
-            _responderParticipant!.RegisterRpcMethod(
-                "checkRequestId",
-                (data) =>
-                {
-                    receivedRequestId = data.RequestId;
-                    Log($"Handler received request ID: {data.RequestId}");
-                    return Task.FromResult("ok");
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("checkRequestId", (data) =>
+            {
+                receivedRequestId = data.RequestId;
+                Log($"Handler received request ID: {data.RequestId}");
+                return Task.FromResult("ok");
+            });
 
             await _callerParticipant!.PerformRpcAsync(
                 _responderIdentity,
@@ -499,15 +457,12 @@ namespace LiveKit.Rtc.Tests
             double? receivedTimeout = null;
             var expectedTimeout = 15.0;
 
-            _responderParticipant!.RegisterRpcMethod(
-                "checkTimeout",
-                (data) =>
-                {
-                    receivedTimeout = data.ResponseTimeout;
-                    Log($"Handler received timeout: {data.ResponseTimeout}s");
-                    return Task.FromResult("ok");
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("checkTimeout", (data) =>
+            {
+                receivedTimeout = data.ResponseTimeout;
+                Log($"Handler received timeout: {data.ResponseTimeout}s");
+                return Task.FromResult("ok");
+            });
 
             await _callerParticipant!.PerformRpcAsync(
                 _responderIdentity,
@@ -565,16 +520,13 @@ namespace LiveKit.Rtc.Tests
         {
             Log("Testing RpcError propagation from handler");
 
-            _responderParticipant!.RegisterRpcMethod(
-                "errorMethod",
-                (data) =>
-                {
-                    Log("Handler throwing RpcError");
-                    return Task.FromException<string>(
-                        new RpcError(1234, "Custom error message", "error-data")
-                    );
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("errorMethod", (data) =>
+            {
+                Log("Handler throwing RpcError");
+                return Task.FromException<string>(
+                    new RpcError(1234, "Custom error message", "error-data")
+                );
+            });
 
             var exception = await Assert.ThrowsAsync<RpcError>(async () =>
             {
@@ -597,16 +549,13 @@ namespace LiveKit.Rtc.Tests
         {
             Log("Testing generic exception conversion to ApplicationError");
 
-            _responderParticipant!.RegisterRpcMethod(
-                "crashMethod",
-                (data) =>
-                {
-                    Log("Handler throwing generic exception");
-                    return Task.FromException<string>(
-                        new InvalidOperationException("Something went wrong")
-                    );
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("crashMethod", (data) =>
+            {
+                Log("Handler throwing generic exception");
+                return Task.FromException<string>(
+                    new InvalidOperationException("Something went wrong")
+                );
+            });
 
             var exception = await Assert.ThrowsAsync<RpcError>(async () =>
             {
@@ -632,14 +581,11 @@ namespace LiveKit.Rtc.Tests
         {
             Log("Testing null return value handling");
 
-            _responderParticipant!.RegisterRpcMethod(
-                "nullMethod",
-                (data) =>
-                {
-                    Log("Handler returning null");
-                    return Task.FromResult<string>(null!);
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("nullMethod", (data) =>
+            {
+                Log("Handler returning null");
+                return Task.FromResult<string>(null!);
+            });
 
             var response = await _callerParticipant!.PerformRpcAsync(
                 _responderIdentity,
@@ -663,15 +609,12 @@ namespace LiveKit.Rtc.Tests
             var handlerStarted = new TaskCompletionSource<bool>(
                 TaskCreationOptions.RunContinuationsAsynchronously
             );
-            _responderParticipant!.RegisterRpcMethod(
-                "slowMethod",
-                async (data) =>
-                {
-                    handlerStarted.TrySetResult(true);
-                    await Task.Delay(TimeSpan.FromSeconds(10));
-                    return "too late";
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("slowMethod", async (data) =>
+            {
+                handlerStarted.TrySetResult(true);
+                await Task.Delay(TimeSpan.FromSeconds(10));
+                return "too late";
+            });
 
             var call = _callerParticipant!.PerformRpcAsync(
                 _responderIdentity,
@@ -771,14 +714,11 @@ namespace LiveKit.Rtc.Tests
 
             string? receivedPayload = null;
 
-            _responderParticipant!.RegisterRpcMethod(
-                "nullPayload",
-                (data) =>
-                {
-                    receivedPayload = data.Payload;
-                    return Task.FromResult("ok");
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("nullPayload", (data) =>
+            {
+                receivedPayload = data.Payload;
+                return Task.FromResult("ok");
+            });
 
             await _callerParticipant!.PerformRpcAsync(
                 _responderIdentity,
@@ -834,15 +774,12 @@ namespace LiveKit.Rtc.Tests
         {
             Log("Testing async handler with delay");
 
-            _responderParticipant!.RegisterRpcMethod(
-                "slowMethod",
-                async (data) =>
-                {
-                    Log("Handler executing with async delay");
-                    await Task.Delay(1000);
-                    return "completed-after-delay";
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("slowMethod", async (data) =>
+            {
+                Log("Handler executing with async delay");
+                await Task.Delay(1000);
+                return "completed-after-delay";
+            });
 
             var response = await _callerParticipant!.PerformRpcAsync(
                 _responderIdentity,
@@ -863,18 +800,15 @@ namespace LiveKit.Rtc.Tests
             var callCount = 0;
             var lockObj = new object();
 
-            _responderParticipant!.RegisterRpcMethod(
-                "concurrent",
-                async (data) =>
+            _responderParticipant!.RegisterRpcMethod("concurrent", async (data) =>
+            {
+                await Task.Delay(100); // Simulate some work
+                lock (lockObj)
                 {
-                    await Task.Delay(100); // Simulate some work
-                    lock (lockObj)
-                    {
-                        callCount++;
-                    }
-                    return $"call-{callCount}";
+                    callCount++;
                 }
-            );
+                return $"call-{callCount}";
+            });
 
             // Make 5 concurrent calls
             var tasks = new List<Task<string>>();
@@ -908,14 +842,11 @@ namespace LiveKit.Rtc.Tests
 
             var largePayload = new string('X', 10000); // 10KB payload
 
-            _responderParticipant!.RegisterRpcMethod(
-                "largePayload",
-                (data) =>
-                {
-                    Log($"Handler received large payload of {data.Payload.Length} bytes");
-                    return Task.FromResult($"received-{data.Payload.Length}");
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("largePayload", (data) =>
+            {
+                Log($"Handler received large payload of {data.Payload.Length} bytes");
+                return Task.FromResult($"received-{data.Payload.Length}");
+            });
 
             var response = await _callerParticipant!.PerformRpcAsync(
                 _responderIdentity,
@@ -935,14 +866,11 @@ namespace LiveKit.Rtc.Tests
 
             var largeResponse = new string('Y', 10000); // 10KB response
 
-            _responderParticipant!.RegisterRpcMethod(
-                "largeResponse",
-                (data) =>
-                {
-                    Log("Handler returning large response");
-                    return Task.FromResult(largeResponse);
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("largeResponse", (data) =>
+            {
+                Log("Handler returning large response");
+                return Task.FromResult(largeResponse);
+            });
 
             var response = await _callerParticipant!.PerformRpcAsync(
                 _responderIdentity,
@@ -968,13 +896,10 @@ namespace LiveKit.Rtc.Tests
             var specialPayload =
                 "Test with: quotes\", backslash\\, newline\n, tab\t, unicode: 你好 🚀";
 
-            _responderParticipant!.RegisterRpcMethod(
-                "specialChars",
-                (data) =>
-                {
-                    return Task.FromResult(data.Payload);
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod("specialChars", (data) =>
+            {
+                return Task.FromResult(data.Payload);
+            });
 
             var response = await _callerParticipant!.PerformRpcAsync(
                 _responderIdentity,
@@ -994,13 +919,10 @@ namespace LiveKit.Rtc.Tests
 
             var methodName = "method-with_special.chars:123";
 
-            _responderParticipant!.RegisterRpcMethod(
-                methodName,
-                (data) =>
-                {
-                    return Task.FromResult("success");
-                }
-            );
+            _responderParticipant!.RegisterRpcMethod(methodName, (data) =>
+            {
+                return Task.FromResult("success");
+            });
 
             var response = await _callerParticipant!.PerformRpcAsync(
                 _responderIdentity,

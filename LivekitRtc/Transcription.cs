@@ -37,8 +37,8 @@ namespace LiveKit.Rtc
             IReadOnlyList<Proto.TranscriptionSegment> segments
         )
         {
-            ParticipantIdentity =
-                participantIdentity ?? throw new ArgumentNullException(nameof(participantIdentity));
+            ParticipantIdentity = participantIdentity
+                ?? throw new ArgumentNullException(nameof(participantIdentity));
             TrackSid = trackSid ?? throw new ArgumentNullException(nameof(trackSid));
             Segments = segments ?? throw new ArgumentNullException(nameof(segments));
         }
