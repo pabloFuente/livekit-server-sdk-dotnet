@@ -20,21 +20,16 @@ updates:
     open-pull-requests-limit: 10
     # Every group is evaluated on its own, so the catch-all one excludes what the others take
     groups:
-      # The tool and the MSBuild package must always share one version
-      csharpier:
-        patterns:
-          - "csharpier"
-          - "CSharpier.MSBuild"
       # Testcontainers.WebDriver requires the Testcontainers version it was released with
       testcontainers:
         patterns:
           - "Testcontainers*"
-      # One pull request per dependency for everything else, not one per directory
+      # One pull request per dependency for everything else, not one per directory. A csharpier
+      # bump that formats differently fails the formatting check of dotnet.yml until its pull
+      # request also reformats the repository (dotnet csharpier format .)
       nuget:
         group-by: dependency-name
         exclude-patterns:
-          - "csharpier"
-          - "CSharpier.MSBuild"
           - "Testcontainers*"
   # The Twirp plugin (github.com/pabloFuente/twirp-csharp), a Go tool in tools/go.mod, and its
   # dependencies. Go marks a tool dependency "// indirect", which Dependabot skips unless allowed.
