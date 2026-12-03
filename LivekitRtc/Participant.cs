@@ -470,6 +470,12 @@ namespace LiveKit.Rtc
         /// unpublication is requested.
         /// </param>
         /// <returns>A task that completes once the track is unpublished.</returns>
+        /// <exception cref="RoomException">
+        /// The native SDK reported an error. During a full reconnection it reports one when it could
+        /// not detach the track from the connection being replaced, although it still unpublishes the
+        /// track: <see cref="Room.LocalTrackUnpublished"/> is raised and the reconnection does not
+        /// republish it.
+        /// </exception>
         public async Task UnpublishTrackAsync(
             string trackSid,
             CancellationToken cancellationToken = default
