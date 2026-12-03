@@ -136,6 +136,88 @@ public class ReconnectionTests
         log.AssertNoProblems();
     }
 
+    [Fact]
+    public async Task UnpublishingDuringAFullReconnect_UnpublishesTheTrackWithoutRepublishingIt()
+    {
+        // Since livekit-ffi 0.17.0 the FFI applies an explicit unpublish made while it rebuilds
+        // its session: it forwards LocalTrackUnpublished during the reconnection and the republish
+        // skips that track (before, the track came back with LocalTrackRepublished). The call
+        // itself fails, like in the Node and Python SDKs, when the FFI could not remove the
+        // track's sender from the peer connection being replaced, although it still unpublishes
+        // the track. Either way the room must raise LocalTrackUnpublished once, with the
+        // publication the application held, republish only the other track and end consistent
+        // with the server and the observer.
+        var log = SdkLog.BeginScope();
+        await using var scenario = await ReconnectionScenario.StartAsync(
+            _server,
+            "unpublish-reconnecting"
+        );
+        var local = scenario.Publisher.LocalParticipant!;
+        var audio = scenario.Publications[0];
+        var video = scenario.Publications[1];
+        var videoSid = video.Sid;
+        var unpublished =
+            new System.Collections.Concurrent.ConcurrentQueue<LocalTrackPublication>();
+        scenario.Publisher.LocalTrackUnpublished += (_, e) => unpublished.Enqueue(e.Publication);
+        while (scenario.Events.TryDequeue(out _)) { }
+
+        await scenario.Publisher.SimulateScenarioAsync(
+            Proto.SimulateScenarioKind.SimulateFullReconnect
+        );
+        await Eventually.TrueAsync(
+            () => scenario.Events.Contains("Reconnecting"),
+            Settle,
+            "Reconnecting"
+        );
+        var error = await Record.ExceptionAsync(() =>
+            local.UnpublishTrackAsync(videoSid).Within(Settle, "UnpublishTrackAsync")
+        );
+        _output.WriteLine($"UnpublishTrackAsync: {error?.Message ?? "completed"}");
+        if (error != null)
+            Assert.StartsWith(
+                "Failed to unpublish track: ",
+                Assert.IsType<RoomException>(error).Message
+            );
+
+        await Eventually.TrueAsync(
+            () => scenario.Events.Contains("Reconnected"),
+            Settle,
+            "Reconnected"
+        );
+        await Eventually.TrueAsync(() => !unpublished.IsEmpty, Settle, "LocalTrackUnpublished");
+        await Task.Delay(TimeSpan.FromSeconds(2)); // a late republish of the video would land here
+        var events = scenario.Events.ToArray();
+        _output.WriteLine(string.Join(", ", events));
+        Assert.Equal(3, events.Length);
+        Assert.Equal("Reconnecting", events[0]);
+        Assert.StartsWith("LocalTrackRepublished ", events[1]);
+        Assert.NotEqual($"LocalTrackRepublished {videoSid}", events[1]);
+        Assert.Equal("Reconnected", events[2]);
+        Assert.Same(video, Assert.Single(unpublished));
+
+        var current = Assert.Single(local.TrackPublications.Values);
+        Assert.Same(audio, current);
+        Assert.Null(local.GetTrackPublication(videoSid));
+        await Eventually.TrueAsync(
+            async () =>
+                (await _server.TrackSidsAsync(scenario.Group.Name, "publisher")).SequenceEqual(
+                    new[] { audio.Sid }
+                ),
+            Settle,
+            $"the server lists only [{audio.Sid}]"
+        );
+        await Eventually.TrueAsync(
+            () =>
+                scenario.Observer.RemoteParticipants.TryGetValue("publisher", out var remote)
+                && remote.TrackPublications.Keys.SequenceEqual(new[] { audio.Sid })
+                && remote.GetTrackPublication(audio.Sid)?.Track != null,
+            Settle,
+            "the observer is subscribed to the audio track only"
+        );
+        await scenario.AssertDataArrivesOnceAsync("after-unpublish-reconnecting");
+        log.AssertNoProblems();
+    }
+
     [Theory]
     [InlineData("DisconnectAsync")]
     [InlineData("Dispose")]

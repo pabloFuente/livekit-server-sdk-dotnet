@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+- Update rust-sdks to [livekit-ffi/v0.17.0](https://github.com/livekit/rust-sdks/releases/tag/livekit-ffi%2Fv0.17.0) [PR #219](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/219)
+- Changed with livekit-ffi v0.17.0 (no public API change):
+  - A track unpublished with `LocalParticipant.UnpublishTrackAsync` while the room is in a full
+    reconnection (between `Room.Reconnecting` and `Room.Reconnected`) now stays unpublished:
+    `Room.LocalTrackUnpublished` is raised with its publication and the reconnection does not
+    publish it again. Before, the event was never raised and the reconnection published the
+    track again under a new SID, raising `Room.LocalTrackRepublished` for it. The call can still
+    throw `RoomException` (`Failed to unpublish track: engine: internal webrtc failure`) when the
+    native SDK could not detach the track from the connection being replaced, although the track
+    is unpublished, as in the Node and Python SDKs. [PR #219](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/219)
+  - `UnpublishTrackAsync` called again for a track whose unpublication is still in progress now
+    throws `RoomException` with `an unpublish request is already pending for track TR_...`, and
+    an unpublication whose `Room.LocalTrackUnpublished` the native SDK cannot deliver within
+    5 seconds throws `RoomException` with `timed out waiting for LocalTrackUnpublished for track
+    TR_...` instead of a `TimeoutException` after 10 seconds. [PR #219](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/219)
+  - LiveKit Cloud connections: a full reconnection still starts with the region the session ran
+    in, and can now fail over to the other regions of the project, also with the region list the
+    server sends when it asks the participant to leave. `Room.ConnectAsync` fetches the region
+    list during its first attempt, so a failover no longer waits for it, and a connection
+    rejected with HTTP 401 (an invalid or expired token) fails at once instead of being retried
+    on every other region. [PR #219](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/219)
 - Update rust-sdks to [livekit-ffi/v0.16.0](https://github.com/livekit/rust-sdks/releases/tag/livekit-ffi%2Fv0.16.0) [PR #205](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/205)
 - Changed with livekit-ffi v0.16.0 (no FFI protocol or public API change):
   - Opus audio tracks now negotiate NACK, so lost audio packets are retransmitted when RED
