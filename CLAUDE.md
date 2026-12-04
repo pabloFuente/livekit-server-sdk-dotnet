@@ -70,6 +70,12 @@ a public API change that breaks them. Build them explicitly after changing publi
   (`Room.cs` qualifies ambiguous names as `Proto.X`).
 - When livekit/protocol adds a `.proto` file, add it to the `protoc` list in `generate_proto.sh`
   (and to the Twirp list if it declares a service). Otherwise it is silently left out.
+- protoc names a C# file and its `*Reflection`/`*Extensions` classes after the proto's file name
+  without its directory, so `exposure/options.proto` would collide with `logger/options.proto`
+  (`Options.cs`, `OptionsReflection`). `generate_proto.sh` compiles a copy of it, shadowing the
+  original through the first `-I`, in the C# namespace `Livekit.Server.Sdk.Dotnet.Exposure`, to
+  `ExposureOptions.cs`; `GeneratedProtoDescriptorsTest` checks every descriptor still loads. A new
+  proto whose base name repeats another needs the same treatment.
 - Generated code is committed and is what CI builds. The `dotnet.yml` workflow does not check out
   submodules, so nothing may depend on submodule content at build time.
 - The `Google.Protobuf` runtime version in `Directory.Packages.props` must be at least as new as

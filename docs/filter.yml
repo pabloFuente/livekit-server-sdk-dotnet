@@ -19,9 +19,10 @@ apiRules:
   - exclude:
       uidRegex: ^(Livekit\.Server\.Sdk\.Dotnet|LiveKit\.Proto)\.[\w.]+\.(MergeFrom|WriteTo|Equals)\(
       type: Member
-  # File descriptor holders and the protobuf options of livekit/protocol's logger
+  # File descriptor holders and the protobuf options of livekit/protocol's logger and exposure
+  # annotations (the latter in a namespace of their own, see generate_proto.sh)
   - exclude:
-      uidRegex: ^(Livekit\.Server\.Sdk\.Dotnet|LiveKit\.Proto)\.(\w+Reflection|OptionsExtensions)$
+      uidRegex: ^(Livekit\.Server\.Sdk\.Dotnet(\.Exposure)?|LiveKit\.Proto)\.(\w+Reflection|OptionsExtensions)$
       type: Type
   # LiveKit.Proto (RTC package) keeps only the types the public LiveKit.Rtc API uses; the others
   # are FFI transport messages. docs/check_api_docs.py fails, naming the type to add here, when a
