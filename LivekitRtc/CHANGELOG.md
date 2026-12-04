@@ -1,6 +1,6 @@
 # Changelog (Release Notes)
 
-## Unreleased
+## 0.1.9
 
 - Update rust-sdks to [livekit-ffi/v0.17.0](https://github.com/livekit/rust-sdks/releases/tag/livekit-ffi%2Fv0.17.0) [PR #219](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/219)
 - Changed with livekit-ffi v0.17.0 (no public API change):
