@@ -279,7 +279,7 @@ namespace Livekit.Server.Sdk.Dotnet {
             "aXRlGAQgASgIEiYKGWF1dG9fc3Vic2NyaWJlX2RhdGFfdHJhY2sYBSABKAhI",
             "AYgBARI2ChJjYW5kaWRhdGVfcHJvdG9jb2wYBiABKA4yGi5saXZla2l0LkNh",
             "bmRpZGF0ZVByb3RvY29sQhkKF19zdWJzY3JpYmVyX2FsbG93X3BhdXNlQhwK",
-            "Gl9hdXRvX3N1YnNjcmliZV9kYXRhX3RyYWNrItIECgtKb2luUmVxdWVzdBIo",
+            "Gl9hdXRvX3N1YnNjcmliZV9kYXRhX3RyYWNrIu8ECgtKb2luUmVxdWVzdBIo",
             "CgtjbGllbnRfaW5mbxgBIAEoCzITLmxpdmVraXQuQ2xpZW50SW5mbxI4ChNj",
             "b25uZWN0aW9uX3NldHRpbmdzGAIgASgLMhsubGl2ZWtpdC5Db25uZWN0aW9u",
             "U2V0dGluZ3MSNgoIbWV0YWRhdGEYAyABKAlCJLJQHjxyZWRhY3RlZCAoe3sg",
@@ -291,25 +291,26 @@ namespace Livekit.Server.Sdk.Dotnet {
             "aXQuU2Vzc2lvbkRlc2NyaXB0aW9uEhEKCXJlY29ubmVjdBgHIAEoCBIyChBy",
             "ZWNvbm5lY3RfcmVhc29uGAggASgOMhgubGl2ZWtpdC5SZWNvbm5lY3RSZWFz",
             "b24SFwoPcGFydGljaXBhbnRfc2lkGAkgASgJEiYKCnN5bmNfc3RhdGUYCiAB",
-            "KAsyEi5saXZla2l0LlN5bmNTdGF0ZRo8ChpQYXJ0aWNpcGFudEF0dHJpYnV0",
-            "ZXNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIosBChJX",
-            "cmFwcGVkSm9pblJlcXVlc3QSPAoLY29tcHJlc3Npb24YASABKA4yJy5saXZl",
-            "a2l0LldyYXBwZWRKb2luUmVxdWVzdC5Db21wcmVzc2lvbhIUCgxqb2luX3Jl",
-            "cXVlc3QYAiABKAwiIQoLQ29tcHJlc3Npb24SCAoETk9ORRAAEggKBEdaSVAQ",
-            "ASJCChhNZWRpYVNlY3Rpb25zUmVxdWlyZW1lbnQSEgoKbnVtX2F1ZGlvcxgB",
-            "IAEoDRISCgpudW1fdmlkZW9zGAIgASgNKi0KDFNpZ25hbFRhcmdldBINCglQ",
-            "VUJMSVNIRVIQABIOCgpTVUJTQ1JJQkVSEAEqawoRRkVDUHJvdGVjdGlvbk1v",
-            "ZGUSFQoRRkVDX01PREVfRElTQUJMRUQQABIVChFGRUNfTU9ERV9BREFQVElW",
-            "RRABEhIKDkZFQ19NT0RFX0ZJWEVEEAISFAoQRkVDX01PREVfTUlOSU1VTRAD",
-            "KmwKEkZFQ1Byb3RlY3Rpb25MZXZlbBIZChVGRUNfTEVWRUxfVU5TUEVDSUZJ",
-            "RUQQABIRCg1GRUNfTEVWRUxfTE9XEAESFAoQRkVDX0xFVkVMX01FRElVTRAC",
-            "EhIKDkZFQ19MRVZFTF9ISUdIEAMqJQoLU3RyZWFtU3RhdGUSCgoGQUNUSVZF",
-            "EAASCgoGUEFVU0VEEAEqYwoXTmVnb3RpYXRlZERhdGFDaGFubmVsSUQSEAoM",
-            "TkRDSV9JTlZBTElEEAASEQoNTkRDSV9SRUxJQUJMRRBkEg4KCk5EQ0lfTE9T",
-            "U1kQZRITCg9ORENJX0RBVEFfVFJBQ0sQZiouChFDYW5kaWRhdGVQcm90b2Nv",
-            "bBIHCgNVRFAQABIHCgNUQ1AQARIHCgNUTFMQAkJGWiNnaXRodWIuY29tL2xp",
-            "dmVraXQvcHJvdG9jb2wvbGl2ZWtpdKoCDUxpdmVLaXQuUHJvdG/qAg5MaXZl",
-            "S2l0OjpQcm90b2IGcHJvdG8z"));
+            "KAsyEi5saXZla2l0LlN5bmNTdGF0ZRIbChNsYXN0X3BvbmdfdGltZXN0YW1w",
+            "GAsgASgDGjwKGlBhcnRpY2lwYW50QXR0cmlidXRlc0VudHJ5EgsKA2tleRgB",
+            "IAEoCRINCgV2YWx1ZRgCIAEoCToCOAEiiwEKEldyYXBwZWRKb2luUmVxdWVz",
+            "dBI8Cgtjb21wcmVzc2lvbhgBIAEoDjInLmxpdmVraXQuV3JhcHBlZEpvaW5S",
+            "ZXF1ZXN0LkNvbXByZXNzaW9uEhQKDGpvaW5fcmVxdWVzdBgCIAEoDCIhCgtD",
+            "b21wcmVzc2lvbhIICgROT05FEAASCAoER1pJUBABIkIKGE1lZGlhU2VjdGlv",
+            "bnNSZXF1aXJlbWVudBISCgpudW1fYXVkaW9zGAEgASgNEhIKCm51bV92aWRl",
+            "b3MYAiABKA0qLQoMU2lnbmFsVGFyZ2V0Eg0KCVBVQkxJU0hFUhAAEg4KClNV",
+            "QlNDUklCRVIQASprChFGRUNQcm90ZWN0aW9uTW9kZRIVChFGRUNfTU9ERV9E",
+            "SVNBQkxFRBAAEhUKEUZFQ19NT0RFX0FEQVBUSVZFEAESEgoORkVDX01PREVf",
+            "RklYRUQQAhIUChBGRUNfTU9ERV9NSU5JTVVNEAMqbAoSRkVDUHJvdGVjdGlv",
+            "bkxldmVsEhkKFUZFQ19MRVZFTF9VTlNQRUNJRklFRBAAEhEKDUZFQ19MRVZF",
+            "TF9MT1cQARIUChBGRUNfTEVWRUxfTUVESVVNEAISEgoORkVDX0xFVkVMX0hJ",
+            "R0gQAyolCgtTdHJlYW1TdGF0ZRIKCgZBQ1RJVkUQABIKCgZQQVVTRUQQASpj",
+            "ChdOZWdvdGlhdGVkRGF0YUNoYW5uZWxJRBIQCgxORENJX0lOVkFMSUQQABIR",
+            "Cg1ORENJX1JFTElBQkxFEGQSDgoKTkRDSV9MT1NTWRBlEhMKD05EQ0lfREFU",
+            "QV9UUkFDSxBmKi4KEUNhbmRpZGF0ZVByb3RvY29sEgcKA1VEUBAAEgcKA1RD",
+            "UBABEgcKA1RMUxACQkZaI2dpdGh1Yi5jb20vbGl2ZWtpdC9wcm90b2NvbC9s",
+            "aXZla2l0qgINTGl2ZUtpdC5Qcm90b+oCDkxpdmVLaXQ6OlByb3RvYgZwcm90",
+            "bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Livekit.Server.Sdk.Dotnet.LivekitModelsReflection.Descriptor, global::Livekit.Server.Sdk.Dotnet.OptionsReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Livekit.Server.Sdk.Dotnet.SignalTarget), typeof(global::Livekit.Server.Sdk.Dotnet.FECProtectionMode), typeof(global::Livekit.Server.Sdk.Dotnet.FECProtectionLevel), typeof(global::Livekit.Server.Sdk.Dotnet.StreamState), typeof(global::Livekit.Server.Sdk.Dotnet.NegotiatedDataChannelID), typeof(global::Livekit.Server.Sdk.Dotnet.CandidateProtocol), }, null, new pbr::GeneratedClrTypeInfo[] {
@@ -372,7 +373,7 @@ namespace Livekit.Server.Sdk.Dotnet {
             new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.RequestResponse), global::Livekit.Server.Sdk.Dotnet.RequestResponse.Parser, new[]{ "RequestId", "Reason", "Message", "Trickle", "AddTrack", "Mute", "UpdateMetadata", "UpdateAudioTrack", "UpdateVideoTrack", "PublishDataTrack", "UnpublishDataTrack" }, new[]{ "Request" }, new[]{ typeof(global::Livekit.Server.Sdk.Dotnet.RequestResponse.Types.Reason) }, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.TrackSubscribed), global::Livekit.Server.Sdk.Dotnet.TrackSubscribed.Parser, new[]{ "TrackSid" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.ConnectionSettings), global::Livekit.Server.Sdk.Dotnet.ConnectionSettings.Parser, new[]{ "AutoSubscribe", "AdaptiveStream", "SubscriberAllowPause", "DisableIceLite", "AutoSubscribeDataTrack", "CandidateProtocol" }, new[]{ "SubscriberAllowPause", "AutoSubscribeDataTrack" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.JoinRequest), global::Livekit.Server.Sdk.Dotnet.JoinRequest.Parser, new[]{ "ClientInfo", "ConnectionSettings", "Metadata", "ParticipantAttributes", "AddTrackRequests", "PublisherOffer", "Reconnect", "ReconnectReason", "ParticipantSid", "SyncState" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, }),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.JoinRequest), global::Livekit.Server.Sdk.Dotnet.JoinRequest.Parser, new[]{ "ClientInfo", "ConnectionSettings", "Metadata", "ParticipantAttributes", "AddTrackRequests", "PublisherOffer", "Reconnect", "ReconnectReason", "ParticipantSid", "SyncState", "LastPongTimestamp" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, }),
             new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.WrappedJoinRequest), global::Livekit.Server.Sdk.Dotnet.WrappedJoinRequest.Parser, new[]{ "Compression", "JoinRequest" }, null, new[]{ typeof(global::Livekit.Server.Sdk.Dotnet.WrappedJoinRequest.Types.Compression) }, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.MediaSectionsRequirement), global::Livekit.Server.Sdk.Dotnet.MediaSectionsRequirement.Parser, new[]{ "NumAudios", "NumVideos" }, null, null, null, null)
           }));
@@ -20862,6 +20863,7 @@ namespace Livekit.Server.Sdk.Dotnet {
       reconnectReason_ = other.reconnectReason_;
       participantSid_ = other.participantSid_;
       syncState_ = other.syncState_ != null ? other.syncState_.Clone() : null;
+      lastPongTimestamp_ = other.lastPongTimestamp_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -20997,6 +20999,21 @@ namespace Livekit.Server.Sdk.Dotnet {
       }
     }
 
+    /// <summary>Field number for the "last_pong_timestamp" field.</summary>
+    public const int LastPongTimestampFieldNumber = 11;
+    private long lastPongTimestamp_;
+    /// <summary>
+    /// `timestamp` of the last Pong the client processed before a resume, 0 if not known
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long LastPongTimestamp {
+      get { return lastPongTimestamp_; }
+      set {
+        lastPongTimestamp_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -21022,6 +21039,7 @@ namespace Livekit.Server.Sdk.Dotnet {
       if (ReconnectReason != other.ReconnectReason) return false;
       if (ParticipantSid != other.ParticipantSid) return false;
       if (!object.Equals(SyncState, other.SyncState)) return false;
+      if (LastPongTimestamp != other.LastPongTimestamp) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -21039,6 +21057,7 @@ namespace Livekit.Server.Sdk.Dotnet {
       if (ReconnectReason != global::Livekit.Server.Sdk.Dotnet.ReconnectReason.RrUnknown) hash ^= ReconnectReason.GetHashCode();
       if (ParticipantSid.Length != 0) hash ^= ParticipantSid.GetHashCode();
       if (syncState_ != null) hash ^= SyncState.GetHashCode();
+      if (LastPongTimestamp != 0L) hash ^= LastPongTimestamp.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -21091,6 +21110,10 @@ namespace Livekit.Server.Sdk.Dotnet {
         output.WriteRawTag(82);
         output.WriteMessage(SyncState);
       }
+      if (LastPongTimestamp != 0L) {
+        output.WriteRawTag(88);
+        output.WriteInt64(LastPongTimestamp);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -21135,6 +21158,10 @@ namespace Livekit.Server.Sdk.Dotnet {
         output.WriteRawTag(82);
         output.WriteMessage(SyncState);
       }
+      if (LastPongTimestamp != 0L) {
+        output.WriteRawTag(88);
+        output.WriteInt64(LastPongTimestamp);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -21170,6 +21197,9 @@ namespace Livekit.Server.Sdk.Dotnet {
       }
       if (syncState_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(SyncState);
+      }
+      if (LastPongTimestamp != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(LastPongTimestamp);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -21220,6 +21250,9 @@ namespace Livekit.Server.Sdk.Dotnet {
           SyncState = new global::Livekit.Server.Sdk.Dotnet.SyncState();
         }
         SyncState.MergeFrom(other.SyncState);
+      }
+      if (other.LastPongTimestamp != 0L) {
+        LastPongTimestamp = other.LastPongTimestamp;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -21292,6 +21325,10 @@ namespace Livekit.Server.Sdk.Dotnet {
             input.ReadMessage(SyncState);
             break;
           }
+          case 88: {
+            LastPongTimestamp = input.ReadInt64();
+            break;
+          }
         }
       }
     #endif
@@ -21361,6 +21398,10 @@ namespace Livekit.Server.Sdk.Dotnet {
               SyncState = new global::Livekit.Server.Sdk.Dotnet.SyncState();
             }
             input.ReadMessage(SyncState);
+            break;
+          }
+          case 88: {
+            LastPongTimestamp = input.ReadInt64();
             break;
           }
         }

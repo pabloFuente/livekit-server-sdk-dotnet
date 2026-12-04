@@ -36,7 +36,7 @@ namespace Livekit.Server.Sdk.Dotnet {
             "IAMoCzIcLmxpdmVraXQuSm9iLkF0dHJpYnV0ZXNFbnRyeUIDwFABEhgKEGVu",
             "YWJsZV9yZWRhY3Rpb24YDSABKAgSEgoKY3JlYXRlZF9hdBgOIAEoAxIRCgl0",
             "aHJlYWRfaWQYDyABKAkaMQoPQXR0cmlidXRlc0VudHJ5EgsKA2tleRgBIAEo",
-            "CRINCgV2YWx1ZRgCIAEoCToCOAFCDgoMX3BhcnRpY2lwYW50IosDCghKb2JT",
+            "CRINCgV2YWx1ZRgCIAEoCToCOAFCDgoMX3BhcnRpY2lwYW50IsADCghKb2JT",
             "dGF0ZRIiCgZzdGF0dXMYASABKA4yEi5saXZla2l0LkpvYlN0YXR1cxINCgVl",
             "cnJvchgCIAEoCRISCgpzdGFydGVkX2F0GAMgASgDEhAKCGVuZGVkX2F0GAQg",
             "ASgDEhIKCnVwZGF0ZWRfYXQYBSABKAMSHAoUcGFydGljaXBhbnRfaWRlbnRp",
@@ -45,99 +45,100 @@ namespace Livekit.Server.Sdk.Dotnet {
             "aXZla2l0LkpvYlN0YXRlUmVhc29uEhMKC2FjY2VwdGVkX2F0GAogASgDEhMK",
             "C2Fzc2lnbmVkX2F0GAsgASgDEhAKCGF0dGVtcHRzGAwgASgNEhgKEGZpcnN0",
             "X3N0YXJ0ZWRfYXQYDSABKAMSIAoYYWdlbnRfZmFpbGVkX2F0dGVtcHRzX25z",
-            "GA4gASgDEhUKDXdvcmtlcnNfYXNrZWQYDyABKA0itAMKDVdvcmtlck1lc3Nh",
-            "Z2USMgoIcmVnaXN0ZXIYASABKAsyHi5saXZla2l0LlJlZ2lzdGVyV29ya2Vy",
-            "UmVxdWVzdEgAEjUKDGF2YWlsYWJpbGl0eRgCIAEoCzIdLmxpdmVraXQuQXZh",
-            "aWxhYmlsaXR5UmVzcG9uc2VIABI0Cg11cGRhdGVfd29ya2VyGAMgASgLMhsu",
-            "bGl2ZWtpdC5VcGRhdGVXb3JrZXJTdGF0dXNIABIuCgp1cGRhdGVfam9iGAQg",
-            "ASgLMhgubGl2ZWtpdC5VcGRhdGVKb2JTdGF0dXNIABIjCgRwaW5nGAUgASgL",
-            "MhMubGl2ZWtpdC5Xb3JrZXJQaW5nSAASMwoMc2ltdWxhdGVfam9iGAYgASgL",
-            "MhsubGl2ZWtpdC5TaW11bGF0ZUpvYlJlcXVlc3RIABIxCgttaWdyYXRlX2pv",
-            "YhgHIAEoCzIaLmxpdmVraXQuTWlncmF0ZUpvYlJlcXVlc3RIABI6ChBjcmVh",
-            "dGVfam9iX3Rva2VuGAggASgLMh4ubGl2ZWtpdC5DcmVhdGVKb2JUb2tlblJl",
-            "cXVlc3RIAEIJCgdtZXNzYWdlIvMCCg1TZXJ2ZXJNZXNzYWdlEjMKCHJlZ2lz",
-            "dGVyGAEgASgLMh8ubGl2ZWtpdC5SZWdpc3RlcldvcmtlclJlc3BvbnNlSAAS",
-            "NAoMYXZhaWxhYmlsaXR5GAIgASgLMhwubGl2ZWtpdC5BdmFpbGFiaWxpdHlS",
-            "ZXF1ZXN0SAASLAoKYXNzaWdubWVudBgDIAEoCzIWLmxpdmVraXQuSm9iQXNz",
-            "aWdubWVudEgAEi4KC3Rlcm1pbmF0aW9uGAUgASgLMhcubGl2ZWtpdC5Kb2JU",
-            "ZXJtaW5hdGlvbkgAEiMKBHBvbmcYBCABKAsyEy5saXZla2l0LldvcmtlclBv",
-            "bmdIABIsCgdnb19hd2F5GAYgASgLMhkubGl2ZWtpdC5BZ2VudEh0dHAuR29B",
-            "d2F5SAASOwoQY3JlYXRlX2pvYl90b2tlbhgHIAEoCzIfLmxpdmVraXQuQ3Jl",
-            "YXRlSm9iVG9rZW5SZXNwb25zZUgAQgkKB21lc3NhZ2UigAEKElNpbXVsYXRl",
-            "Sm9iUmVxdWVzdBIeCgR0eXBlGAEgASgOMhAubGl2ZWtpdC5Kb2JUeXBlEhsK",
-            "BHJvb20YAiABKAsyDS5saXZla2l0LlJvb20SLQoLcGFydGljaXBhbnQYAyAB",
-            "KAsyGC5saXZla2l0LlBhcnRpY2lwYW50SW5mbyIfCgpXb3JrZXJQaW5nEhEK",
-            "CXRpbWVzdGFtcBgBIAEoAyI3CgpXb3JrZXJQb25nEhYKDmxhc3RfdGltZXN0",
-            "YW1wGAEgASgDEhEKCXRpbWVzdGFtcBgCIAEoAyLqAgoVUmVnaXN0ZXJXb3Jr",
-            "ZXJSZXF1ZXN0Eh4KBHR5cGUYASABKA4yEC5saXZla2l0LkpvYlR5cGUSEgoK",
-            "YWdlbnRfbmFtZRgIIAEoCRIPCgd2ZXJzaW9uGAMgASgJEhUKDXBpbmdfaW50",
-            "ZXJ2YWwYBSABKA0SFgoJbmFtZXNwYWNlGAYgASgJSACIAQESOwoTYWxsb3dl",
-            "ZF9wZXJtaXNzaW9ucxgHIAEoCzIeLmxpdmVraXQuUGFydGljaXBhbnRQZXJt",
-            "aXNzaW9uEhIKCmRlcGxveW1lbnQYCSABKAkSMwoJZW5kcG9pbnRzGAogAygL",
-            "MiAubGl2ZWtpdC5BZ2VudEh0dHAuQWdlbnRFbmRwb2ludBIiCgtpbnN0YW5j",
-            "ZV9pZBgLIAEoCUINulAKaW5zdGFuY2VJRBIZChFlbmRwb2ludF9wcm90b2Nv",
-            "bBgMIAEoDUIMCgpfbmFtZXNwYWNlSgQIAhADSgQIBBAFIq0BChZSZWdpc3Rl",
-            "cldvcmtlclJlc3BvbnNlEh4KCXdvcmtlcl9pZBgBIAEoCUILulAId29ya2Vy",
-            "SUQSKAoLc2VydmVyX2luZm8YAyABKAsyEy5saXZla2l0LlNlcnZlckluZm8S",
-            "QwoRZW5kcG9pbnRfc2V0dGluZ3MYBCABKAsyKC5saXZla2l0LkFnZW50SHR0",
-            "cC5BZ2VudEVuZHBvaW50U2V0dGluZ3NKBAgCEAMiQAoRTWlncmF0ZUpvYlJl",
-            "cXVlc3QSDwoHam9iX2lkcxgCIAMoCRIaCgRqb2JzGAMgAygLMgwubGl2ZWtp",
-            "dC5Kb2IiQgoTQXZhaWxhYmlsaXR5UmVxdWVzdBIZCgNqb2IYASABKAsyDC5s",
-            "aXZla2l0LkpvYhIQCghyZXN1bWluZxgCIAEoCCLdAgoUQXZhaWxhYmlsaXR5",
-            "UmVzcG9uc2USGAoGam9iX2lkGAEgASgJQgi6UAVqb2JJRBIRCglhdmFpbGFi",
-            "bGUYAiABKAgSFwoPc3VwcG9ydHNfcmVzdW1lGAMgASgIEhEKCXRlcm1pbmF0",
-            "ZRgIIAEoCBIYChBwYXJ0aWNpcGFudF9uYW1lGAQgASgJEhwKFHBhcnRpY2lw",
-            "YW50X2lkZW50aXR5GAUgASgJEhwKFHBhcnRpY2lwYW50X21ldGFkYXRhGAYg",
-            "ASgJElgKFnBhcnRpY2lwYW50X2F0dHJpYnV0ZXMYByADKAsyOC5saXZla2l0",
-            "LkF2YWlsYWJpbGl0eVJlc3BvbnNlLlBhcnRpY2lwYW50QXR0cmlidXRlc0Vu",
-            "dHJ5GjwKGlBhcnRpY2lwYW50QXR0cmlidXRlc0VudHJ5EgsKA2tleRgBIAEo",
-            "CRINCgV2YWx1ZRgCIAEoCToCOAEiiwEKD1VwZGF0ZUpvYlN0YXR1cxIYCgZq",
-            "b2JfaWQYASABKAlCCLpQBWpvYklEEiIKBnN0YXR1cxgCIAEoDjISLmxpdmVr",
-            "aXQuSm9iU3RhdHVzEg0KBWVycm9yGAMgASgJEisKC2pvaW5fdGltaW5nGAQg",
-            "ASgLMhYubGl2ZWtpdC5Kb2JKb2luVGltaW5nItkBCg1Kb2JKb2luVGltaW5n",
-            "EhkKEW9mZmVyX3JlY2VpdmVkX3VzGAEgASgDEhMKC2FjY2VwdGVkX3VzGAIg",
-            "ASgDEh4KFmFzc2lnbm1lbnRfcmVjZWl2ZWRfdXMYAyABKAMSEwoLbGF1bmNo",
-            "ZWRfdXMYBCABKAMSEwoLbGF1bmNoX3dhcm0YBSABKAgSHQoVZW50cnlwb2lu",
-            "dF9zdGFydGVkX3VzGAYgASgDEhkKEWNvbm5lY3RfY2FsbGVkX3VzGAcgASgD",
-            "EhQKDGNvbm5lY3RlZF91cxgIIAEoAyKRAQoSVXBkYXRlV29ya2VyU3RhdHVz",
-            "EioKBnN0YXR1cxgBIAEoDjIVLmxpdmVraXQuV29ya2VyU3RhdHVzSACIAQES",
-            "DAoEbG9hZBgDIAEoAhIRCglqb2JfY291bnQYBCABKA0SEAoIZHJhaW5pbmcY",
-            "BSABKAgSCwoDc2VxGAYgASgEQgkKB19zdGF0dXNKBAgCEAMiWAoNSm9iQXNz",
-            "aWdubWVudBIZCgNqb2IYASABKAsyDC5saXZla2l0LkpvYhIQCgN1cmwYAiAB",
-            "KAlIAIgBARISCgV0b2tlbhgDIAEoCUIDwFACQgYKBF91cmwiKgoOSm9iVGVy",
-            "bWluYXRpb24SGAoGam9iX2lkGAEgASgJQgi6UAVqb2JJRCJjChVDcmVhdGVK",
-            "b2JUb2tlblJlcXVlc3QSIAoKcmVxdWVzdF9pZBgBIAEoCUIMulAJcmVxdWVz",
-            "dElEEhgKBmpvYl9pZBgCIAEoCUIIulAFam9iSUQSDgoGY2xhaW1zGAMgASgJ",
-            "InEKFkNyZWF0ZUpvYlRva2VuUmVzcG9uc2USIAoKcmVxdWVzdF9pZBgBIAEo",
-            "CUIMulAJcmVxdWVzdElEEhIKBXRva2VuGAIgASgJQgPAUAISEgoKZXhwaXJl",
-            "c19hdBgDIAEoAxINCgVlcnJvchgEIAEoCSK3BAoJQWdlbnRIdHRwGnIKDUFn",
-            "ZW50RW5kcG9pbnQSDAoEcGF0aBgBIAEoCRIPCgdtZXRob2RzGAIgAygJEjIK",
-            "BGtpbmQYAyABKA4yJC5saXZla2l0LkFnZW50SHR0cC5BZ2VudEVuZHBvaW50",
-            "S2luZBIOCgZwdWJsaWMYBCABKAgaNQoVQWdlbnRFbmRwb2ludFNldHRpbmdz",
-            "EhAKCHByb3RvY29sGAEgASgNSgQIAhADSgQIAxAEGscBCg5TdHJlYW1QcmVh",
-            "bWJsZRIyCgRraW5kGAEgASgOMiQubGl2ZWtpdC5BZ2VudEh0dHAuQWdlbnRF",
-            "bmRwb2ludEtpbmQSIAoKcmVxdWVzdF9pZBgCIAEoCUIMulAJcmVxdWVzdElE",
-            "EhIKCmF1dGhvcml6ZWQYAyABKAgSDQoFcm91dGUYBCABKAkSEgoKdGltZW91",
-            "dF9tcxgFIAEoDRIYCgtjbGllbnRfYWRkchgGIAEoCUIDwFABEg4KBnNjaGVt",
-            "ZRgHIAEoCRoYCgZHb0F3YXkSDgoGcmVhc29uGAEgASgJIi8KEUFnZW50RW5k",
-            "cG9pbnRLaW5kEgwKCEFFS19IVFRQEAASDAoIQUVLX1RFWFQQASJqChNIdHRw",
-            "U3RyZWFtUmVzZXRDb2RlEg0KCUhTUl9BQk9SVBAAEg8KC0hTUl9SRUZVU0VE",
-            "EAESEAoMSFNSX0lOVEVSTkFMEAISDwoLSFNSX1RJTUVPVVQQAxIQCgxIU1Jf",
-            "UFJPVE9DT0wQBCo8CgdKb2JUeXBlEgsKB0pUX1JPT00QABIQCgxKVF9QVUJM",
-            "SVNIRVIQARISCg5KVF9QQVJUSUNJUEFOVBACKi0KDFdvcmtlclN0YXR1cxIQ",
-            "CgxXU19BVkFJTEFCTEUQABILCgdXU19GVUxMEAEqXAoJSm9iU3RhdHVzEg4K",
-            "CkpTX1BFTkRJTkcQABIOCgpKU19SVU5OSU5HEAESDgoKSlNfU1VDQ0VTUxAC",
-            "Eg0KCUpTX0ZBSUxFRBADEhAKDEpTX0NBTkNFTExFRBAEKnsKDkpvYlN0YXRl",
-            "UmVhc29uEhMKD0pTUl9VTlNQRUNJRklFRBAAEhMKD0pTUl9OT19DQVBBQ0lU",
-            "WRABEhMKD0pTUl9ST09NX0NMT1NFRBACEhgKFEpTUl9ESVNQQVRDSF9ERUxF",
-            "VEVEEAMSEAoMSlNSX1JFVFJZSU5HEARCRlojZ2l0aHViLmNvbS9saXZla2l0",
-            "L3Byb3RvY29sL2xpdmVraXSqAg1MaXZlS2l0LlByb3Rv6gIOTGl2ZUtpdDo6",
-            "UHJvdG9iBnByb3RvMw=="));
+            "GA4gASgDEhUKDXdvcmtlcnNfYXNrZWQYDyABKA0SGAoQam9pbl9yZXBvcnRl",
+            "ZF9hdBgQIAEoAxIZChFqb2luX2FiYW5kb25lZF9hdBgRIAEoAyK0AwoNV29y",
+            "a2VyTWVzc2FnZRIyCghyZWdpc3RlchgBIAEoCzIeLmxpdmVraXQuUmVnaXN0",
+            "ZXJXb3JrZXJSZXF1ZXN0SAASNQoMYXZhaWxhYmlsaXR5GAIgASgLMh0ubGl2",
+            "ZWtpdC5BdmFpbGFiaWxpdHlSZXNwb25zZUgAEjQKDXVwZGF0ZV93b3JrZXIY",
+            "AyABKAsyGy5saXZla2l0LlVwZGF0ZVdvcmtlclN0YXR1c0gAEi4KCnVwZGF0",
+            "ZV9qb2IYBCABKAsyGC5saXZla2l0LlVwZGF0ZUpvYlN0YXR1c0gAEiMKBHBp",
+            "bmcYBSABKAsyEy5saXZla2l0LldvcmtlclBpbmdIABIzCgxzaW11bGF0ZV9q",
+            "b2IYBiABKAsyGy5saXZla2l0LlNpbXVsYXRlSm9iUmVxdWVzdEgAEjEKC21p",
+            "Z3JhdGVfam9iGAcgASgLMhoubGl2ZWtpdC5NaWdyYXRlSm9iUmVxdWVzdEgA",
+            "EjoKEGNyZWF0ZV9qb2JfdG9rZW4YCCABKAsyHi5saXZla2l0LkNyZWF0ZUpv",
+            "YlRva2VuUmVxdWVzdEgAQgkKB21lc3NhZ2Ui8wIKDVNlcnZlck1lc3NhZ2US",
+            "MwoIcmVnaXN0ZXIYASABKAsyHy5saXZla2l0LlJlZ2lzdGVyV29ya2VyUmVz",
+            "cG9uc2VIABI0CgxhdmFpbGFiaWxpdHkYAiABKAsyHC5saXZla2l0LkF2YWls",
+            "YWJpbGl0eVJlcXVlc3RIABIsCgphc3NpZ25tZW50GAMgASgLMhYubGl2ZWtp",
+            "dC5Kb2JBc3NpZ25tZW50SAASLgoLdGVybWluYXRpb24YBSABKAsyFy5saXZl",
+            "a2l0LkpvYlRlcm1pbmF0aW9uSAASIwoEcG9uZxgEIAEoCzITLmxpdmVraXQu",
+            "V29ya2VyUG9uZ0gAEiwKB2dvX2F3YXkYBiABKAsyGS5saXZla2l0LkFnZW50",
+            "SHR0cC5Hb0F3YXlIABI7ChBjcmVhdGVfam9iX3Rva2VuGAcgASgLMh8ubGl2",
+            "ZWtpdC5DcmVhdGVKb2JUb2tlblJlc3BvbnNlSABCCQoHbWVzc2FnZSKAAQoS",
+            "U2ltdWxhdGVKb2JSZXF1ZXN0Eh4KBHR5cGUYASABKA4yEC5saXZla2l0Lkpv",
+            "YlR5cGUSGwoEcm9vbRgCIAEoCzINLmxpdmVraXQuUm9vbRItCgtwYXJ0aWNp",
+            "cGFudBgDIAEoCzIYLmxpdmVraXQuUGFydGljaXBhbnRJbmZvIh8KCldvcmtl",
+            "clBpbmcSEQoJdGltZXN0YW1wGAEgASgDIjcKCldvcmtlclBvbmcSFgoObGFz",
+            "dF90aW1lc3RhbXAYASABKAMSEQoJdGltZXN0YW1wGAIgASgDIuoCChVSZWdp",
+            "c3RlcldvcmtlclJlcXVlc3QSHgoEdHlwZRgBIAEoDjIQLmxpdmVraXQuSm9i",
+            "VHlwZRISCgphZ2VudF9uYW1lGAggASgJEg8KB3ZlcnNpb24YAyABKAkSFQoN",
+            "cGluZ19pbnRlcnZhbBgFIAEoDRIWCgluYW1lc3BhY2UYBiABKAlIAIgBARI7",
+            "ChNhbGxvd2VkX3Blcm1pc3Npb25zGAcgASgLMh4ubGl2ZWtpdC5QYXJ0aWNp",
+            "cGFudFBlcm1pc3Npb24SEgoKZGVwbG95bWVudBgJIAEoCRIzCgllbmRwb2lu",
+            "dHMYCiADKAsyIC5saXZla2l0LkFnZW50SHR0cC5BZ2VudEVuZHBvaW50EiIK",
+            "C2luc3RhbmNlX2lkGAsgASgJQg26UAppbnN0YW5jZUlEEhkKEWVuZHBvaW50",
+            "X3Byb3RvY29sGAwgASgNQgwKCl9uYW1lc3BhY2VKBAgCEANKBAgEEAUirQEK",
+            "FlJlZ2lzdGVyV29ya2VyUmVzcG9uc2USHgoJd29ya2VyX2lkGAEgASgJQgu6",
+            "UAh3b3JrZXJJRBIoCgtzZXJ2ZXJfaW5mbxgDIAEoCzITLmxpdmVraXQuU2Vy",
+            "dmVySW5mbxJDChFlbmRwb2ludF9zZXR0aW5ncxgEIAEoCzIoLmxpdmVraXQu",
+            "QWdlbnRIdHRwLkFnZW50RW5kcG9pbnRTZXR0aW5nc0oECAIQAyJAChFNaWdy",
+            "YXRlSm9iUmVxdWVzdBIPCgdqb2JfaWRzGAIgAygJEhoKBGpvYnMYAyADKAsy",
+            "DC5saXZla2l0LkpvYiJCChNBdmFpbGFiaWxpdHlSZXF1ZXN0EhkKA2pvYhgB",
+            "IAEoCzIMLmxpdmVraXQuSm9iEhAKCHJlc3VtaW5nGAIgASgIIt0CChRBdmFp",
+            "bGFiaWxpdHlSZXNwb25zZRIYCgZqb2JfaWQYASABKAlCCLpQBWpvYklEEhEK",
+            "CWF2YWlsYWJsZRgCIAEoCBIXCg9zdXBwb3J0c19yZXN1bWUYAyABKAgSEQoJ",
+            "dGVybWluYXRlGAggASgIEhgKEHBhcnRpY2lwYW50X25hbWUYBCABKAkSHAoU",
+            "cGFydGljaXBhbnRfaWRlbnRpdHkYBSABKAkSHAoUcGFydGljaXBhbnRfbWV0",
+            "YWRhdGEYBiABKAkSWAoWcGFydGljaXBhbnRfYXR0cmlidXRlcxgHIAMoCzI4",
+            "LmxpdmVraXQuQXZhaWxhYmlsaXR5UmVzcG9uc2UuUGFydGljaXBhbnRBdHRy",
+            "aWJ1dGVzRW50cnkaPAoaUGFydGljaXBhbnRBdHRyaWJ1dGVzRW50cnkSCwoD",
+            "a2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASKLAQoPVXBkYXRlSm9iU3Rh",
+            "dHVzEhgKBmpvYl9pZBgBIAEoCUIIulAFam9iSUQSIgoGc3RhdHVzGAIgASgO",
+            "MhIubGl2ZWtpdC5Kb2JTdGF0dXMSDQoFZXJyb3IYAyABKAkSKwoLam9pbl90",
+            "aW1pbmcYBCABKAsyFi5saXZla2l0LkpvYkpvaW5UaW1pbmci2QEKDUpvYkpv",
+            "aW5UaW1pbmcSGQoRb2ZmZXJfcmVjZWl2ZWRfdXMYASABKAMSEwoLYWNjZXB0",
+            "ZWRfdXMYAiABKAMSHgoWYXNzaWdubWVudF9yZWNlaXZlZF91cxgDIAEoAxIT",
+            "CgtsYXVuY2hlZF91cxgEIAEoAxITCgtsYXVuY2hfd2FybRgFIAEoCBIdChVl",
+            "bnRyeXBvaW50X3N0YXJ0ZWRfdXMYBiABKAMSGQoRY29ubmVjdF9jYWxsZWRf",
+            "dXMYByABKAMSFAoMY29ubmVjdGVkX3VzGAggASgDIpEBChJVcGRhdGVXb3Jr",
+            "ZXJTdGF0dXMSKgoGc3RhdHVzGAEgASgOMhUubGl2ZWtpdC5Xb3JrZXJTdGF0",
+            "dXNIAIgBARIMCgRsb2FkGAMgASgCEhEKCWpvYl9jb3VudBgEIAEoDRIQCghk",
+            "cmFpbmluZxgFIAEoCBILCgNzZXEYBiABKARCCQoHX3N0YXR1c0oECAIQAyJY",
+            "Cg1Kb2JBc3NpZ25tZW50EhkKA2pvYhgBIAEoCzIMLmxpdmVraXQuSm9iEhAK",
+            "A3VybBgCIAEoCUgAiAEBEhIKBXRva2VuGAMgASgJQgPAUAJCBgoEX3VybCIq",
+            "Cg5Kb2JUZXJtaW5hdGlvbhIYCgZqb2JfaWQYASABKAlCCLpQBWpvYklEImMK",
+            "FUNyZWF0ZUpvYlRva2VuUmVxdWVzdBIgCgpyZXF1ZXN0X2lkGAEgASgJQgy6",
+            "UAlyZXF1ZXN0SUQSGAoGam9iX2lkGAIgASgJQgi6UAVqb2JJRBIOCgZjbGFp",
+            "bXMYAyABKAkicQoWQ3JlYXRlSm9iVG9rZW5SZXNwb25zZRIgCgpyZXF1ZXN0",
+            "X2lkGAEgASgJQgy6UAlyZXF1ZXN0SUQSEgoFdG9rZW4YAiABKAlCA8BQAhIS",
+            "CgpleHBpcmVzX2F0GAMgASgDEg0KBWVycm9yGAQgASgJIrcECglBZ2VudEh0",
+            "dHAacgoNQWdlbnRFbmRwb2ludBIMCgRwYXRoGAEgASgJEg8KB21ldGhvZHMY",
+            "AiADKAkSMgoEa2luZBgDIAEoDjIkLmxpdmVraXQuQWdlbnRIdHRwLkFnZW50",
+            "RW5kcG9pbnRLaW5kEg4KBnB1YmxpYxgEIAEoCBo1ChVBZ2VudEVuZHBvaW50",
+            "U2V0dGluZ3MSEAoIcHJvdG9jb2wYASABKA1KBAgCEANKBAgDEAQaxwEKDlN0",
+            "cmVhbVByZWFtYmxlEjIKBGtpbmQYASABKA4yJC5saXZla2l0LkFnZW50SHR0",
+            "cC5BZ2VudEVuZHBvaW50S2luZBIgCgpyZXF1ZXN0X2lkGAIgASgJQgy6UAly",
+            "ZXF1ZXN0SUQSEgoKYXV0aG9yaXplZBgDIAEoCBINCgVyb3V0ZRgEIAEoCRIS",
+            "Cgp0aW1lb3V0X21zGAUgASgNEhgKC2NsaWVudF9hZGRyGAYgASgJQgPAUAES",
+            "DgoGc2NoZW1lGAcgASgJGhgKBkdvQXdheRIOCgZyZWFzb24YASABKAkiLwoR",
+            "QWdlbnRFbmRwb2ludEtpbmQSDAoIQUVLX0hUVFAQABIMCghBRUtfVEVYVBAB",
+            "ImoKE0h0dHBTdHJlYW1SZXNldENvZGUSDQoJSFNSX0FCT1JUEAASDwoLSFNS",
+            "X1JFRlVTRUQQARIQCgxIU1JfSU5URVJOQUwQAhIPCgtIU1JfVElNRU9VVBAD",
+            "EhAKDEhTUl9QUk9UT0NPTBAEKjwKB0pvYlR5cGUSCwoHSlRfUk9PTRAAEhAK",
+            "DEpUX1BVQkxJU0hFUhABEhIKDkpUX1BBUlRJQ0lQQU5UEAIqLQoMV29ya2Vy",
+            "U3RhdHVzEhAKDFdTX0FWQUlMQUJMRRAAEgsKB1dTX0ZVTEwQASpcCglKb2JT",
+            "dGF0dXMSDgoKSlNfUEVORElORxAAEg4KCkpTX1JVTk5JTkcQARIOCgpKU19T",
+            "VUNDRVNTEAISDQoJSlNfRkFJTEVEEAMSEAoMSlNfQ0FOQ0VMTEVEEAQqewoO",
+            "Sm9iU3RhdGVSZWFzb24SEwoPSlNSX1VOU1BFQ0lGSUVEEAASEwoPSlNSX05P",
+            "X0NBUEFDSVRZEAESEwoPSlNSX1JPT01fQ0xPU0VEEAISGAoUSlNSX0RJU1BB",
+            "VENIX0RFTEVURUQQAxIQCgxKU1JfUkVUUllJTkcQBEJGWiNnaXRodWIuY29t",
+            "L2xpdmVraXQvcHJvdG9jb2wvbGl2ZWtpdKoCDUxpdmVLaXQuUHJvdG/qAg5M",
+            "aXZlS2l0OjpQcm90b2IGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Livekit.Server.Sdk.Dotnet.LivekitModelsReflection.Descriptor, global::Livekit.Server.Sdk.Dotnet.OptionsReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Livekit.Server.Sdk.Dotnet.JobType), typeof(global::Livekit.Server.Sdk.Dotnet.WorkerStatus), typeof(global::Livekit.Server.Sdk.Dotnet.JobStatus), typeof(global::Livekit.Server.Sdk.Dotnet.JobStateReason), }, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.Job), global::Livekit.Server.Sdk.Dotnet.Job.Parser, new[]{ "Id", "DispatchId", "Type", "Room", "Participant", "Namespace", "Metadata", "AgentName", "State", "EnableRecording", "Deployment", "Attributes", "EnableRedaction", "CreatedAt", "ThreadId" }, new[]{ "Participant" }, null, null, new pbr::GeneratedClrTypeInfo[] { null, }),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.JobState), global::Livekit.Server.Sdk.Dotnet.JobState.Parser, new[]{ "Status", "Error", "StartedAt", "EndedAt", "UpdatedAt", "ParticipantIdentity", "WorkerId", "AgentId", "Reason", "AcceptedAt", "AssignedAt", "Attempts", "FirstStartedAt", "AgentFailedAttemptsNs", "WorkersAsked" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.JobState), global::Livekit.Server.Sdk.Dotnet.JobState.Parser, new[]{ "Status", "Error", "StartedAt", "EndedAt", "UpdatedAt", "ParticipantIdentity", "WorkerId", "AgentId", "Reason", "AcceptedAt", "AssignedAt", "Attempts", "FirstStartedAt", "AgentFailedAttemptsNs", "WorkersAsked", "JoinReportedAt", "JoinAbandonedAt" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.WorkerMessage), global::Livekit.Server.Sdk.Dotnet.WorkerMessage.Parser, new[]{ "Register", "Availability", "UpdateWorker", "UpdateJob", "Ping", "SimulateJob", "MigrateJob", "CreateJobToken" }, new[]{ "Message" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.ServerMessage), global::Livekit.Server.Sdk.Dotnet.ServerMessage.Parser, new[]{ "Register", "Availability", "Assignment", "Termination", "Pong", "GoAway", "CreateJobToken" }, new[]{ "Message" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.SimulateJobRequest), global::Livekit.Server.Sdk.Dotnet.SimulateJobRequest.Parser, new[]{ "Type", "Room", "Participant" }, null, null, null, null),
@@ -1000,6 +1001,8 @@ namespace Livekit.Server.Sdk.Dotnet {
       firstStartedAt_ = other.firstStartedAt_;
       agentFailedAttemptsNs_ = other.agentFailedAttemptsNs_;
       workersAsked_ = other.workersAsked_;
+      joinReportedAt_ = other.joinReportedAt_;
+      joinAbandonedAt_ = other.joinAbandonedAt_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1212,6 +1215,39 @@ namespace Livekit.Server.Sdk.Dotnet {
       }
     }
 
+    /// <summary>Field number for the "join_reported_at" field.</summary>
+    public const int JoinReportedAtFieldNumber = 16;
+    private long joinReportedAt_;
+    /// <summary>
+    /// when a room node wrote the job's join report as connected, cancelled or
+    /// failed, in Unix nanoseconds. Another room node does not write it again.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long JoinReportedAt {
+      get { return joinReportedAt_; }
+      set {
+        joinReportedAt_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "join_abandoned_at" field.</summary>
+    public const int JoinAbandonedAtFieldNumber = 17;
+    private long joinAbandonedAt_;
+    /// <summary>
+    /// when a room node wrote the job's join report as an abandoned join that
+    /// counts, in Unix nanoseconds. Another room node does not write a second
+    /// abandoned join, but still writes a connected one.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long JoinAbandonedAt {
+      get { return joinAbandonedAt_; }
+      set {
+        joinAbandonedAt_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -1242,6 +1278,8 @@ namespace Livekit.Server.Sdk.Dotnet {
       if (FirstStartedAt != other.FirstStartedAt) return false;
       if (AgentFailedAttemptsNs != other.AgentFailedAttemptsNs) return false;
       if (WorkersAsked != other.WorkersAsked) return false;
+      if (JoinReportedAt != other.JoinReportedAt) return false;
+      if (JoinAbandonedAt != other.JoinAbandonedAt) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1264,6 +1302,8 @@ namespace Livekit.Server.Sdk.Dotnet {
       if (FirstStartedAt != 0L) hash ^= FirstStartedAt.GetHashCode();
       if (AgentFailedAttemptsNs != 0L) hash ^= AgentFailedAttemptsNs.GetHashCode();
       if (WorkersAsked != 0) hash ^= WorkersAsked.GetHashCode();
+      if (JoinReportedAt != 0L) hash ^= JoinReportedAt.GetHashCode();
+      if (JoinAbandonedAt != 0L) hash ^= JoinAbandonedAt.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1342,6 +1382,14 @@ namespace Livekit.Server.Sdk.Dotnet {
         output.WriteRawTag(120);
         output.WriteUInt32(WorkersAsked);
       }
+      if (JoinReportedAt != 0L) {
+        output.WriteRawTag(128, 1);
+        output.WriteInt64(JoinReportedAt);
+      }
+      if (JoinAbandonedAt != 0L) {
+        output.WriteRawTag(136, 1);
+        output.WriteInt64(JoinAbandonedAt);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1412,6 +1460,14 @@ namespace Livekit.Server.Sdk.Dotnet {
         output.WriteRawTag(120);
         output.WriteUInt32(WorkersAsked);
       }
+      if (JoinReportedAt != 0L) {
+        output.WriteRawTag(128, 1);
+        output.WriteInt64(JoinReportedAt);
+      }
+      if (JoinAbandonedAt != 0L) {
+        output.WriteRawTag(136, 1);
+        output.WriteInt64(JoinAbandonedAt);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1466,6 +1522,12 @@ namespace Livekit.Server.Sdk.Dotnet {
       }
       if (WorkersAsked != 0) {
         size += 1 + pb::CodedOutputStream.ComputeUInt32Size(WorkersAsked);
+      }
+      if (JoinReportedAt != 0L) {
+        size += 2 + pb::CodedOutputStream.ComputeInt64Size(JoinReportedAt);
+      }
+      if (JoinAbandonedAt != 0L) {
+        size += 2 + pb::CodedOutputStream.ComputeInt64Size(JoinAbandonedAt);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1523,6 +1585,12 @@ namespace Livekit.Server.Sdk.Dotnet {
       }
       if (other.WorkersAsked != 0) {
         WorkersAsked = other.WorkersAsked;
+      }
+      if (other.JoinReportedAt != 0L) {
+        JoinReportedAt = other.JoinReportedAt;
+      }
+      if (other.JoinAbandonedAt != 0L) {
+        JoinAbandonedAt = other.JoinAbandonedAt;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1603,6 +1671,14 @@ namespace Livekit.Server.Sdk.Dotnet {
             WorkersAsked = input.ReadUInt32();
             break;
           }
+          case 128: {
+            JoinReportedAt = input.ReadInt64();
+            break;
+          }
+          case 136: {
+            JoinAbandonedAt = input.ReadInt64();
+            break;
+          }
         }
       }
     #endif
@@ -1680,6 +1756,14 @@ namespace Livekit.Server.Sdk.Dotnet {
           }
           case 120: {
             WorkersAsked = input.ReadUInt32();
+            break;
+          }
+          case 128: {
+            JoinReportedAt = input.ReadInt64();
+            break;
+          }
+          case 136: {
+            JoinAbandonedAt = input.ReadInt64();
             break;
           }
         }

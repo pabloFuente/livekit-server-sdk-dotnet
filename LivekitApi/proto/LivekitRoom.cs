@@ -37,93 +37,97 @@ namespace Livekit.Server.Sdk.Dotnet {
             "YXkYByABKA0SGQoRbWF4X3BsYXlvdXRfZGVsYXkYCCABKA0SFAoMc3luY19z",
             "dHJlYW1zGAkgASgIEhYKDnJlcGxheV9lbmFibGVkGA0gASgIEioKBmFnZW50",
             "cxgOIAMoCzIaLmxpdmVraXQuUm9vbUFnZW50RGlzcGF0Y2gaKwoJVGFnc0Vu",
-            "dHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEingEKClJvb21F",
+            "dHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEiwAIKClJvb21F",
             "Z3Jlc3MSMQoEcm9vbRgBIAEoCzIjLmxpdmVraXQuUm9vbUNvbXBvc2l0ZUVn",
             "cmVzc1JlcXVlc3QSMwoLcGFydGljaXBhbnQYAyABKAsyHi5saXZla2l0LkF1",
             "dG9QYXJ0aWNpcGFudEVncmVzcxIoCgZ0cmFja3MYAiABKAsyGC5saXZla2l0",
-            "LkF1dG9UcmFja0VncmVzcyI7CglSb29tQWdlbnQSLgoKZGlzcGF0Y2hlcxgB",
-            "IAMoCzIaLmxpdmVraXQuUm9vbUFnZW50RGlzcGF0Y2giIQoQTGlzdFJvb21z",
-            "UmVxdWVzdBINCgVuYW1lcxgBIAMoCSIxChFMaXN0Um9vbXNSZXNwb25zZRIc",
-            "CgVyb29tcxgBIAMoCzINLmxpdmVraXQuUm9vbSIhChFEZWxldGVSb29tUmVx",
-            "dWVzdBIMCgRyb29tGAEgASgJIhQKEkRlbGV0ZVJvb21SZXNwb25zZSInChdM",
-            "aXN0UGFydGljaXBhbnRzUmVxdWVzdBIMCgRyb29tGAEgASgJIkoKGExpc3RQ",
-            "YXJ0aWNpcGFudHNSZXNwb25zZRIuCgxwYXJ0aWNpcGFudHMYASADKAsyGC5s",
-            "aXZla2l0LlBhcnRpY2lwYW50SW5mbyJSChdSb29tUGFydGljaXBhbnRJZGVu",
-            "dGl0eRIMCgRyb29tGAEgASgJEhAKCGlkZW50aXR5GAIgASgJEhcKD3Jldm9r",
-            "ZV90b2tlbl90cxgDIAEoAyIbChlSZW1vdmVQYXJ0aWNpcGFudFJlc3BvbnNl",
-            "IlgKFE11dGVSb29tVHJhY2tSZXF1ZXN0EgwKBHJvb20YASABKAkSEAoIaWRl",
-            "bnRpdHkYAiABKAkSEQoJdHJhY2tfc2lkGAMgASgJEg0KBW11dGVkGAQgASgI",
-            "IjoKFU11dGVSb29tVHJhY2tSZXNwb25zZRIhCgV0cmFjaxgBIAEoCzISLmxp",
-            "dmVraXQuVHJhY2tJbmZvIvoCChhVcGRhdGVQYXJ0aWNpcGFudFJlcXVlc3QS",
-            "DAoEcm9vbRgBIAEoCRIQCghpZGVudGl0eRgCIAEoCRI2CghtZXRhZGF0YRgD",
-            "IAEoCUIkslAePHJlZGFjdGVkICh7eyAuU2l6ZSB9fSBieXRlcyk+wFABEjIK",
-            "CnBlcm1pc3Npb24YBCABKAsyHi5saXZla2l0LlBhcnRpY2lwYW50UGVybWlz",
-            "c2lvbhIyCgRuYW1lGAUgASgJQiSyUB48cmVkYWN0ZWQgKHt7IC5TaXplIH19",
-            "IGJ5dGVzKT7AUAESawoKYXR0cmlidXRlcxgGIAMoCzIxLmxpdmVraXQuVXBk",
-            "YXRlUGFydGljaXBhbnRSZXF1ZXN0LkF0dHJpYnV0ZXNFbnRyeUIkslAePHJl",
-            "ZGFjdGVkICh7eyAuU2l6ZSB9fSBieXRlcyk+wFABGjEKD0F0dHJpYnV0ZXNF",
-            "bnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIpsBChpVcGRh",
-            "dGVTdWJzY3JpcHRpb25zUmVxdWVzdBIMCgRyb29tGAEgASgJEhAKCGlkZW50",
-            "aXR5GAIgASgJEhIKCnRyYWNrX3NpZHMYAyADKAkSEQoJc3Vic2NyaWJlGAQg",
-            "ASgIEjYKEnBhcnRpY2lwYW50X3RyYWNrcxgFIAMoCzIaLmxpdmVraXQuUGFy",
-            "dGljaXBhbnRUcmFja3MiHQobVXBkYXRlU3Vic2NyaXB0aW9uc1Jlc3BvbnNl",
-            "IsABCg9TZW5kRGF0YVJlcXVlc3QSDAoEcm9vbRgBIAEoCRIMCgRkYXRhGAIg",
-            "ASgMEiYKBGtpbmQYAyABKA4yGC5saXZla2l0LkRhdGFQYWNrZXQuS2luZBIc",
-            "ChBkZXN0aW5hdGlvbl9zaWRzGAQgAygJQgIYARIeChZkZXN0aW5hdGlvbl9p",
-            "ZGVudGl0aWVzGAYgAygJEhIKBXRvcGljGAUgASgJSACIAQESDQoFbm9uY2UY",
-            "ByABKAxCCAoGX3RvcGljIhIKEFNlbmREYXRhUmVzcG9uc2UiYQoZVXBkYXRl",
-            "Um9vbU1ldGFkYXRhUmVxdWVzdBIMCgRyb29tGAEgASgJEjYKCG1ldGFkYXRh",
-            "GAIgASgJQiSyUB48cmVkYWN0ZWQgKHt7IC5TaXplIH19IGJ5dGVzKT7AUAEi",
-            "owMKEVJvb21Db25maWd1cmF0aW9uEgwKBG5hbWUYASABKAkSFQoNZW1wdHlf",
-            "dGltZW91dBgCIAEoDRIZChFkZXBhcnR1cmVfdGltZW91dBgDIAEoDRIYChBt",
-            "YXhfcGFydGljaXBhbnRzGAQgASgNEjYKCG1ldGFkYXRhGAsgASgJQiSyUB48",
-            "cmVkYWN0ZWQgKHt7IC5TaXplIH19IGJ5dGVzKT7AUAESIwoGZWdyZXNzGAUg",
-            "ASgLMhMubGl2ZWtpdC5Sb29tRWdyZXNzEhkKEW1pbl9wbGF5b3V0X2RlbGF5",
-            "GAcgASgNEhkKEW1heF9wbGF5b3V0X2RlbGF5GAggASgNEhQKDHN5bmNfc3Ry",
-            "ZWFtcxgJIAEoCBIqCgZhZ2VudHMYCiADKAsyGi5saXZla2l0LlJvb21BZ2Vu",
-            "dERpc3BhdGNoEjIKBHRhZ3MYDCADKAsyJC5saXZla2l0LlJvb21Db25maWd1",
-            "cmF0aW9uLlRhZ3NFbnRyeRorCglUYWdzRW50cnkSCwoDa2V5GAEgASgJEg0K",
-            "BXZhbHVlGAIgASgJOgI4ASJVChlGb3J3YXJkUGFydGljaXBhbnRSZXF1ZXN0",
-            "EgwKBHJvb20YASABKAkSEAoIaWRlbnRpdHkYAiABKAkSGAoQZGVzdGluYXRp",
-            "b25fcm9vbRgDIAEoCSIcChpGb3J3YXJkUGFydGljaXBhbnRSZXNwb25zZSJS",
-            "ChZNb3ZlUGFydGljaXBhbnRSZXF1ZXN0EgwKBHJvb20YASABKAkSEAoIaWRl",
-            "bnRpdHkYAiABKAkSGAoQZGVzdGluYXRpb25fcm9vbRgDIAEoCSIZChdNb3Zl",
-            "UGFydGljaXBhbnRSZXNwb25zZSJ9ChFQZXJmb3JtUnBjUmVxdWVzdBIMCgRy",
-            "b29tGAEgASgJEhwKFGRlc3RpbmF0aW9uX2lkZW50aXR5GAIgASgJEg4KBm1l",
-            "dGhvZBgDIAEoCRIPCgdwYXlsb2FkGAQgASgJEhsKE3Jlc3BvbnNlX3RpbWVv",
-            "dXRfbXMYBSABKA0iJQoSUGVyZm9ybVJwY1Jlc3BvbnNlEg8KB3BheWxvYWQY",
-            "ASABKAky4ggKC1Jvb21TZXJ2aWNlEjcKCkNyZWF0ZVJvb20SGi5saXZla2l0",
-            "LkNyZWF0ZVJvb21SZXF1ZXN0Gg0ubGl2ZWtpdC5Sb29tEkIKCUxpc3RSb29t",
-            "cxIZLmxpdmVraXQuTGlzdFJvb21zUmVxdWVzdBoaLmxpdmVraXQuTGlzdFJv",
-            "b21zUmVzcG9uc2USRQoKRGVsZXRlUm9vbRIaLmxpdmVraXQuRGVsZXRlUm9v",
-            "bVJlcXVlc3QaGy5saXZla2l0LkRlbGV0ZVJvb21SZXNwb25zZRJXChBMaXN0",
-            "UGFydGljaXBhbnRzEiAubGl2ZWtpdC5MaXN0UGFydGljaXBhbnRzUmVxdWVz",
-            "dBohLmxpdmVraXQuTGlzdFBhcnRpY2lwYW50c1Jlc3BvbnNlEkwKDkdldFBh",
-            "cnRpY2lwYW50EiAubGl2ZWtpdC5Sb29tUGFydGljaXBhbnRJZGVudGl0eRoY",
-            "LmxpdmVraXQuUGFydGljaXBhbnRJbmZvElkKEVJlbW92ZVBhcnRpY2lwYW50",
-            "EiAubGl2ZWtpdC5Sb29tUGFydGljaXBhbnRJZGVudGl0eRoiLmxpdmVraXQu",
-            "UmVtb3ZlUGFydGljaXBhbnRSZXNwb25zZRJTChJNdXRlUHVibGlzaGVkVHJh",
-            "Y2sSHS5saXZla2l0Lk11dGVSb29tVHJhY2tSZXF1ZXN0Gh4ubGl2ZWtpdC5N",
-            "dXRlUm9vbVRyYWNrUmVzcG9uc2USUAoRVXBkYXRlUGFydGljaXBhbnQSIS5s",
-            "aXZla2l0LlVwZGF0ZVBhcnRpY2lwYW50UmVxdWVzdBoYLmxpdmVraXQuUGFy",
-            "dGljaXBhbnRJbmZvEmAKE1VwZGF0ZVN1YnNjcmlwdGlvbnMSIy5saXZla2l0",
-            "LlVwZGF0ZVN1YnNjcmlwdGlvbnNSZXF1ZXN0GiQubGl2ZWtpdC5VcGRhdGVT",
-            "dWJzY3JpcHRpb25zUmVzcG9uc2USPwoIU2VuZERhdGESGC5saXZla2l0LlNl",
-            "bmREYXRhUmVxdWVzdBoZLmxpdmVraXQuU2VuZERhdGFSZXNwb25zZRJHChJV",
-            "cGRhdGVSb29tTWV0YWRhdGESIi5saXZla2l0LlVwZGF0ZVJvb21NZXRhZGF0",
-            "YVJlcXVlc3QaDS5saXZla2l0LlJvb20SXQoSRm9yd2FyZFBhcnRpY2lwYW50",
-            "EiIubGl2ZWtpdC5Gb3J3YXJkUGFydGljaXBhbnRSZXF1ZXN0GiMubGl2ZWtp",
-            "dC5Gb3J3YXJkUGFydGljaXBhbnRSZXNwb25zZRJUCg9Nb3ZlUGFydGljaXBh",
-            "bnQSHy5saXZla2l0Lk1vdmVQYXJ0aWNpcGFudFJlcXVlc3QaIC5saXZla2l0",
-            "Lk1vdmVQYXJ0aWNpcGFudFJlc3BvbnNlEkUKClBlcmZvcm1ScGMSGi5saXZl",
-            "a2l0LlBlcmZvcm1ScGNSZXF1ZXN0GhsubGl2ZWtpdC5QZXJmb3JtUnBjUmVz",
-            "cG9uc2VCRlojZ2l0aHViLmNvbS9saXZla2l0L3Byb3RvY29sL2xpdmVraXSq",
-            "Ag1MaXZlS2l0LlByb3Rv6gIOTGl2ZUtpdDo6UHJvdG9iBnByb3RvMw=="));
+            "LkF1dG9UcmFja0VncmVzcxIwCgtyb29tX2VncmVzcxgEIAEoCzIbLmxpdmVr",
+            "aXQuU3RhcnRFZ3Jlc3NSZXF1ZXN0EjwKEnBhcnRpY2lwYW50X2VncmVzcxgF",
+            "IAEoCzIgLmxpdmVraXQuUGFydGljaXBhbnRFZ3Jlc3NDb25maWcSMAoMdHJh",
+            "Y2tfZWdyZXNzGAYgASgLMhoubGl2ZWtpdC5UcmFja0VncmVzc0NvbmZpZyI7",
+            "CglSb29tQWdlbnQSLgoKZGlzcGF0Y2hlcxgBIAMoCzIaLmxpdmVraXQuUm9v",
+            "bUFnZW50RGlzcGF0Y2giIQoQTGlzdFJvb21zUmVxdWVzdBINCgVuYW1lcxgB",
+            "IAMoCSIxChFMaXN0Um9vbXNSZXNwb25zZRIcCgVyb29tcxgBIAMoCzINLmxp",
+            "dmVraXQuUm9vbSIhChFEZWxldGVSb29tUmVxdWVzdBIMCgRyb29tGAEgASgJ",
+            "IhQKEkRlbGV0ZVJvb21SZXNwb25zZSInChdMaXN0UGFydGljaXBhbnRzUmVx",
+            "dWVzdBIMCgRyb29tGAEgASgJIkoKGExpc3RQYXJ0aWNpcGFudHNSZXNwb25z",
+            "ZRIuCgxwYXJ0aWNpcGFudHMYASADKAsyGC5saXZla2l0LlBhcnRpY2lwYW50",
+            "SW5mbyJSChdSb29tUGFydGljaXBhbnRJZGVudGl0eRIMCgRyb29tGAEgASgJ",
+            "EhAKCGlkZW50aXR5GAIgASgJEhcKD3Jldm9rZV90b2tlbl90cxgDIAEoAyIb",
+            "ChlSZW1vdmVQYXJ0aWNpcGFudFJlc3BvbnNlIlgKFE11dGVSb29tVHJhY2tS",
+            "ZXF1ZXN0EgwKBHJvb20YASABKAkSEAoIaWRlbnRpdHkYAiABKAkSEQoJdHJh",
+            "Y2tfc2lkGAMgASgJEg0KBW11dGVkGAQgASgIIjoKFU11dGVSb29tVHJhY2tS",
+            "ZXNwb25zZRIhCgV0cmFjaxgBIAEoCzISLmxpdmVraXQuVHJhY2tJbmZvIvoC",
+            "ChhVcGRhdGVQYXJ0aWNpcGFudFJlcXVlc3QSDAoEcm9vbRgBIAEoCRIQCghp",
+            "ZGVudGl0eRgCIAEoCRI2CghtZXRhZGF0YRgDIAEoCUIkslAePHJlZGFjdGVk",
+            "ICh7eyAuU2l6ZSB9fSBieXRlcyk+wFABEjIKCnBlcm1pc3Npb24YBCABKAsy",
+            "Hi5saXZla2l0LlBhcnRpY2lwYW50UGVybWlzc2lvbhIyCgRuYW1lGAUgASgJ",
+            "QiSyUB48cmVkYWN0ZWQgKHt7IC5TaXplIH19IGJ5dGVzKT7AUAESawoKYXR0",
+            "cmlidXRlcxgGIAMoCzIxLmxpdmVraXQuVXBkYXRlUGFydGljaXBhbnRSZXF1",
+            "ZXN0LkF0dHJpYnV0ZXNFbnRyeUIkslAePHJlZGFjdGVkICh7eyAuU2l6ZSB9",
+            "fSBieXRlcyk+wFABGjEKD0F0dHJpYnV0ZXNFbnRyeRILCgNrZXkYASABKAkS",
+            "DQoFdmFsdWUYAiABKAk6AjgBIpsBChpVcGRhdGVTdWJzY3JpcHRpb25zUmVx",
+            "dWVzdBIMCgRyb29tGAEgASgJEhAKCGlkZW50aXR5GAIgASgJEhIKCnRyYWNr",
+            "X3NpZHMYAyADKAkSEQoJc3Vic2NyaWJlGAQgASgIEjYKEnBhcnRpY2lwYW50",
+            "X3RyYWNrcxgFIAMoCzIaLmxpdmVraXQuUGFydGljaXBhbnRUcmFja3MiHQob",
+            "VXBkYXRlU3Vic2NyaXB0aW9uc1Jlc3BvbnNlIsABCg9TZW5kRGF0YVJlcXVl",
+            "c3QSDAoEcm9vbRgBIAEoCRIMCgRkYXRhGAIgASgMEiYKBGtpbmQYAyABKA4y",
+            "GC5saXZla2l0LkRhdGFQYWNrZXQuS2luZBIcChBkZXN0aW5hdGlvbl9zaWRz",
+            "GAQgAygJQgIYARIeChZkZXN0aW5hdGlvbl9pZGVudGl0aWVzGAYgAygJEhIK",
+            "BXRvcGljGAUgASgJSACIAQESDQoFbm9uY2UYByABKAxCCAoGX3RvcGljIhIK",
+            "EFNlbmREYXRhUmVzcG9uc2UiYQoZVXBkYXRlUm9vbU1ldGFkYXRhUmVxdWVz",
+            "dBIMCgRyb29tGAEgASgJEjYKCG1ldGFkYXRhGAIgASgJQiSyUB48cmVkYWN0",
+            "ZWQgKHt7IC5TaXplIH19IGJ5dGVzKT7AUAEiowMKEVJvb21Db25maWd1cmF0",
+            "aW9uEgwKBG5hbWUYASABKAkSFQoNZW1wdHlfdGltZW91dBgCIAEoDRIZChFk",
+            "ZXBhcnR1cmVfdGltZW91dBgDIAEoDRIYChBtYXhfcGFydGljaXBhbnRzGAQg",
+            "ASgNEjYKCG1ldGFkYXRhGAsgASgJQiSyUB48cmVkYWN0ZWQgKHt7IC5TaXpl",
+            "IH19IGJ5dGVzKT7AUAESIwoGZWdyZXNzGAUgASgLMhMubGl2ZWtpdC5Sb29t",
+            "RWdyZXNzEhkKEW1pbl9wbGF5b3V0X2RlbGF5GAcgASgNEhkKEW1heF9wbGF5",
+            "b3V0X2RlbGF5GAggASgNEhQKDHN5bmNfc3RyZWFtcxgJIAEoCBIqCgZhZ2Vu",
+            "dHMYCiADKAsyGi5saXZla2l0LlJvb21BZ2VudERpc3BhdGNoEjIKBHRhZ3MY",
+            "DCADKAsyJC5saXZla2l0LlJvb21Db25maWd1cmF0aW9uLlRhZ3NFbnRyeRor",
+            "CglUYWdzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASJV",
+            "ChlGb3J3YXJkUGFydGljaXBhbnRSZXF1ZXN0EgwKBHJvb20YASABKAkSEAoI",
+            "aWRlbnRpdHkYAiABKAkSGAoQZGVzdGluYXRpb25fcm9vbRgDIAEoCSIcChpG",
+            "b3J3YXJkUGFydGljaXBhbnRSZXNwb25zZSJSChZNb3ZlUGFydGljaXBhbnRS",
+            "ZXF1ZXN0EgwKBHJvb20YASABKAkSEAoIaWRlbnRpdHkYAiABKAkSGAoQZGVz",
+            "dGluYXRpb25fcm9vbRgDIAEoCSIZChdNb3ZlUGFydGljaXBhbnRSZXNwb25z",
+            "ZSJ9ChFQZXJmb3JtUnBjUmVxdWVzdBIMCgRyb29tGAEgASgJEhwKFGRlc3Rp",
+            "bmF0aW9uX2lkZW50aXR5GAIgASgJEg4KBm1ldGhvZBgDIAEoCRIPCgdwYXls",
+            "b2FkGAQgASgJEhsKE3Jlc3BvbnNlX3RpbWVvdXRfbXMYBSABKA0iJQoSUGVy",
+            "Zm9ybVJwY1Jlc3BvbnNlEg8KB3BheWxvYWQYASABKAky4ggKC1Jvb21TZXJ2",
+            "aWNlEjcKCkNyZWF0ZVJvb20SGi5saXZla2l0LkNyZWF0ZVJvb21SZXF1ZXN0",
+            "Gg0ubGl2ZWtpdC5Sb29tEkIKCUxpc3RSb29tcxIZLmxpdmVraXQuTGlzdFJv",
+            "b21zUmVxdWVzdBoaLmxpdmVraXQuTGlzdFJvb21zUmVzcG9uc2USRQoKRGVs",
+            "ZXRlUm9vbRIaLmxpdmVraXQuRGVsZXRlUm9vbVJlcXVlc3QaGy5saXZla2l0",
+            "LkRlbGV0ZVJvb21SZXNwb25zZRJXChBMaXN0UGFydGljaXBhbnRzEiAubGl2",
+            "ZWtpdC5MaXN0UGFydGljaXBhbnRzUmVxdWVzdBohLmxpdmVraXQuTGlzdFBh",
+            "cnRpY2lwYW50c1Jlc3BvbnNlEkwKDkdldFBhcnRpY2lwYW50EiAubGl2ZWtp",
+            "dC5Sb29tUGFydGljaXBhbnRJZGVudGl0eRoYLmxpdmVraXQuUGFydGljaXBh",
+            "bnRJbmZvElkKEVJlbW92ZVBhcnRpY2lwYW50EiAubGl2ZWtpdC5Sb29tUGFy",
+            "dGljaXBhbnRJZGVudGl0eRoiLmxpdmVraXQuUmVtb3ZlUGFydGljaXBhbnRS",
+            "ZXNwb25zZRJTChJNdXRlUHVibGlzaGVkVHJhY2sSHS5saXZla2l0Lk11dGVS",
+            "b29tVHJhY2tSZXF1ZXN0Gh4ubGl2ZWtpdC5NdXRlUm9vbVRyYWNrUmVzcG9u",
+            "c2USUAoRVXBkYXRlUGFydGljaXBhbnQSIS5saXZla2l0LlVwZGF0ZVBhcnRp",
+            "Y2lwYW50UmVxdWVzdBoYLmxpdmVraXQuUGFydGljaXBhbnRJbmZvEmAKE1Vw",
+            "ZGF0ZVN1YnNjcmlwdGlvbnMSIy5saXZla2l0LlVwZGF0ZVN1YnNjcmlwdGlv",
+            "bnNSZXF1ZXN0GiQubGl2ZWtpdC5VcGRhdGVTdWJzY3JpcHRpb25zUmVzcG9u",
+            "c2USPwoIU2VuZERhdGESGC5saXZla2l0LlNlbmREYXRhUmVxdWVzdBoZLmxp",
+            "dmVraXQuU2VuZERhdGFSZXNwb25zZRJHChJVcGRhdGVSb29tTWV0YWRhdGES",
+            "Ii5saXZla2l0LlVwZGF0ZVJvb21NZXRhZGF0YVJlcXVlc3QaDS5saXZla2l0",
+            "LlJvb20SXQoSRm9yd2FyZFBhcnRpY2lwYW50EiIubGl2ZWtpdC5Gb3J3YXJk",
+            "UGFydGljaXBhbnRSZXF1ZXN0GiMubGl2ZWtpdC5Gb3J3YXJkUGFydGljaXBh",
+            "bnRSZXNwb25zZRJUCg9Nb3ZlUGFydGljaXBhbnQSHy5saXZla2l0Lk1vdmVQ",
+            "YXJ0aWNpcGFudFJlcXVlc3QaIC5saXZla2l0Lk1vdmVQYXJ0aWNpcGFudFJl",
+            "c3BvbnNlEkUKClBlcmZvcm1ScGMSGi5saXZla2l0LlBlcmZvcm1ScGNSZXF1",
+            "ZXN0GhsubGl2ZWtpdC5QZXJmb3JtUnBjUmVzcG9uc2VCRlojZ2l0aHViLmNv",
+            "bS9saXZla2l0L3Byb3RvY29sL2xpdmVraXSqAg1MaXZlS2l0LlByb3Rv6gIO",
+            "TGl2ZUtpdDo6UHJvdG9iBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Livekit.Server.Sdk.Dotnet.LivekitModelsReflection.Descriptor, global::Livekit.Server.Sdk.Dotnet.LivekitEgressReflection.Descriptor, global::Livekit.Server.Sdk.Dotnet.LivekitAgentDispatchReflection.Descriptor, global::Livekit.Server.Sdk.Dotnet.OptionsReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.CreateRoomRequest), global::Livekit.Server.Sdk.Dotnet.CreateRoomRequest.Parser, new[]{ "Name", "RoomPreset", "EmptyTimeout", "DepartureTimeout", "MaxParticipants", "NodeId", "Metadata", "Tags", "Egress", "MinPlayoutDelay", "MaxPlayoutDelay", "SyncStreams", "ReplayEnabled", "Agents" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, }),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.RoomEgress), global::Livekit.Server.Sdk.Dotnet.RoomEgress.Parser, new[]{ "Room", "Participant", "Tracks" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.RoomEgress), global::Livekit.Server.Sdk.Dotnet.RoomEgress.Parser, new[]{ "Room", "Participant", "Tracks", "RoomEgress_", "ParticipantEgress", "TrackEgress" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.RoomAgent), global::Livekit.Server.Sdk.Dotnet.RoomAgent.Parser, new[]{ "Dispatches" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.ListRoomsRequest), global::Livekit.Server.Sdk.Dotnet.ListRoomsRequest.Parser, new[]{ "Names" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.ListRoomsResponse), global::Livekit.Server.Sdk.Dotnet.ListRoomsResponse.Parser, new[]{ "Rooms" }, null, null, null, null),
@@ -898,6 +902,9 @@ namespace Livekit.Server.Sdk.Dotnet {
       room_ = other.room_ != null ? other.room_.Clone() : null;
       participant_ = other.participant_ != null ? other.participant_.Clone() : null;
       tracks_ = other.tracks_ != null ? other.tracks_.Clone() : null;
+      roomEgress_ = other.roomEgress_ != null ? other.roomEgress_.Clone() : null;
+      participantEgress_ = other.participantEgress_ != null ? other.participantEgress_.Clone() : null;
+      trackEgress_ = other.trackEgress_ != null ? other.trackEgress_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -943,6 +950,45 @@ namespace Livekit.Server.Sdk.Dotnet {
       }
     }
 
+    /// <summary>Field number for the "room_egress" field.</summary>
+    public const int RoomEgress_FieldNumber = 4;
+    private global::Livekit.Server.Sdk.Dotnet.StartEgressRequest roomEgress_;
+    /// <summary>
+    /// room_name is replaced with the room's name
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Livekit.Server.Sdk.Dotnet.StartEgressRequest RoomEgress_ {
+      get { return roomEgress_; }
+      set {
+        roomEgress_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "participant_egress" field.</summary>
+    public const int ParticipantEgressFieldNumber = 5;
+    private global::Livekit.Server.Sdk.Dotnet.ParticipantEgressConfig participantEgress_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Livekit.Server.Sdk.Dotnet.ParticipantEgressConfig ParticipantEgress {
+      get { return participantEgress_; }
+      set {
+        participantEgress_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "track_egress" field.</summary>
+    public const int TrackEgressFieldNumber = 6;
+    private global::Livekit.Server.Sdk.Dotnet.TrackEgressConfig trackEgress_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Livekit.Server.Sdk.Dotnet.TrackEgressConfig TrackEgress {
+      get { return trackEgress_; }
+      set {
+        trackEgress_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -961,6 +1007,9 @@ namespace Livekit.Server.Sdk.Dotnet {
       if (!object.Equals(Room, other.Room)) return false;
       if (!object.Equals(Participant, other.Participant)) return false;
       if (!object.Equals(Tracks, other.Tracks)) return false;
+      if (!object.Equals(RoomEgress_, other.RoomEgress_)) return false;
+      if (!object.Equals(ParticipantEgress, other.ParticipantEgress)) return false;
+      if (!object.Equals(TrackEgress, other.TrackEgress)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -971,6 +1020,9 @@ namespace Livekit.Server.Sdk.Dotnet {
       if (room_ != null) hash ^= Room.GetHashCode();
       if (participant_ != null) hash ^= Participant.GetHashCode();
       if (tracks_ != null) hash ^= Tracks.GetHashCode();
+      if (roomEgress_ != null) hash ^= RoomEgress_.GetHashCode();
+      if (participantEgress_ != null) hash ^= ParticipantEgress.GetHashCode();
+      if (trackEgress_ != null) hash ^= TrackEgress.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1001,6 +1053,18 @@ namespace Livekit.Server.Sdk.Dotnet {
         output.WriteRawTag(26);
         output.WriteMessage(Participant);
       }
+      if (roomEgress_ != null) {
+        output.WriteRawTag(34);
+        output.WriteMessage(RoomEgress_);
+      }
+      if (participantEgress_ != null) {
+        output.WriteRawTag(42);
+        output.WriteMessage(ParticipantEgress);
+      }
+      if (trackEgress_ != null) {
+        output.WriteRawTag(50);
+        output.WriteMessage(TrackEgress);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1023,6 +1087,18 @@ namespace Livekit.Server.Sdk.Dotnet {
         output.WriteRawTag(26);
         output.WriteMessage(Participant);
       }
+      if (roomEgress_ != null) {
+        output.WriteRawTag(34);
+        output.WriteMessage(RoomEgress_);
+      }
+      if (participantEgress_ != null) {
+        output.WriteRawTag(42);
+        output.WriteMessage(ParticipantEgress);
+      }
+      if (trackEgress_ != null) {
+        output.WriteRawTag(50);
+        output.WriteMessage(TrackEgress);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1041,6 +1117,15 @@ namespace Livekit.Server.Sdk.Dotnet {
       }
       if (tracks_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(Tracks);
+      }
+      if (roomEgress_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(RoomEgress_);
+      }
+      if (participantEgress_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(ParticipantEgress);
+      }
+      if (trackEgress_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(TrackEgress);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1071,6 +1156,24 @@ namespace Livekit.Server.Sdk.Dotnet {
           Tracks = new global::Livekit.Server.Sdk.Dotnet.AutoTrackEgress();
         }
         Tracks.MergeFrom(other.Tracks);
+      }
+      if (other.roomEgress_ != null) {
+        if (roomEgress_ == null) {
+          RoomEgress_ = new global::Livekit.Server.Sdk.Dotnet.StartEgressRequest();
+        }
+        RoomEgress_.MergeFrom(other.RoomEgress_);
+      }
+      if (other.participantEgress_ != null) {
+        if (participantEgress_ == null) {
+          ParticipantEgress = new global::Livekit.Server.Sdk.Dotnet.ParticipantEgressConfig();
+        }
+        ParticipantEgress.MergeFrom(other.ParticipantEgress);
+      }
+      if (other.trackEgress_ != null) {
+        if (trackEgress_ == null) {
+          TrackEgress = new global::Livekit.Server.Sdk.Dotnet.TrackEgressConfig();
+        }
+        TrackEgress.MergeFrom(other.TrackEgress);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1112,6 +1215,27 @@ namespace Livekit.Server.Sdk.Dotnet {
             input.ReadMessage(Participant);
             break;
           }
+          case 34: {
+            if (roomEgress_ == null) {
+              RoomEgress_ = new global::Livekit.Server.Sdk.Dotnet.StartEgressRequest();
+            }
+            input.ReadMessage(RoomEgress_);
+            break;
+          }
+          case 42: {
+            if (participantEgress_ == null) {
+              ParticipantEgress = new global::Livekit.Server.Sdk.Dotnet.ParticipantEgressConfig();
+            }
+            input.ReadMessage(ParticipantEgress);
+            break;
+          }
+          case 50: {
+            if (trackEgress_ == null) {
+              TrackEgress = new global::Livekit.Server.Sdk.Dotnet.TrackEgressConfig();
+            }
+            input.ReadMessage(TrackEgress);
+            break;
+          }
         }
       }
     #endif
@@ -1150,6 +1274,27 @@ namespace Livekit.Server.Sdk.Dotnet {
               Participant = new global::Livekit.Server.Sdk.Dotnet.AutoParticipantEgress();
             }
             input.ReadMessage(Participant);
+            break;
+          }
+          case 34: {
+            if (roomEgress_ == null) {
+              RoomEgress_ = new global::Livekit.Server.Sdk.Dotnet.StartEgressRequest();
+            }
+            input.ReadMessage(RoomEgress_);
+            break;
+          }
+          case 42: {
+            if (participantEgress_ == null) {
+              ParticipantEgress = new global::Livekit.Server.Sdk.Dotnet.ParticipantEgressConfig();
+            }
+            input.ReadMessage(ParticipantEgress);
+            break;
+          }
+          case 50: {
+            if (trackEgress_ == null) {
+              TrackEgress = new global::Livekit.Server.Sdk.Dotnet.TrackEgressConfig();
+            }
+            input.ReadMessage(TrackEgress);
             break;
           }
         }
