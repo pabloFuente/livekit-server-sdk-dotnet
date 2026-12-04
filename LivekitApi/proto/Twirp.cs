@@ -742,6 +742,53 @@ public class Twirp {
     return SendAsync(client, Routes.SIP.TransferSIPParticipant, req, global::Livekit.Server.Sdk.Dotnet.TransferSIPParticipantResponse.Parser, configureRequest, cancellationToken);
   }
 
+  // LiveKit Cloud only. Requires SIP `call` permission. While a call has a sensitive input, the
+  // caller's voice is silenced and their keypad digits reach only participants that can receive
+  // SC_CALL_INPUT.
+  public static global::System.Threading.Tasks.Task<global::Livekit.Server.Sdk.Dotnet.SensitiveInputInfo> StartSIPSensitiveInput(
+      global::System.Net.Http.HttpClient client,
+      global::Livekit.Server.Sdk.Dotnet.StartSIPSensitiveInputRequest req) {
+    return StartSIPSensitiveInput(client, req, null, default(global::System.Threading.CancellationToken));
+  }
+
+  public static global::System.Threading.Tasks.Task<global::Livekit.Server.Sdk.Dotnet.SensitiveInputInfo> StartSIPSensitiveInput(
+      global::System.Net.Http.HttpClient client,
+      global::Livekit.Server.Sdk.Dotnet.StartSIPSensitiveInputRequest req,
+      global::System.Action<global::System.Net.Http.HttpRequestMessage> configureRequest = null,
+      global::System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken)) {
+    return SendAsync(client, Routes.SIP.StartSIPSensitiveInput, req, global::Livekit.Server.Sdk.Dotnet.SensitiveInputInfo.Parser, configureRequest, cancellationToken);
+  }
+
+  // LiveKit Cloud only. Requires SIP `call` permission.
+  public static global::System.Threading.Tasks.Task<global::Livekit.Server.Sdk.Dotnet.StopSensitiveInputResponse> StopSIPSensitiveInput(
+      global::System.Net.Http.HttpClient client,
+      global::Livekit.Server.Sdk.Dotnet.StopSIPSensitiveInputRequest req) {
+    return StopSIPSensitiveInput(client, req, null, default(global::System.Threading.CancellationToken));
+  }
+
+  public static global::System.Threading.Tasks.Task<global::Livekit.Server.Sdk.Dotnet.StopSensitiveInputResponse> StopSIPSensitiveInput(
+      global::System.Net.Http.HttpClient client,
+      global::Livekit.Server.Sdk.Dotnet.StopSIPSensitiveInputRequest req,
+      global::System.Action<global::System.Net.Http.HttpRequestMessage> configureRequest = null,
+      global::System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken)) {
+    return SendAsync(client, Routes.SIP.StopSIPSensitiveInput, req, global::Livekit.Server.Sdk.Dotnet.StopSensitiveInputResponse.Parser, configureRequest, cancellationToken);
+  }
+
+  // LiveKit Cloud only. Requires SIP `call` permission.
+  public static global::System.Threading.Tasks.Task<global::Livekit.Server.Sdk.Dotnet.ListSensitiveInputsResponse> ListSIPSensitiveInputs(
+      global::System.Net.Http.HttpClient client,
+      global::Livekit.Server.Sdk.Dotnet.ListSIPSensitiveInputsRequest req) {
+    return ListSIPSensitiveInputs(client, req, null, default(global::System.Threading.CancellationToken));
+  }
+
+  public static global::System.Threading.Tasks.Task<global::Livekit.Server.Sdk.Dotnet.ListSensitiveInputsResponse> ListSIPSensitiveInputs(
+      global::System.Net.Http.HttpClient client,
+      global::Livekit.Server.Sdk.Dotnet.ListSIPSensitiveInputsRequest req,
+      global::System.Action<global::System.Net.Http.HttpRequestMessage> configureRequest = null,
+      global::System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken)) {
+    return SendAsync(client, Routes.SIP.ListSIPSensitiveInputs, req, global::Livekit.Server.Sdk.Dotnet.ListSensitiveInputsResponse.Parser, configureRequest, cancellationToken);
+  }
+
   public static global::System.Threading.Tasks.Task<global::Livekit.Server.Sdk.Dotnet.DialWhatsAppCallResponse> DialWhatsAppCall(
       global::System.Net.Http.HttpClient client,
       global::Livekit.Server.Sdk.Dotnet.DialWhatsAppCallRequest req) {
@@ -810,6 +857,52 @@ public class Twirp {
       global::System.Action<global::System.Net.Http.HttpRequestMessage> configureRequest = null,
       global::System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken)) {
     return SendAsync(client, Routes.Connector.ConnectTwilioCall, req, global::Livekit.Server.Sdk.Dotnet.ConnectTwilioCallResponse.Parser, configureRequest, cancellationToken);
+  }
+
+  // LiveKit Cloud only, not supported yet. Requires `roomCreate` permission. StartSIPSensitiveInput
+  // for WhatsApp and Twilio calls.
+  public static global::System.Threading.Tasks.Task<global::Livekit.Server.Sdk.Dotnet.SensitiveInputInfo> StartConnectorSensitiveInput(
+      global::System.Net.Http.HttpClient client,
+      global::Livekit.Server.Sdk.Dotnet.StartConnectorSensitiveInputRequest req) {
+    return StartConnectorSensitiveInput(client, req, null, default(global::System.Threading.CancellationToken));
+  }
+
+  public static global::System.Threading.Tasks.Task<global::Livekit.Server.Sdk.Dotnet.SensitiveInputInfo> StartConnectorSensitiveInput(
+      global::System.Net.Http.HttpClient client,
+      global::Livekit.Server.Sdk.Dotnet.StartConnectorSensitiveInputRequest req,
+      global::System.Action<global::System.Net.Http.HttpRequestMessage> configureRequest = null,
+      global::System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken)) {
+    return SendAsync(client, Routes.Connector.StartConnectorSensitiveInput, req, global::Livekit.Server.Sdk.Dotnet.SensitiveInputInfo.Parser, configureRequest, cancellationToken);
+  }
+
+  // LiveKit Cloud only, not supported yet. Requires `roomCreate` permission.
+  public static global::System.Threading.Tasks.Task<global::Livekit.Server.Sdk.Dotnet.StopSensitiveInputResponse> StopConnectorSensitiveInput(
+      global::System.Net.Http.HttpClient client,
+      global::Livekit.Server.Sdk.Dotnet.StopConnectorSensitiveInputRequest req) {
+    return StopConnectorSensitiveInput(client, req, null, default(global::System.Threading.CancellationToken));
+  }
+
+  public static global::System.Threading.Tasks.Task<global::Livekit.Server.Sdk.Dotnet.StopSensitiveInputResponse> StopConnectorSensitiveInput(
+      global::System.Net.Http.HttpClient client,
+      global::Livekit.Server.Sdk.Dotnet.StopConnectorSensitiveInputRequest req,
+      global::System.Action<global::System.Net.Http.HttpRequestMessage> configureRequest = null,
+      global::System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken)) {
+    return SendAsync(client, Routes.Connector.StopConnectorSensitiveInput, req, global::Livekit.Server.Sdk.Dotnet.StopSensitiveInputResponse.Parser, configureRequest, cancellationToken);
+  }
+
+  // LiveKit Cloud only, not supported yet. Requires `roomCreate` permission.
+  public static global::System.Threading.Tasks.Task<global::Livekit.Server.Sdk.Dotnet.ListSensitiveInputsResponse> ListConnectorSensitiveInputs(
+      global::System.Net.Http.HttpClient client,
+      global::Livekit.Server.Sdk.Dotnet.ListConnectorSensitiveInputsRequest req) {
+    return ListConnectorSensitiveInputs(client, req, null, default(global::System.Threading.CancellationToken));
+  }
+
+  public static global::System.Threading.Tasks.Task<global::Livekit.Server.Sdk.Dotnet.ListSensitiveInputsResponse> ListConnectorSensitiveInputs(
+      global::System.Net.Http.HttpClient client,
+      global::Livekit.Server.Sdk.Dotnet.ListConnectorSensitiveInputsRequest req,
+      global::System.Action<global::System.Net.Http.HttpRequestMessage> configureRequest = null,
+      global::System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken)) {
+    return SendAsync(client, Routes.Connector.ListConnectorSensitiveInputs, req, global::Livekit.Server.Sdk.Dotnet.ListSensitiveInputsResponse.Parser, configureRequest, cancellationToken);
   }
 
   // Search available phone numbers in inventory
@@ -988,6 +1081,9 @@ public class Twirp {
       internal const string DeleteSIPDispatchRule = "twirp/livekit.SIP/DeleteSIPDispatchRule";
       internal const string CreateSIPParticipant = "twirp/livekit.SIP/CreateSIPParticipant";
       internal const string TransferSIPParticipant = "twirp/livekit.SIP/TransferSIPParticipant";
+      internal const string StartSIPSensitiveInput = "twirp/livekit.SIP/StartSIPSensitiveInput";
+      internal const string StopSIPSensitiveInput = "twirp/livekit.SIP/StopSIPSensitiveInput";
+      internal const string ListSIPSensitiveInputs = "twirp/livekit.SIP/ListSIPSensitiveInputs";
     }
     internal static class Connector {
       internal const string DialWhatsAppCall = "twirp/livekit.Connector/DialWhatsAppCall";
@@ -995,6 +1091,9 @@ public class Twirp {
       internal const string ConnectWhatsAppCall = "twirp/livekit.Connector/ConnectWhatsAppCall";
       internal const string AcceptWhatsAppCall = "twirp/livekit.Connector/AcceptWhatsAppCall";
       internal const string ConnectTwilioCall = "twirp/livekit.Connector/ConnectTwilioCall";
+      internal const string StartConnectorSensitiveInput = "twirp/livekit.Connector/StartConnectorSensitiveInput";
+      internal const string StopConnectorSensitiveInput = "twirp/livekit.Connector/StopConnectorSensitiveInput";
+      internal const string ListConnectorSensitiveInputs = "twirp/livekit.Connector/ListConnectorSensitiveInputs";
     }
     internal static class PhoneNumberService {
       internal const string SearchPhoneNumbers = "twirp/livekit.PhoneNumberService/SearchPhoneNumbers";

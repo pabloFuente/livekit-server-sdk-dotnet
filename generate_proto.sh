@@ -48,10 +48,33 @@ if [ ! -d "$API_PROTOCOL" ]; then
     exit 1
 fi
 
+# exposure/options.proto and logger/options.proto both generate Options.cs with the classes
+# OptionsReflection and OptionsExtensions in the csharp_namespace "LiveKit.Proto", which collide.
+# The submodule is never patched: a copy of exposure/options.proto in a C# namespace of its own,
+# "LiveKit.Proto.Exposure" (Livekit.Server.Sdk.Dotnet.Exposure once moved below), shadows the
+# original through the first -I of both calls, so the protos that import it refer to its classes
+# by that namespace. It is compiled on its own, to ExposureOptions.cs.
+PATCHED_PROTOCOL="$TOOLS_BIN/protobufs"
+mkdir -p "$PATCHED_PROTOCOL/exposure" "$TOOLS_BIN/exposure_out"
+sed 's|^option csharp_namespace = "LiveKit\.Proto";$|option csharp_namespace = "LiveKit.Proto.Exposure";|' \
+    "$API_PROTOCOL"/exposure/options.proto >"$PATCHED_PROTOCOL"/exposure/options.proto
+if ! grep -q '^option csharp_namespace = "LiveKit.Proto.Exposure";$' "$PATCHED_PROTOCOL"/exposure/options.proto; then
+    echo "Error: could not set the C# namespace of exposure/options.proto; update generate_proto.sh." >&2
+    exit 1
+fi
+
 rm -rf "$API_OUT_CSHARP"
 mkdir -p "$API_OUT_CSHARP"
 
 protoc \
+    -I="$PATCHED_PROTOCOL" \
+    -I="$API_PROTOCOL" \
+    --csharp_out="$TOOLS_BIN/exposure_out" \
+    "$PATCHED_PROTOCOL"/exposure/options.proto
+mv "$TOOLS_BIN/exposure_out/Options.cs" "$API_OUT_CSHARP/ExposureOptions.cs"
+
+protoc \
+    -I="$PATCHED_PROTOCOL" \
     -I="$API_PROTOCOL" \
     --csharp_out="$API_OUT_CSHARP" \
     "$API_PROTOCOL"/livekit_agent_dispatch.proto \

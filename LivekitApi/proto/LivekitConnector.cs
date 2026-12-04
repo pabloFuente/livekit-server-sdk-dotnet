@@ -26,24 +26,47 @@ namespace Livekit.Server.Sdk.Dotnet {
           string.Concat(
             "ChdsaXZla2l0X2Nvbm5lY3Rvci5wcm90bxIHbGl2ZWtpdBogbGl2ZWtpdF9j",
             "b25uZWN0b3Jfd2hhdHNhcHAucHJvdG8aHmxpdmVraXRfY29ubmVjdG9yX3R3",
-            "aWxpby5wcm90byo6Cg1Db25uZWN0b3JUeXBlEg8KC1Vuc3BlY2lmaWVkEAAS",
-            "DAoIV2hhdHNBcHAQARIKCgZUd2lsaW8QAjLsAwoJQ29ubmVjdG9yElcKEERp",
-            "YWxXaGF0c0FwcENhbGwSIC5saXZla2l0LkRpYWxXaGF0c0FwcENhbGxSZXF1",
-            "ZXN0GiEubGl2ZWtpdC5EaWFsV2hhdHNBcHBDYWxsUmVzcG9uc2USaQoWRGlz",
-            "Y29ubmVjdFdoYXRzQXBwQ2FsbBImLmxpdmVraXQuRGlzY29ubmVjdFdoYXRz",
-            "QXBwQ2FsbFJlcXVlc3QaJy5saXZla2l0LkRpc2Nvbm5lY3RXaGF0c0FwcENh",
-            "bGxSZXNwb25zZRJgChNDb25uZWN0V2hhdHNBcHBDYWxsEiMubGl2ZWtpdC5D",
-            "b25uZWN0V2hhdHNBcHBDYWxsUmVxdWVzdBokLmxpdmVraXQuQ29ubmVjdFdo",
-            "YXRzQXBwQ2FsbFJlc3BvbnNlEl0KEkFjY2VwdFdoYXRzQXBwQ2FsbBIiLmxp",
-            "dmVraXQuQWNjZXB0V2hhdHNBcHBDYWxsUmVxdWVzdBojLmxpdmVraXQuQWNj",
-            "ZXB0V2hhdHNBcHBDYWxsUmVzcG9uc2USWgoRQ29ubmVjdFR3aWxpb0NhbGwS",
-            "IS5saXZla2l0LkNvbm5lY3RUd2lsaW9DYWxsUmVxdWVzdBoiLmxpdmVraXQu",
-            "Q29ubmVjdFR3aWxpb0NhbGxSZXNwb25zZUJGWiNnaXRodWIuY29tL2xpdmVr",
-            "aXQvcHJvdG9jb2wvbGl2ZWtpdKoCDUxpdmVLaXQuUHJvdG/qAg5MaXZlS2l0",
-            "OjpQcm90b2IGcHJvdG8z"));
+            "aWxpby5wcm90bxoUbGl2ZWtpdF9tb2RlbHMucHJvdG8aFGxvZ2dlci9vcHRp",
+            "b25zLnByb3RvIocBCiNTdGFydENvbm5lY3RvclNlbnNpdGl2ZUlucHV0UmVx",
+            "dWVzdBItChB3aGF0c2FwcF9jYWxsX2lkGAEgASgJQhG6UA53aGF0c2FwcENh",
+            "bGxJREgAEikKDnR3aWxpb19jYWxsX2lkGAIgASgJQg+6UAx0d2lsaW9DYWxs",
+            "SURIAEIGCgRjYWxsIrcBCiJTdG9wQ29ubmVjdG9yU2Vuc2l0aXZlSW5wdXRS",
+            "ZXF1ZXN0Ei0KEHdoYXRzYXBwX2NhbGxfaWQYASABKAlCEbpQDndoYXRzYXBw",
+            "Q2FsbElESAASKQoOdHdpbGlvX2NhbGxfaWQYAiABKAlCD7pQDHR3aWxpb0Nh",
+            "bGxJREgAEi8KEnNlbnNpdGl2ZV9pbnB1dF9pZBgDIAEoCUITulAQc2Vuc2l0",
+            "aXZlSW5wdXRJREIGCgRjYWxsIocBCiNMaXN0Q29ubmVjdG9yU2Vuc2l0aXZl",
+            "SW5wdXRzUmVxdWVzdBItChB3aGF0c2FwcF9jYWxsX2lkGAEgASgJQhG6UA53",
+            "aGF0c2FwcENhbGxJREgAEikKDnR3aWxpb19jYWxsX2lkGAIgASgJQg+6UAx0",
+            "d2lsaW9DYWxsSURIAEIGCgRjYWxsKjoKDUNvbm5lY3RvclR5cGUSDwoLVW5z",
+            "cGVjaWZpZWQQABIMCghXaGF0c0FwcBABEgoKBlR3aWxpbxACMrwGCglDb25u",
+            "ZWN0b3ISVwoQRGlhbFdoYXRzQXBwQ2FsbBIgLmxpdmVraXQuRGlhbFdoYXRz",
+            "QXBwQ2FsbFJlcXVlc3QaIS5saXZla2l0LkRpYWxXaGF0c0FwcENhbGxSZXNw",
+            "b25zZRJpChZEaXNjb25uZWN0V2hhdHNBcHBDYWxsEiYubGl2ZWtpdC5EaXNj",
+            "b25uZWN0V2hhdHNBcHBDYWxsUmVxdWVzdBonLmxpdmVraXQuRGlzY29ubmVj",
+            "dFdoYXRzQXBwQ2FsbFJlc3BvbnNlEmAKE0Nvbm5lY3RXaGF0c0FwcENhbGwS",
+            "Iy5saXZla2l0LkNvbm5lY3RXaGF0c0FwcENhbGxSZXF1ZXN0GiQubGl2ZWtp",
+            "dC5Db25uZWN0V2hhdHNBcHBDYWxsUmVzcG9uc2USXQoSQWNjZXB0V2hhdHNB",
+            "cHBDYWxsEiIubGl2ZWtpdC5BY2NlcHRXaGF0c0FwcENhbGxSZXF1ZXN0GiMu",
+            "bGl2ZWtpdC5BY2NlcHRXaGF0c0FwcENhbGxSZXNwb25zZRJaChFDb25uZWN0",
+            "VHdpbGlvQ2FsbBIhLmxpdmVraXQuQ29ubmVjdFR3aWxpb0NhbGxSZXF1ZXN0",
+            "GiIubGl2ZWtpdC5Db25uZWN0VHdpbGlvQ2FsbFJlc3BvbnNlEmkKHFN0YXJ0",
+            "Q29ubmVjdG9yU2Vuc2l0aXZlSW5wdXQSLC5saXZla2l0LlN0YXJ0Q29ubmVj",
+            "dG9yU2Vuc2l0aXZlSW5wdXRSZXF1ZXN0GhsubGl2ZWtpdC5TZW5zaXRpdmVJ",
+            "bnB1dEluZm8SbwobU3RvcENvbm5lY3RvclNlbnNpdGl2ZUlucHV0EisubGl2",
+            "ZWtpdC5TdG9wQ29ubmVjdG9yU2Vuc2l0aXZlSW5wdXRSZXF1ZXN0GiMubGl2",
+            "ZWtpdC5TdG9wU2Vuc2l0aXZlSW5wdXRSZXNwb25zZRJyChxMaXN0Q29ubmVj",
+            "dG9yU2Vuc2l0aXZlSW5wdXRzEiwubGl2ZWtpdC5MaXN0Q29ubmVjdG9yU2Vu",
+            "c2l0aXZlSW5wdXRzUmVxdWVzdBokLmxpdmVraXQuTGlzdFNlbnNpdGl2ZUlu",
+            "cHV0c1Jlc3BvbnNlQkZaI2dpdGh1Yi5jb20vbGl2ZWtpdC9wcm90b2NvbC9s",
+            "aXZla2l0qgINTGl2ZUtpdC5Qcm90b+oCDkxpdmVLaXQ6OlByb3RvYgZwcm90",
+            "bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
-          new pbr::FileDescriptor[] { global::Livekit.Server.Sdk.Dotnet.LivekitConnectorWhatsappReflection.Descriptor, global::Livekit.Server.Sdk.Dotnet.LivekitConnectorTwilioReflection.Descriptor, },
-          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Livekit.Server.Sdk.Dotnet.ConnectorType), }, null, null));
+          new pbr::FileDescriptor[] { global::Livekit.Server.Sdk.Dotnet.LivekitConnectorWhatsappReflection.Descriptor, global::Livekit.Server.Sdk.Dotnet.LivekitConnectorTwilioReflection.Descriptor, global::Livekit.Server.Sdk.Dotnet.LivekitModelsReflection.Descriptor, global::Livekit.Server.Sdk.Dotnet.OptionsReflection.Descriptor, },
+          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Livekit.Server.Sdk.Dotnet.ConnectorType), }, null, new pbr::GeneratedClrTypeInfo[] {
+            new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.StartConnectorSensitiveInputRequest), global::Livekit.Server.Sdk.Dotnet.StartConnectorSensitiveInputRequest.Parser, new[]{ "WhatsappCallId", "TwilioCallId" }, new[]{ "Call" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.StopConnectorSensitiveInputRequest), global::Livekit.Server.Sdk.Dotnet.StopConnectorSensitiveInputRequest.Parser, new[]{ "WhatsappCallId", "TwilioCallId", "SensitiveInputId" }, new[]{ "Call" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.ListConnectorSensitiveInputsRequest), global::Livekit.Server.Sdk.Dotnet.ListConnectorSensitiveInputsRequest.Parser, new[]{ "WhatsappCallId", "TwilioCallId" }, new[]{ "Call" }, null, null, null)
+          }));
     }
     #endregion
 
@@ -53,6 +76,952 @@ namespace Livekit.Server.Sdk.Dotnet {
     [pbr::OriginalName("Unspecified")] Unspecified = 0,
     [pbr::OriginalName("WhatsApp")] WhatsApp = 1,
     [pbr::OriginalName("Twilio")] Twilio = 2,
+  }
+
+  #endregion
+
+  #region Messages
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class StartConnectorSensitiveInputRequest : pb::IMessage<StartConnectorSensitiveInputRequest>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<StartConnectorSensitiveInputRequest> _parser = new pb::MessageParser<StartConnectorSensitiveInputRequest>(() => new StartConnectorSensitiveInputRequest());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<StartConnectorSensitiveInputRequest> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Livekit.Server.Sdk.Dotnet.LivekitConnectorReflection.Descriptor.MessageTypes[0]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public StartConnectorSensitiveInputRequest() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public StartConnectorSensitiveInputRequest(StartConnectorSensitiveInputRequest other) : this() {
+      switch (other.CallCase) {
+        case CallOneofCase.WhatsappCallId:
+          WhatsappCallId = other.WhatsappCallId;
+          break;
+        case CallOneofCase.TwilioCallId:
+          TwilioCallId = other.TwilioCallId;
+          break;
+      }
+
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public StartConnectorSensitiveInputRequest Clone() {
+      return new StartConnectorSensitiveInputRequest(this);
+    }
+
+    /// <summary>Field number for the "whatsapp_call_id" field.</summary>
+    public const int WhatsappCallIdFieldNumber = 1;
+    /// <summary>
+    /// DialWhatsAppCallResponse.whatsapp_call_id, or the ID passed to AcceptWhatsAppCall.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string WhatsappCallId {
+      get { return HasWhatsappCallId ? (string) call_ : ""; }
+      set {
+        call_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+        callCase_ = CallOneofCase.WhatsappCallId;
+      }
+    }
+    /// <summary>Gets whether the "whatsapp_call_id" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasWhatsappCallId {
+      get { return callCase_ == CallOneofCase.WhatsappCallId; }
+    }
+    /// <summary> Clears the value of the oneof if it's currently set to "whatsapp_call_id" </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearWhatsappCallId() {
+      if (HasWhatsappCallId) {
+        ClearCall();
+      }
+    }
+
+    /// <summary>Field number for the "twilio_call_id" field.</summary>
+    public const int TwilioCallIdFieldNumber = 2;
+    /// <summary>
+    /// ConnectTwilioCallResponse.call_id, not Twilio's CallSid.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string TwilioCallId {
+      get { return HasTwilioCallId ? (string) call_ : ""; }
+      set {
+        call_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+        callCase_ = CallOneofCase.TwilioCallId;
+      }
+    }
+    /// <summary>Gets whether the "twilio_call_id" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasTwilioCallId {
+      get { return callCase_ == CallOneofCase.TwilioCallId; }
+    }
+    /// <summary> Clears the value of the oneof if it's currently set to "twilio_call_id" </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearTwilioCallId() {
+      if (HasTwilioCallId) {
+        ClearCall();
+      }
+    }
+
+    private object call_;
+    /// <summary>Enum of possible cases for the "call" oneof.</summary>
+    public enum CallOneofCase {
+      None = 0,
+      WhatsappCallId = 1,
+      TwilioCallId = 2,
+    }
+    private CallOneofCase callCase_ = CallOneofCase.None;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CallOneofCase CallCase {
+      get { return callCase_; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearCall() {
+      callCase_ = CallOneofCase.None;
+      call_ = null;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as StartConnectorSensitiveInputRequest);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(StartConnectorSensitiveInputRequest other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (WhatsappCallId != other.WhatsappCallId) return false;
+      if (TwilioCallId != other.TwilioCallId) return false;
+      if (CallCase != other.CallCase) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (HasWhatsappCallId) hash ^= WhatsappCallId.GetHashCode();
+      if (HasTwilioCallId) hash ^= TwilioCallId.GetHashCode();
+      hash ^= (int) callCase_;
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (HasWhatsappCallId) {
+        output.WriteRawTag(10);
+        output.WriteString(WhatsappCallId);
+      }
+      if (HasTwilioCallId) {
+        output.WriteRawTag(18);
+        output.WriteString(TwilioCallId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (HasWhatsappCallId) {
+        output.WriteRawTag(10);
+        output.WriteString(WhatsappCallId);
+      }
+      if (HasTwilioCallId) {
+        output.WriteRawTag(18);
+        output.WriteString(TwilioCallId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (HasWhatsappCallId) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(WhatsappCallId);
+      }
+      if (HasTwilioCallId) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(TwilioCallId);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(StartConnectorSensitiveInputRequest other) {
+      if (other == null) {
+        return;
+      }
+      switch (other.CallCase) {
+        case CallOneofCase.WhatsappCallId:
+          WhatsappCallId = other.WhatsappCallId;
+          break;
+        case CallOneofCase.TwilioCallId:
+          TwilioCallId = other.TwilioCallId;
+          break;
+      }
+
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            WhatsappCallId = input.ReadString();
+            break;
+          }
+          case 18: {
+            TwilioCallId = input.ReadString();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            WhatsappCallId = input.ReadString();
+            break;
+          }
+          case 18: {
+            TwilioCallId = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class StopConnectorSensitiveInputRequest : pb::IMessage<StopConnectorSensitiveInputRequest>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<StopConnectorSensitiveInputRequest> _parser = new pb::MessageParser<StopConnectorSensitiveInputRequest>(() => new StopConnectorSensitiveInputRequest());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<StopConnectorSensitiveInputRequest> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Livekit.Server.Sdk.Dotnet.LivekitConnectorReflection.Descriptor.MessageTypes[1]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public StopConnectorSensitiveInputRequest() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public StopConnectorSensitiveInputRequest(StopConnectorSensitiveInputRequest other) : this() {
+      sensitiveInputId_ = other.sensitiveInputId_;
+      switch (other.CallCase) {
+        case CallOneofCase.WhatsappCallId:
+          WhatsappCallId = other.WhatsappCallId;
+          break;
+        case CallOneofCase.TwilioCallId:
+          TwilioCallId = other.TwilioCallId;
+          break;
+      }
+
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public StopConnectorSensitiveInputRequest Clone() {
+      return new StopConnectorSensitiveInputRequest(this);
+    }
+
+    /// <summary>Field number for the "whatsapp_call_id" field.</summary>
+    public const int WhatsappCallIdFieldNumber = 1;
+    /// <summary>
+    /// DialWhatsAppCallResponse.whatsapp_call_id, or the ID passed to AcceptWhatsAppCall.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string WhatsappCallId {
+      get { return HasWhatsappCallId ? (string) call_ : ""; }
+      set {
+        call_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+        callCase_ = CallOneofCase.WhatsappCallId;
+      }
+    }
+    /// <summary>Gets whether the "whatsapp_call_id" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasWhatsappCallId {
+      get { return callCase_ == CallOneofCase.WhatsappCallId; }
+    }
+    /// <summary> Clears the value of the oneof if it's currently set to "whatsapp_call_id" </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearWhatsappCallId() {
+      if (HasWhatsappCallId) {
+        ClearCall();
+      }
+    }
+
+    /// <summary>Field number for the "twilio_call_id" field.</summary>
+    public const int TwilioCallIdFieldNumber = 2;
+    /// <summary>
+    /// ConnectTwilioCallResponse.call_id, not Twilio's CallSid.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string TwilioCallId {
+      get { return HasTwilioCallId ? (string) call_ : ""; }
+      set {
+        call_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+        callCase_ = CallOneofCase.TwilioCallId;
+      }
+    }
+    /// <summary>Gets whether the "twilio_call_id" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasTwilioCallId {
+      get { return callCase_ == CallOneofCase.TwilioCallId; }
+    }
+    /// <summary> Clears the value of the oneof if it's currently set to "twilio_call_id" </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearTwilioCallId() {
+      if (HasTwilioCallId) {
+        ClearCall();
+      }
+    }
+
+    /// <summary>Field number for the "sensitive_input_id" field.</summary>
+    public const int SensitiveInputIdFieldNumber = 3;
+    private string sensitiveInputId_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string SensitiveInputId {
+      get { return sensitiveInputId_; }
+      set {
+        sensitiveInputId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    private object call_;
+    /// <summary>Enum of possible cases for the "call" oneof.</summary>
+    public enum CallOneofCase {
+      None = 0,
+      WhatsappCallId = 1,
+      TwilioCallId = 2,
+    }
+    private CallOneofCase callCase_ = CallOneofCase.None;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CallOneofCase CallCase {
+      get { return callCase_; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearCall() {
+      callCase_ = CallOneofCase.None;
+      call_ = null;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as StopConnectorSensitiveInputRequest);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(StopConnectorSensitiveInputRequest other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (WhatsappCallId != other.WhatsappCallId) return false;
+      if (TwilioCallId != other.TwilioCallId) return false;
+      if (SensitiveInputId != other.SensitiveInputId) return false;
+      if (CallCase != other.CallCase) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (HasWhatsappCallId) hash ^= WhatsappCallId.GetHashCode();
+      if (HasTwilioCallId) hash ^= TwilioCallId.GetHashCode();
+      if (SensitiveInputId.Length != 0) hash ^= SensitiveInputId.GetHashCode();
+      hash ^= (int) callCase_;
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (HasWhatsappCallId) {
+        output.WriteRawTag(10);
+        output.WriteString(WhatsappCallId);
+      }
+      if (HasTwilioCallId) {
+        output.WriteRawTag(18);
+        output.WriteString(TwilioCallId);
+      }
+      if (SensitiveInputId.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(SensitiveInputId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (HasWhatsappCallId) {
+        output.WriteRawTag(10);
+        output.WriteString(WhatsappCallId);
+      }
+      if (HasTwilioCallId) {
+        output.WriteRawTag(18);
+        output.WriteString(TwilioCallId);
+      }
+      if (SensitiveInputId.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(SensitiveInputId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (HasWhatsappCallId) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(WhatsappCallId);
+      }
+      if (HasTwilioCallId) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(TwilioCallId);
+      }
+      if (SensitiveInputId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(SensitiveInputId);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(StopConnectorSensitiveInputRequest other) {
+      if (other == null) {
+        return;
+      }
+      if (other.SensitiveInputId.Length != 0) {
+        SensitiveInputId = other.SensitiveInputId;
+      }
+      switch (other.CallCase) {
+        case CallOneofCase.WhatsappCallId:
+          WhatsappCallId = other.WhatsappCallId;
+          break;
+        case CallOneofCase.TwilioCallId:
+          TwilioCallId = other.TwilioCallId;
+          break;
+      }
+
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            WhatsappCallId = input.ReadString();
+            break;
+          }
+          case 18: {
+            TwilioCallId = input.ReadString();
+            break;
+          }
+          case 26: {
+            SensitiveInputId = input.ReadString();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            WhatsappCallId = input.ReadString();
+            break;
+          }
+          case 18: {
+            TwilioCallId = input.ReadString();
+            break;
+          }
+          case 26: {
+            SensitiveInputId = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class ListConnectorSensitiveInputsRequest : pb::IMessage<ListConnectorSensitiveInputsRequest>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<ListConnectorSensitiveInputsRequest> _parser = new pb::MessageParser<ListConnectorSensitiveInputsRequest>(() => new ListConnectorSensitiveInputsRequest());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<ListConnectorSensitiveInputsRequest> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Livekit.Server.Sdk.Dotnet.LivekitConnectorReflection.Descriptor.MessageTypes[2]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ListConnectorSensitiveInputsRequest() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ListConnectorSensitiveInputsRequest(ListConnectorSensitiveInputsRequest other) : this() {
+      switch (other.CallCase) {
+        case CallOneofCase.WhatsappCallId:
+          WhatsappCallId = other.WhatsappCallId;
+          break;
+        case CallOneofCase.TwilioCallId:
+          TwilioCallId = other.TwilioCallId;
+          break;
+      }
+
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ListConnectorSensitiveInputsRequest Clone() {
+      return new ListConnectorSensitiveInputsRequest(this);
+    }
+
+    /// <summary>Field number for the "whatsapp_call_id" field.</summary>
+    public const int WhatsappCallIdFieldNumber = 1;
+    /// <summary>
+    /// DialWhatsAppCallResponse.whatsapp_call_id, or the ID passed to AcceptWhatsAppCall.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string WhatsappCallId {
+      get { return HasWhatsappCallId ? (string) call_ : ""; }
+      set {
+        call_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+        callCase_ = CallOneofCase.WhatsappCallId;
+      }
+    }
+    /// <summary>Gets whether the "whatsapp_call_id" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasWhatsappCallId {
+      get { return callCase_ == CallOneofCase.WhatsappCallId; }
+    }
+    /// <summary> Clears the value of the oneof if it's currently set to "whatsapp_call_id" </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearWhatsappCallId() {
+      if (HasWhatsappCallId) {
+        ClearCall();
+      }
+    }
+
+    /// <summary>Field number for the "twilio_call_id" field.</summary>
+    public const int TwilioCallIdFieldNumber = 2;
+    /// <summary>
+    /// ConnectTwilioCallResponse.call_id, not Twilio's CallSid.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string TwilioCallId {
+      get { return HasTwilioCallId ? (string) call_ : ""; }
+      set {
+        call_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+        callCase_ = CallOneofCase.TwilioCallId;
+      }
+    }
+    /// <summary>Gets whether the "twilio_call_id" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasTwilioCallId {
+      get { return callCase_ == CallOneofCase.TwilioCallId; }
+    }
+    /// <summary> Clears the value of the oneof if it's currently set to "twilio_call_id" </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearTwilioCallId() {
+      if (HasTwilioCallId) {
+        ClearCall();
+      }
+    }
+
+    private object call_;
+    /// <summary>Enum of possible cases for the "call" oneof.</summary>
+    public enum CallOneofCase {
+      None = 0,
+      WhatsappCallId = 1,
+      TwilioCallId = 2,
+    }
+    private CallOneofCase callCase_ = CallOneofCase.None;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CallOneofCase CallCase {
+      get { return callCase_; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearCall() {
+      callCase_ = CallOneofCase.None;
+      call_ = null;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as ListConnectorSensitiveInputsRequest);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(ListConnectorSensitiveInputsRequest other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (WhatsappCallId != other.WhatsappCallId) return false;
+      if (TwilioCallId != other.TwilioCallId) return false;
+      if (CallCase != other.CallCase) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (HasWhatsappCallId) hash ^= WhatsappCallId.GetHashCode();
+      if (HasTwilioCallId) hash ^= TwilioCallId.GetHashCode();
+      hash ^= (int) callCase_;
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (HasWhatsappCallId) {
+        output.WriteRawTag(10);
+        output.WriteString(WhatsappCallId);
+      }
+      if (HasTwilioCallId) {
+        output.WriteRawTag(18);
+        output.WriteString(TwilioCallId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (HasWhatsappCallId) {
+        output.WriteRawTag(10);
+        output.WriteString(WhatsappCallId);
+      }
+      if (HasTwilioCallId) {
+        output.WriteRawTag(18);
+        output.WriteString(TwilioCallId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (HasWhatsappCallId) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(WhatsappCallId);
+      }
+      if (HasTwilioCallId) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(TwilioCallId);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(ListConnectorSensitiveInputsRequest other) {
+      if (other == null) {
+        return;
+      }
+      switch (other.CallCase) {
+        case CallOneofCase.WhatsappCallId:
+          WhatsappCallId = other.WhatsappCallId;
+          break;
+        case CallOneofCase.TwilioCallId:
+          TwilioCallId = other.TwilioCallId;
+          break;
+      }
+
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            WhatsappCallId = input.ReadString();
+            break;
+          }
+          case 18: {
+            TwilioCallId = input.ReadString();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            WhatsappCallId = input.ReadString();
+            break;
+          }
+          case 18: {
+            TwilioCallId = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
   }
 
   #endregion

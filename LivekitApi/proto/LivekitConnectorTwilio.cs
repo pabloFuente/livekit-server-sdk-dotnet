@@ -40,15 +40,16 @@ namespace Livekit.Server.Sdk.Dotnet {
             "bnRyeRgIIAEoCRo8ChpQYXJ0aWNpcGFudEF0dHJpYnV0ZXNFbnRyeRILCgNr",
             "ZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIlwKE1R3aWxpb0NhbGxEaXJl",
             "Y3Rpb24SIQodVFdJTElPX0NBTExfRElSRUNUSU9OX0lOQk9VTkQQABIiCh5U",
-            "V0lMSU9fQ0FMTF9ESVJFQ1RJT05fT1VUQk9VTkQQASIwChlDb25uZWN0VHdp",
-            "bGlvQ2FsbFJlc3BvbnNlEhMKC2Nvbm5lY3RfdXJsGAEgASgJQkZaI2dpdGh1",
-            "Yi5jb20vbGl2ZWtpdC9wcm90b2NvbC9saXZla2l0qgINTGl2ZUtpdC5Qcm90",
-            "b+oCDkxpdmVLaXQ6OlByb3RvYgZwcm90bzM="));
+            "V0lMSU9fQ0FMTF9ESVJFQ1RJT05fT1VUQk9VTkQQASJMChlDb25uZWN0VHdp",
+            "bGlvQ2FsbFJlc3BvbnNlEhMKC2Nvbm5lY3RfdXJsGAEgASgJEhoKB2NhbGxf",
+            "aWQYAiABKAlCCbpQBmNhbGxJREJGWiNnaXRodWIuY29tL2xpdmVraXQvcHJv",
+            "dG9jb2wvbGl2ZWtpdKoCDUxpdmVLaXQuUHJvdG/qAg5MaXZlS2l0OjpQcm90",
+            "b2IGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Livekit.Server.Sdk.Dotnet.LivekitAgentDispatchReflection.Descriptor, global::Livekit.Server.Sdk.Dotnet.OptionsReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.ConnectTwilioCallRequest), global::Livekit.Server.Sdk.Dotnet.ConnectTwilioCallRequest.Parser, new[]{ "TwilioCallDirection", "RoomName", "Agents", "ParticipantIdentity", "ParticipantName", "ParticipantMetadata", "ParticipantAttributes", "DestinationCountry" }, null, new[]{ typeof(global::Livekit.Server.Sdk.Dotnet.ConnectTwilioCallRequest.Types.TwilioCallDirection) }, null, new pbr::GeneratedClrTypeInfo[] { null, }),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.ConnectTwilioCallResponse), global::Livekit.Server.Sdk.Dotnet.ConnectTwilioCallResponse.Parser, new[]{ "ConnectUrl" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::Livekit.Server.Sdk.Dotnet.ConnectTwilioCallResponse), global::Livekit.Server.Sdk.Dotnet.ConnectTwilioCallResponse.Parser, new[]{ "ConnectUrl", "CallId" }, null, null, null, null)
           }));
     }
     #endregion
@@ -570,6 +571,7 @@ namespace Livekit.Server.Sdk.Dotnet {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ConnectTwilioCallResponse(ConnectTwilioCallResponse other) : this() {
       connectUrl_ = other.connectUrl_;
+      callId_ = other.callId_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -594,6 +596,21 @@ namespace Livekit.Server.Sdk.Dotnet {
       }
     }
 
+    /// <summary>Field number for the "call_id" field.</summary>
+    public const int CallIdFieldNumber = 2;
+    private string callId_ = "";
+    /// <summary>
+    /// The LiveKit call ID
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string CallId {
+      get { return callId_; }
+      set {
+        callId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -610,6 +627,7 @@ namespace Livekit.Server.Sdk.Dotnet {
         return true;
       }
       if (ConnectUrl != other.ConnectUrl) return false;
+      if (CallId != other.CallId) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -618,6 +636,7 @@ namespace Livekit.Server.Sdk.Dotnet {
     public override int GetHashCode() {
       int hash = 1;
       if (ConnectUrl.Length != 0) hash ^= ConnectUrl.GetHashCode();
+      if (CallId.Length != 0) hash ^= CallId.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -640,6 +659,10 @@ namespace Livekit.Server.Sdk.Dotnet {
         output.WriteRawTag(10);
         output.WriteString(ConnectUrl);
       }
+      if (CallId.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(CallId);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -654,6 +677,10 @@ namespace Livekit.Server.Sdk.Dotnet {
         output.WriteRawTag(10);
         output.WriteString(ConnectUrl);
       }
+      if (CallId.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(CallId);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -666,6 +693,9 @@ namespace Livekit.Server.Sdk.Dotnet {
       int size = 0;
       if (ConnectUrl.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(ConnectUrl);
+      }
+      if (CallId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(CallId);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -681,6 +711,9 @@ namespace Livekit.Server.Sdk.Dotnet {
       }
       if (other.ConnectUrl.Length != 0) {
         ConnectUrl = other.ConnectUrl;
+      }
+      if (other.CallId.Length != 0) {
+        CallId = other.CallId;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -705,6 +738,10 @@ namespace Livekit.Server.Sdk.Dotnet {
             ConnectUrl = input.ReadString();
             break;
           }
+          case 18: {
+            CallId = input.ReadString();
+            break;
+          }
         }
       }
     #endif
@@ -726,6 +763,10 @@ namespace Livekit.Server.Sdk.Dotnet {
             break;
           case 10: {
             ConnectUrl = input.ReadString();
+            break;
+          }
+          case 18: {
+            CallId = input.ReadString();
             break;
           }
         }
