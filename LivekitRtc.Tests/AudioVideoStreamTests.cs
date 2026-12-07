@@ -248,6 +248,83 @@ namespace LiveKit.Rtc.Tests
         }
 
         [Fact]
+        public async Task VideoStream_ReceivesFrames_FromTrackPublishedWithFec()
+        {
+            using var publisherRoom = new Room();
+            using var subscriberRoom = new Room();
+            using var videoSource = new VideoSource(320, 240);
+            var videoTrack = LocalVideoTrack.Create("fec-video", videoSource);
+
+            var subscribedTcs = new TaskCompletionSource<RemoteVideoTrack>(
+                TaskCreationOptions.RunContinuationsAsynchronously
+            );
+            subscriberRoom.TrackSubscribed += (sender, args) =>
+            {
+                if (args.Track is RemoteVideoTrack remoteVideo)
+                    subscribedTcs.TrySetResult(remoteVideo);
+            };
+
+            const string roomName = "test-room-video-fec";
+            await subscriberRoom.ConnectAsync(
+                _fixture.LiveKitUrl,
+                _fixture.CreateToken("video-subscriber-fec", roomName)
+            );
+            await publisherRoom.ConnectAsync(
+                _fixture.LiveKitUrl,
+                _fixture.CreateToken("video-publisher-fec", roomName)
+            );
+            // FlexFEC is only negotiated for single-layer senders
+            await publisherRoom.LocalParticipant!.PublishTrackAsync(
+                videoTrack,
+                new TrackPublishOptions
+                {
+                    Source = Proto.TrackSource.SourceCamera,
+                    Simulcast = false,
+                    Fec = new FecProtectionOptions
+                    {
+                        Mode = Proto.FecProtectionMode.FecModeFixed,
+                        Level = Proto.FecProtectionLevel.FecLevelHigh,
+                    },
+                }
+            );
+
+            using var captureCts = new CancellationTokenSource();
+            var captureTask = Task.Run(async () =>
+            {
+                for (int i = 0; !captureCts.IsCancellationRequested && i < 300; i++)
+                {
+                    videoSource.CaptureFrame(GenerateTestFrame(320, 240, i));
+                    await Task.Delay(33);
+                }
+            });
+
+            var remoteVideoTrack = await subscribedTcs.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            using var videoStream = new VideoStream(remoteVideoTrack);
+            VideoFrameEvent? received = null;
+            var deadline = DateTime.UtcNow + TimeSpan.FromSeconds(10);
+            while (received == null && DateTime.UtcNow < deadline)
+            {
+                if (videoStream.TryRead(out var frameEvent))
+                    received = frameEvent;
+                else
+                    await Task.Delay(20);
+            }
+
+            captureCts.Cancel();
+            await captureTask;
+
+            // A local livekit-server does not forward FlexFEC to subscribers, so this proves the
+            // FFI accepts the option and that a FlexFEC sender negotiates and delivers media
+            Assert.NotNull(received);
+            Assert.True(received.Value.Frame.Width > 0 && received.Value.Frame.Height > 0);
+            var publication = Assert.Single(publisherRoom.LocalParticipant.TrackPublications);
+            Assert.False(publication.Value.Simulcasted);
+
+            await publisherRoom.DisconnectAsync();
+            await subscriberRoom.DisconnectAsync();
+        }
+
+        [Fact]
         public async Task VideoStream_FromParticipant_ReceivesFramesInTheRequestedFormat()
         {
             using var publisherRoom = new Room();

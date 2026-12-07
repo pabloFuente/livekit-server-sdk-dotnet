@@ -37,6 +37,7 @@ public class TrackPublishOptionsMappingTests
         Assert.Equal(Proto.TrackSource.SourceUnknown, proto.Source);
         Assert.Null(proto.VideoEncoding);
         Assert.Null(proto.AudioEncoding);
+        Assert.Null(proto.Fec);
     }
 
     [Theory]
@@ -80,6 +81,44 @@ public class TrackPublishOptionsMappingTests
         Assert.Equal(1_500_000u, proto.VideoEncoding.MaxBitrate);
         Assert.Equal(30u, proto.VideoEncoding.MaxFramerate);
         Assert.Equal(64_000u, proto.AudioEncoding.MaxBitrate);
+        Assert.Equal(Proto.FecProtectionMode.FecModeMinimum, proto.Fec.Mode);
+        Assert.Equal(Proto.FecProtectionLevel.FecLevelHigh, proto.Fec.Level);
+    }
+
+    [Theory]
+    [InlineData(Proto.FecProtectionMode.FecModeDisabled, Proto.FecProtectionLevel.FecLevelLow)]
+    [InlineData(Proto.FecProtectionMode.FecModeAdaptive, Proto.FecProtectionLevel.FecLevelMedium)]
+    [InlineData(Proto.FecProtectionMode.FecModeFixed, Proto.FecProtectionLevel.FecLevelHigh)]
+    [InlineData(Proto.FecProtectionMode.FecModeMinimum, Proto.FecProtectionLevel.FecLevelLow)]
+    public void ToProto_MapsFecModeAndLevel(
+        Proto.FecProtectionMode mode,
+        Proto.FecProtectionLevel level
+    )
+    {
+        var options = new TrackPublishOptions
+        {
+            Fec = new FecProtectionOptions { Mode = mode, Level = level },
+        };
+
+        var proto = options.ToProto();
+
+        Assert.True(proto.Fec.HasMode);
+        Assert.Equal(mode, proto.Fec.Mode);
+        Assert.True(proto.Fec.HasLevel);
+        Assert.Equal(level, proto.Fec.Level);
+    }
+
+    [Fact]
+    public void ToProto_FecWithoutLevel_LeavesLevelUnset()
+    {
+        // The FFI applies its default level (low) when the level is unset; the mode, disabled
+        // by default, is always sent once Fec is set.
+        var proto = new TrackPublishOptions { Fec = new FecProtectionOptions() }.ToProto();
+
+        Assert.NotNull(proto.Fec);
+        Assert.True(proto.Fec.HasMode);
+        Assert.Equal(Proto.FecProtectionMode.FecModeDisabled, proto.Fec.Mode);
+        Assert.False(proto.Fec.HasLevel);
     }
 
     /// <summary>
@@ -131,5 +170,10 @@ public class TrackPublishOptionsMappingTests
             ScalabilityMode = "L3T3_KEY",
             VideoEncoder = Proto.VideoEncoderBackend.EncoderBackendHardware,
             DegradationPreference = Proto.DegradationPreference.MaintainFramerate,
+            Fec = new FecProtectionOptions
+            {
+                Mode = Proto.FecProtectionMode.FecModeMinimum,
+                Level = Proto.FecProtectionLevel.FecLevelHigh,
+            },
         };
 }
