@@ -28,7 +28,7 @@ namespace LiveKit.Proto {
             "GhFkYXRhX3N0cmVhbS5wcm90bxoQZGF0YV90cmFjay5wcm90bxoNY2FwdHVy",
             "ZS5wcm90bxoKZTJlZS5wcm90bxoKcm9vbS5wcm90bxoJcnBjLnByb3RvGgt0",
             "cmFjay5wcm90bxoXdHJhY2tfcHVibGljYXRpb24ucHJvdG8aEXZpZGVvX2Zy",
-            "YW1lLnByb3RvIqI0CgpGZmlSZXF1ZXN0EjAKB2Rpc3Bvc2UYAiABKAsyHS5s",
+            "YW1lLnByb3RvIpc1CgpGZmlSZXF1ZXN0EjAKB2Rpc3Bvc2UYAiABKAsyHS5s",
             "aXZla2l0LnByb3RvLkRpc3Bvc2VSZXF1ZXN0SAASMAoHY29ubmVjdBgDIAEo",
             "CzIdLmxpdmVraXQucHJvdG8uQ29ubmVjdFJlcXVlc3RIABI2CgpkaXNjb25u",
             "ZWN0GAQgASgLMiAubGl2ZWtpdC5wcm90by5EaXNjb25uZWN0UmVxdWVzdEgA",
@@ -176,243 +176,248 @@ namespace LiveKit.Proto {
             "IS5saXZla2l0LnByb3RvLlN0b3BDYXB0dXJlUmVxdWVzdEgAEjkKDGpvaW5f",
             "Y2FwdHVyZRhcIAEoCzIhLmxpdmVraXQucHJvdG8uSm9pbkNhcHR1cmVSZXF1",
             "ZXN0SAASRQoScHJlcGFyZV9jb25uZWN0aW9uGF0gASgLMicubGl2ZWtpdC5w",
-            "cm90by5QcmVwYXJlQ29ubmVjdGlvblJlcXVlc3RIAEIJCgdtZXNzYWdlIro0",
-            "CgtGZmlSZXNwb25zZRIxCgdkaXNwb3NlGAIgASgLMh4ubGl2ZWtpdC5wcm90",
-            "by5EaXNwb3NlUmVzcG9uc2VIABIxCgdjb25uZWN0GAMgASgLMh4ubGl2ZWtp",
-            "dC5wcm90by5Db25uZWN0UmVzcG9uc2VIABI3CgpkaXNjb25uZWN0GAQgASgL",
-            "MiEubGl2ZWtpdC5wcm90by5EaXNjb25uZWN0UmVzcG9uc2VIABI8Cg1wdWJs",
-            "aXNoX3RyYWNrGAUgASgLMiMubGl2ZWtpdC5wcm90by5QdWJsaXNoVHJhY2tS",
-            "ZXNwb25zZUgAEkAKD3VucHVibGlzaF90cmFjaxgGIAEoCzIlLmxpdmVraXQu",
-            "cHJvdG8uVW5wdWJsaXNoVHJhY2tSZXNwb25zZUgAEjoKDHB1Ymxpc2hfZGF0",
-            "YRgHIAEoCzIiLmxpdmVraXQucHJvdG8uUHVibGlzaERhdGFSZXNwb25zZUgA",
-            "Ej4KDnNldF9zdWJzY3JpYmVkGAggASgLMiQubGl2ZWtpdC5wcm90by5TZXRT",
-            "dWJzY3JpYmVkUmVzcG9uc2VIABJFChJzZXRfbG9jYWxfbWV0YWRhdGEYCSAB",
-            "KAsyJy5saXZla2l0LnByb3RvLlNldExvY2FsTWV0YWRhdGFSZXNwb25zZUgA",
-            "Ej0KDnNldF9sb2NhbF9uYW1lGAogASgLMiMubGl2ZWtpdC5wcm90by5TZXRM",
-            "b2NhbE5hbWVSZXNwb25zZUgAEkkKFHNldF9sb2NhbF9hdHRyaWJ1dGVzGAsg",
-            "ASgLMikubGl2ZWtpdC5wcm90by5TZXRMb2NhbEF0dHJpYnV0ZXNSZXNwb25z",
-            "ZUgAEkMKEWdldF9zZXNzaW9uX3N0YXRzGAwgASgLMiYubGl2ZWtpdC5wcm90",
-            "by5HZXRTZXNzaW9uU3RhdHNSZXNwb25zZUgAEkwKFXB1Ymxpc2hfdHJhbnNj",
-            "cmlwdGlvbhgNIAEoCzIrLmxpdmVraXQucHJvdG8uUHVibGlzaFRyYW5zY3Jp",
-            "cHRpb25SZXNwb25zZUgAEkEKEHB1Ymxpc2hfc2lwX2R0bWYYDiABKAsyJS5s",
-            "aXZla2l0LnByb3RvLlB1Ymxpc2hTaXBEdG1mUmVzcG9uc2VIABJFChJjcmVh",
-            "dGVfdmlkZW9fdHJhY2sYDyABKAsyJy5saXZla2l0LnByb3RvLkNyZWF0ZVZp",
-            "ZGVvVHJhY2tSZXNwb25zZUgAEkUKEmNyZWF0ZV9hdWRpb190cmFjaxgQIAEo",
-            "CzInLmxpdmVraXQucHJvdG8uQ3JlYXRlQXVkaW9UcmFja1Jlc3BvbnNlSAAS",
-            "QQoQbG9jYWxfdHJhY2tfbXV0ZRgRIAEoCzIlLmxpdmVraXQucHJvdG8uTG9j",
-            "YWxUcmFja011dGVSZXNwb25zZUgAEkcKE2VuYWJsZV9yZW1vdGVfdHJhY2sY",
-            "EiABKAsyKC5saXZla2l0LnByb3RvLkVuYWJsZVJlbW90ZVRyYWNrUmVzcG9u",
-            "c2VIABI0CglnZXRfc3RhdHMYEyABKAsyHy5saXZla2l0LnByb3RvLkdldFN0",
-            "YXRzUmVzcG9uc2VIABJkCiJzZXRfdHJhY2tfc3Vic2NyaXB0aW9uX3Blcm1p",
-            "c3Npb25zGC8gASgLMjYubGl2ZWtpdC5wcm90by5TZXRUcmFja1N1YnNjcmlw",
-            "dGlvblBlcm1pc3Npb25zUmVzcG9uc2VIABJBChBuZXdfdmlkZW9fc3RyZWFt",
-            "GBQgASgLMiUubGl2ZWtpdC5wcm90by5OZXdWaWRlb1N0cmVhbVJlc3BvbnNl",
-            "SAASQQoQbmV3X3ZpZGVvX3NvdXJjZRgVIAEoCzIlLmxpdmVraXQucHJvdG8u",
-            "TmV3VmlkZW9Tb3VyY2VSZXNwb25zZUgAEkcKE2NhcHR1cmVfdmlkZW9fZnJh",
-            "bWUYFiABKAsyKC5saXZla2l0LnByb3RvLkNhcHR1cmVWaWRlb0ZyYW1lUmVz",
-            "cG9uc2VIABI8Cg12aWRlb19jb252ZXJ0GBcgASgLMiMubGl2ZWtpdC5wcm90",
-            "by5WaWRlb0NvbnZlcnRSZXNwb25zZUgAEloKHXZpZGVvX3N0cmVhbV9mcm9t",
-            "X3BhcnRpY2lwYW50GBggASgLMjEubGl2ZWtpdC5wcm90by5WaWRlb1N0cmVh",
-            "bUZyb21QYXJ0aWNpcGFudFJlc3BvbnNlSAASQQoQbmV3X2F1ZGlvX3N0cmVh",
-            "bRgZIAEoCzIlLmxpdmVraXQucHJvdG8uTmV3QXVkaW9TdHJlYW1SZXNwb25z",
-            "ZUgAEkEKEG5ld19hdWRpb19zb3VyY2UYGiABKAsyJS5saXZla2l0LnByb3Rv",
-            "Lk5ld0F1ZGlvU291cmNlUmVzcG9uc2VIABJHChNjYXB0dXJlX2F1ZGlvX2Zy",
-            "YW1lGBsgASgLMigubGl2ZWtpdC5wcm90by5DYXB0dXJlQXVkaW9GcmFtZVJl",
-            "c3BvbnNlSAASRQoSY2xlYXJfYXVkaW9fYnVmZmVyGBwgASgLMicubGl2ZWtp",
-            "dC5wcm90by5DbGVhckF1ZGlvQnVmZmVyUmVzcG9uc2VIABJHChNuZXdfYXVk",
-            "aW9fcmVzYW1wbGVyGB0gASgLMigubGl2ZWtpdC5wcm90by5OZXdBdWRpb1Jl",
-            "c2FtcGxlclJlc3BvbnNlSAASRQoScmVtaXhfYW5kX3Jlc2FtcGxlGB4gASgL",
-            "MicubGl2ZWtpdC5wcm90by5SZW1peEFuZFJlc2FtcGxlUmVzcG9uc2VIABJa",
-            "Ch1hdWRpb19zdHJlYW1fZnJvbV9wYXJ0aWNpcGFudBgfIAEoCzIxLmxpdmVr",
-            "aXQucHJvdG8uQXVkaW9TdHJlYW1Gcm9tUGFydGljaXBhbnRSZXNwb25zZUgA",
-            "EisKBGUyZWUYICABKAsyGy5saXZla2l0LnByb3RvLkUyZWVSZXNwb25zZUgA",
-            "EkMKEW5ld19zb3hfcmVzYW1wbGVyGCEgASgLMiYubGl2ZWtpdC5wcm90by5O",
-            "ZXdTb3hSZXNhbXBsZXJSZXNwb25zZUgAEkUKEnB1c2hfc294X3Jlc2FtcGxl",
-            "chgiIAEoCzInLmxpdmVraXQucHJvdG8uUHVzaFNveFJlc2FtcGxlclJlc3Bv",
-            "bnNlSAASRwoTZmx1c2hfc294X3Jlc2FtcGxlchgjIAEoCzIoLmxpdmVraXQu",
-            "cHJvdG8uRmx1c2hTb3hSZXNhbXBsZXJSZXNwb25zZUgAEkMKEXNlbmRfY2hh",
-            "dF9tZXNzYWdlGCQgASgLMiYubGl2ZWtpdC5wcm90by5TZW5kQ2hhdE1lc3Nh",
-            "Z2VSZXNwb25zZUgAEjgKC3BlcmZvcm1fcnBjGCUgASgLMiEubGl2ZWtpdC5w",
-            "cm90by5QZXJmb3JtUnBjUmVzcG9uc2VIABJHChNyZWdpc3Rlcl9ycGNfbWV0",
-            "aG9kGCYgASgLMigubGl2ZWtpdC5wcm90by5SZWdpc3RlclJwY01ldGhvZFJl",
-            "c3BvbnNlSAASSwoVdW5yZWdpc3Rlcl9ycGNfbWV0aG9kGCcgASgLMioubGl2",
-            "ZWtpdC5wcm90by5VbnJlZ2lzdGVyUnBjTWV0aG9kUmVzcG9uc2VIABJcCh5y",
-            "cGNfbWV0aG9kX2ludm9jYXRpb25fcmVzcG9uc2UYKCABKAsyMi5saXZla2l0",
-            "LnByb3RvLlJwY01ldGhvZEludm9jYXRpb25SZXNwb25zZVJlc3BvbnNlSAAS",
-            "XgofZW5hYmxlX3JlbW90ZV90cmFja19wdWJsaWNhdGlvbhgpIAEoCzIzLmxp",
-            "dmVraXQucHJvdG8uRW5hYmxlUmVtb3RlVHJhY2tQdWJsaWNhdGlvblJlc3Bv",
-            "bnNlSAAScQopdXBkYXRlX3JlbW90ZV90cmFja19wdWJsaWNhdGlvbl9kaW1l",
-            "bnNpb24YKiABKAsyPC5saXZla2l0LnByb3RvLlVwZGF0ZVJlbW90ZVRyYWNr",
-            "UHVibGljYXRpb25EaW1lbnNpb25SZXNwb25zZUgAEkUKEnNlbmRfc3RyZWFt",
-            "X2hlYWRlchgrIAEoCzInLmxpdmVraXQucHJvdG8uU2VuZFN0cmVhbUhlYWRl",
-            "clJlc3BvbnNlSAASQwoRc2VuZF9zdHJlYW1fY2h1bmsYLCABKAsyJi5saXZl",
-            "a2l0LnByb3RvLlNlbmRTdHJlYW1DaHVua1Jlc3BvbnNlSAASRwoTc2VuZF9z",
-            "dHJlYW1fdHJhaWxlchgtIAEoCzIoLmxpdmVraXQucHJvdG8uU2VuZFN0cmVh",
-            "bVRyYWlsZXJSZXNwb25zZUgAEnkKLnNldF9kYXRhX2NoYW5uZWxfYnVmZmVy",
-            "ZWRfYW1vdW50X2xvd190aHJlc2hvbGQYLiABKAsyPy5saXZla2l0LnByb3Rv",
-            "LlNldERhdGFDaGFubmVsQnVmZmVyZWRBbW91bnRMb3dUaHJlc2hvbGRSZXNw",
-            "b25zZUgAElAKGGxvYWRfYXVkaW9fZmlsdGVyX3BsdWdpbhgwIAEoCzIsLmxp",
-            "dmVraXQucHJvdG8uTG9hZEF1ZGlvRmlsdGVyUGx1Z2luUmVzcG9uc2VIABIw",
-            "CgduZXdfYXBtGDEgASgLMh0ubGl2ZWtpdC5wcm90by5OZXdBcG1SZXNwb25z",
-            "ZUgAEkUKEmFwbV9wcm9jZXNzX3N0cmVhbRgyIAEoCzInLmxpdmVraXQucHJv",
-            "dG8uQXBtUHJvY2Vzc1N0cmVhbVJlc3BvbnNlSAASVAoaYXBtX3Byb2Nlc3Nf",
-            "cmV2ZXJzZV9zdHJlYW0YMyABKAsyLi5saXZla2l0LnByb3RvLkFwbVByb2Nl",
-            "c3NSZXZlcnNlU3RyZWFtUmVzcG9uc2VIABJIChRhcG1fc2V0X3N0cmVhbV9k",
-            "ZWxheRg0IAEoCzIoLmxpdmVraXQucHJvdG8uQXBtU2V0U3RyZWFtRGVsYXlS",
-            "ZXNwb25zZUgAElcKFWJ5dGVfcmVhZF9pbmNyZW1lbnRhbBg1IAEoCzI2Lmxp",
-            "dmVraXQucHJvdG8uQnl0ZVN0cmVhbVJlYWRlclJlYWRJbmNyZW1lbnRhbFJl",
-            "c3BvbnNlSAASRwoNYnl0ZV9yZWFkX2FsbBg2IAEoCzIuLmxpdmVraXQucHJv",
-            "dG8uQnl0ZVN0cmVhbVJlYWRlclJlYWRBbGxSZXNwb25zZUgAElAKEmJ5dGVf",
-            "d3JpdGVfdG9fZmlsZRg3IAEoCzIyLmxpdmVraXQucHJvdG8uQnl0ZVN0cmVh",
-            "bVJlYWRlcldyaXRlVG9GaWxlUmVzcG9uc2VIABJXChV0ZXh0X3JlYWRfaW5j",
-            "cmVtZW50YWwYOCABKAsyNi5saXZla2l0LnByb3RvLlRleHRTdHJlYW1SZWFk",
-            "ZXJSZWFkSW5jcmVtZW50YWxSZXNwb25zZUgAEkcKDXRleHRfcmVhZF9hbGwY",
-            "OSABKAsyLi5saXZla2l0LnByb3RvLlRleHRTdHJlYW1SZWFkZXJSZWFkQWxs",
-            "UmVzcG9uc2VIABI6CglzZW5kX2ZpbGUYOiABKAsyJS5saXZla2l0LnByb3Rv",
-            "LlN0cmVhbVNlbmRGaWxlUmVzcG9uc2VIABI6CglzZW5kX3RleHQYOyABKAsy",
-            "JS5saXZla2l0LnByb3RvLlN0cmVhbVNlbmRUZXh0UmVzcG9uc2VIABJBChBi",
-            "eXRlX3N0cmVhbV9vcGVuGDwgASgLMiUubGl2ZWtpdC5wcm90by5CeXRlU3Ry",
-            "ZWFtT3BlblJlc3BvbnNlSAASSQoRYnl0ZV9zdHJlYW1fd3JpdGUYPSABKAsy",
-            "LC5saXZla2l0LnByb3RvLkJ5dGVTdHJlYW1Xcml0ZXJXcml0ZVJlc3BvbnNl",
-            "SAASSQoRYnl0ZV9zdHJlYW1fY2xvc2UYPiABKAsyLC5saXZla2l0LnByb3Rv",
-            "LkJ5dGVTdHJlYW1Xcml0ZXJDbG9zZVJlc3BvbnNlSAASQQoQdGV4dF9zdHJl",
-            "YW1fb3Blbhg/IAEoCzIlLmxpdmVraXQucHJvdG8uVGV4dFN0cmVhbU9wZW5S",
-            "ZXNwb25zZUgAEkkKEXRleHRfc3RyZWFtX3dyaXRlGEAgASgLMiwubGl2ZWtp",
-            "dC5wcm90by5UZXh0U3RyZWFtV3JpdGVyV3JpdGVSZXNwb25zZUgAEkkKEXRl",
-            "eHRfc3RyZWFtX2Nsb3NlGEEgASgLMiwubGl2ZWtpdC5wcm90by5UZXh0U3Ry",
-            "ZWFtV3JpdGVyQ2xvc2VSZXNwb25zZUgAEjwKCnNlbmRfYnl0ZXMYQiABKAsy",
-            "Ji5saXZla2l0LnByb3RvLlN0cmVhbVNlbmRCeXRlc1Jlc3BvbnNlSAASZwok",
-            "c2V0X3JlbW90ZV90cmFja19wdWJsaWNhdGlvbl9xdWFsaXR5GEMgASgLMjcu",
-            "bGl2ZWtpdC5wcm90by5TZXRSZW1vdGVUcmFja1B1YmxpY2F0aW9uUXVhbGl0",
-            "eVJlc3BvbnNlSAASRQoScHVibGlzaF9kYXRhX3RyYWNrGEQgASgLMicubGl2",
-            "ZWtpdC5wcm90by5QdWJsaXNoRGF0YVRyYWNrUmVzcG9uc2VIABJRChlsb2Nh",
-            "bF9kYXRhX3RyYWNrX3RyeV9wdXNoGEUgASgLMiwubGl2ZWtpdC5wcm90by5M",
-            "b2NhbERhdGFUcmFja1RyeVB1c2hSZXNwb25zZUgAElQKGmxvY2FsX2RhdGFf",
-            "dHJhY2tfdW5wdWJsaXNoGEYgASgLMi4ubGl2ZWtpdC5wcm90by5Mb2NhbERh",
-            "dGFUcmFja1VucHVibGlzaFJlc3BvbnNlSAASWQodbG9jYWxfZGF0YV90cmFj",
-            "a19pc19wdWJsaXNoZWQYRyABKAsyMC5saXZla2l0LnByb3RvLkxvY2FsRGF0",
-            "YVRyYWNrSXNQdWJsaXNoZWRSZXNwb25zZUgAEkkKFHN1YnNjcmliZV9kYXRh",
-            "X3RyYWNrGEggASgLMikubGl2ZWtpdC5wcm90by5TdWJzY3JpYmVEYXRhVHJh",
-            "Y2tSZXNwb25zZUgAElsKHnJlbW90ZV9kYXRhX3RyYWNrX2lzX3B1Ymxpc2hl",
-            "ZBhJIAEoCzIxLmxpdmVraXQucHJvdG8uUmVtb3RlRGF0YVRyYWNrSXNQdWJs",
-            "aXNoZWRSZXNwb25zZUgAEkwKFmRhdGFfdHJhY2tfc3RyZWFtX3JlYWQYSiAB",
-            "KAsyKi5saXZla2l0LnByb3RvLkRhdGFUcmFja1N0cmVhbVJlYWRSZXNwb25z",
-            "ZUgAEmoKJnJlbW90ZV9kYXRhX3RyYWNrX3NldF9waXBlbGluZV9vcHRpb25z",
-            "GFQgASgLMjgubGl2ZWtpdC5wcm90by5SZW1vdGVEYXRhVHJhY2tTZXRQaXBl",
-            "bGluZU9wdGlvbnNSZXNwb25zZUgAEjwKDWRlZmluZV9zY2hlbWEYVSABKAsy",
-            "Iy5saXZla2l0LnByb3RvLkRlZmluZVNjaGVtYVJlc3BvbnNlSAASNgoKZ2V0",
-            "X3NjaGVtYRhWIAEoCzIgLmxpdmVraXQucHJvdG8uR2V0U2NoZW1hUmVzcG9u",
-            "c2VIABJWChtjYXB0dXJlX2VuY29kZWRfdmlkZW9fZnJhbWUYVyABKAsyLy5s",
-            "aXZla2l0LnByb3RvLkNhcHR1cmVFbmNvZGVkVmlkZW9GcmFtZVJlc3BvbnNl",
-            "SAASYwoidGFrZV9lbmNvZGVkX3ZpZGVvX3NvdXJjZV9mZWVkYmFjaxhYIAEo",
-            "CzI1LmxpdmVraXQucHJvdG8uVGFrZUVuY29kZWRWaWRlb1NvdXJjZUZlZWRi",
-            "YWNrUmVzcG9uc2VIABJEChFzaW11bGF0ZV9zY2VuYXJpbxhLIAEoCzInLmxp",
-            "dmVraXQucHJvdG8uU2ltdWxhdGVTY2VuYXJpb1Jlc3BvbnNlSAASRQoSbmV3",
-            "X3BsYXRmb3JtX2F1ZGlvGEwgASgLMicubGl2ZWtpdC5wcm90by5OZXdQbGF0",
-            "Zm9ybUF1ZGlvUmVzcG9uc2VIABJDChFnZXRfYXVkaW9fZGV2aWNlcxhNIAEo",
-            "CzImLmxpdmVraXQucHJvdG8uR2V0QXVkaW9EZXZpY2VzUmVzcG9uc2VIABJJ",
-            "ChRzZXRfcmVjb3JkaW5nX2RldmljZRhOIAEoCzIpLmxpdmVraXQucHJvdG8u",
-            "U2V0UmVjb3JkaW5nRGV2aWNlUmVzcG9uc2VIABJFChJzZXRfcGxheW91dF9k",
-            "ZXZpY2UYTyABKAsyJy5saXZla2l0LnByb3RvLlNldFBsYXlvdXREZXZpY2VS",
-            "ZXNwb25zZUgAEkAKD3N0YXJ0X3JlY29yZGluZxhQIAEoCzIlLmxpdmVraXQu",
-            "cHJvdG8uU3RhcnRSZWNvcmRpbmdSZXNwb25zZUgAEj4KDnN0b3BfcmVjb3Jk",
-            "aW5nGFEgASgLMiQubGl2ZWtpdC5wcm90by5TdG9wUmVjb3JkaW5nUmVzcG9u",
-            "c2VIABJIChRyZWFkeV9mb3Jfcm9vbV9ldmVudBhSIAEoCzIoLmxpdmVraXQu",
-            "cHJvdG8uUmVhZHlGb3JSb29tRXZlbnRSZXNwb25zZUgAEkUKEm5ld19jYXB0",
-            "dXJlX3NvdXJjZRhbIAEoCzInLmxpdmVraXQucHJvdG8uTmV3Q2FwdHVyZVNv",
-            "dXJjZVJlc3BvbnNlSAASPAoNc3RhcnRfY2FwdHVyZRhZIAEoCzIjLmxpdmVr",
-            "aXQucHJvdG8uU3RhcnRDYXB0dXJlUmVzcG9uc2VIABI6CgxzdG9wX2NhcHR1",
-            "cmUYWiABKAsyIi5saXZla2l0LnByb3RvLlN0b3BDYXB0dXJlUmVzcG9uc2VI",
-            "ABI6Cgxqb2luX2NhcHR1cmUYXCABKAsyIi5saXZla2l0LnByb3RvLkpvaW5D",
-            "YXB0dXJlUmVzcG9uc2VIABJGChJwcmVwYXJlX2Nvbm5lY3Rpb24YXSABKAsy",
-            "KC5saXZla2l0LnByb3RvLlByZXBhcmVDb25uZWN0aW9uUmVzcG9uc2VIAEIJ",
-            "CgdtZXNzYWdlIqEZCghGZmlFdmVudBIuCgpyb29tX2V2ZW50GAEgASgLMhgu",
-            "bGl2ZWtpdC5wcm90by5Sb29tRXZlbnRIABIwCgt0cmFja19ldmVudBgCIAEo",
-            "CzIZLmxpdmVraXQucHJvdG8uVHJhY2tFdmVudEgAEj0KEnZpZGVvX3N0cmVh",
-            "bV9ldmVudBgDIAEoCzIfLmxpdmVraXQucHJvdG8uVmlkZW9TdHJlYW1FdmVu",
-            "dEgAEj0KEmF1ZGlvX3N0cmVhbV9ldmVudBgEIAEoCzIfLmxpdmVraXQucHJv",
-            "dG8uQXVkaW9TdHJlYW1FdmVudEgAEjEKB2Nvbm5lY3QYBSABKAsyHi5saXZl",
-            "a2l0LnByb3RvLkNvbm5lY3RDYWxsYmFja0gAEjcKCmRpc2Nvbm5lY3QYByAB",
-            "KAsyIS5saXZla2l0LnByb3RvLkRpc2Nvbm5lY3RDYWxsYmFja0gAEjEKB2Rp",
-            "c3Bvc2UYCCABKAsyHi5saXZla2l0LnByb3RvLkRpc3Bvc2VDYWxsYmFja0gA",
-            "EjwKDXB1Ymxpc2hfdHJhY2sYCSABKAsyIy5saXZla2l0LnByb3RvLlB1Ymxp",
-            "c2hUcmFja0NhbGxiYWNrSAASQAoPdW5wdWJsaXNoX3RyYWNrGAogASgLMiUu",
-            "bGl2ZWtpdC5wcm90by5VbnB1Ymxpc2hUcmFja0NhbGxiYWNrSAASOgoMcHVi",
-            "bGlzaF9kYXRhGAsgASgLMiIubGl2ZWtpdC5wcm90by5QdWJsaXNoRGF0YUNh",
-            "bGxiYWNrSAASTAoVcHVibGlzaF90cmFuc2NyaXB0aW9uGAwgASgLMisubGl2",
-            "ZWtpdC5wcm90by5QdWJsaXNoVHJhbnNjcmlwdGlvbkNhbGxiYWNrSAASRwoT",
-            "Y2FwdHVyZV9hdWRpb19mcmFtZRgNIAEoCzIoLmxpdmVraXQucHJvdG8uQ2Fw",
-            "dHVyZUF1ZGlvRnJhbWVDYWxsYmFja0gAEkUKEnNldF9sb2NhbF9tZXRhZGF0",
-            "YRgOIAEoCzInLmxpdmVraXQucHJvdG8uU2V0TG9jYWxNZXRhZGF0YUNhbGxi",
-            "YWNrSAASPQoOc2V0X2xvY2FsX25hbWUYDyABKAsyIy5saXZla2l0LnByb3Rv",
-            "LlNldExvY2FsTmFtZUNhbGxiYWNrSAASSQoUc2V0X2xvY2FsX2F0dHJpYnV0",
-            "ZXMYECABKAsyKS5saXZla2l0LnByb3RvLlNldExvY2FsQXR0cmlidXRlc0Nh",
-            "bGxiYWNrSAASNAoJZ2V0X3N0YXRzGBEgASgLMh8ubGl2ZWtpdC5wcm90by5H",
-            "ZXRTdGF0c0NhbGxiYWNrSAASJwoEbG9ncxgSIAEoCzIXLmxpdmVraXQucHJv",
-            "dG8uTG9nQmF0Y2hIABJDChFnZXRfc2Vzc2lvbl9zdGF0cxgTIAEoCzImLmxp",
-            "dmVraXQucHJvdG8uR2V0U2Vzc2lvblN0YXRzQ2FsbGJhY2tIABIlCgVwYW5p",
-            "YxgUIAEoCzIULmxpdmVraXQucHJvdG8uUGFuaWNIABJBChBwdWJsaXNoX3Np",
-            "cF9kdG1mGBUgASgLMiUubGl2ZWtpdC5wcm90by5QdWJsaXNoU2lwRHRtZkNh",
-            "bGxiYWNrSAASPgoMY2hhdF9tZXNzYWdlGBYgASgLMiYubGl2ZWtpdC5wcm90",
-            "by5TZW5kQ2hhdE1lc3NhZ2VDYWxsYmFja0gAEjgKC3BlcmZvcm1fcnBjGBcg",
-            "ASgLMiEubGl2ZWtpdC5wcm90by5QZXJmb3JtUnBjQ2FsbGJhY2tIABJIChVy",
-            "cGNfbWV0aG9kX2ludm9jYXRpb24YGCABKAsyJy5saXZla2l0LnByb3RvLlJw",
-            "Y01ldGhvZEludm9jYXRpb25FdmVudEgAEkUKEnNlbmRfc3RyZWFtX2hlYWRl",
-            "chgZIAEoCzInLmxpdmVraXQucHJvdG8uU2VuZFN0cmVhbUhlYWRlckNhbGxi",
-            "YWNrSAASQwoRc2VuZF9zdHJlYW1fY2h1bmsYGiABKAsyJi5saXZla2l0LnBy",
-            "b3RvLlNlbmRTdHJlYW1DaHVua0NhbGxiYWNrSAASRwoTc2VuZF9zdHJlYW1f",
-            "dHJhaWxlchgbIAEoCzIoLmxpdmVraXQucHJvdG8uU2VuZFN0cmVhbVRyYWls",
-            "ZXJDYWxsYmFja0gAEkgKGGJ5dGVfc3RyZWFtX3JlYWRlcl9ldmVudBgcIAEo",
-            "CzIkLmxpdmVraXQucHJvdG8uQnl0ZVN0cmVhbVJlYWRlckV2ZW50SAASVQob",
-            "Ynl0ZV9zdHJlYW1fcmVhZGVyX3JlYWRfYWxsGB0gASgLMi4ubGl2ZWtpdC5w",
-            "cm90by5CeXRlU3RyZWFtUmVhZGVyUmVhZEFsbENhbGxiYWNrSAASXgogYnl0",
-            "ZV9zdHJlYW1fcmVhZGVyX3dyaXRlX3RvX2ZpbGUYHiABKAsyMi5saXZla2l0",
-            "LnByb3RvLkJ5dGVTdHJlYW1SZWFkZXJXcml0ZVRvRmlsZUNhbGxiYWNrSAAS",
-            "QQoQYnl0ZV9zdHJlYW1fb3BlbhgfIAEoCzIlLmxpdmVraXQucHJvdG8uQnl0",
-            "ZVN0cmVhbU9wZW5DYWxsYmFja0gAElAKGGJ5dGVfc3RyZWFtX3dyaXRlcl93",
-            "cml0ZRggIAEoCzIsLmxpdmVraXQucHJvdG8uQnl0ZVN0cmVhbVdyaXRlcldy",
-            "aXRlQ2FsbGJhY2tIABJQChhieXRlX3N0cmVhbV93cml0ZXJfY2xvc2UYISAB",
-            "KAsyLC5saXZla2l0LnByb3RvLkJ5dGVTdHJlYW1Xcml0ZXJDbG9zZUNhbGxi",
-            "YWNrSAASOgoJc2VuZF9maWxlGCIgASgLMiUubGl2ZWtpdC5wcm90by5TdHJl",
-            "YW1TZW5kRmlsZUNhbGxiYWNrSAASSAoYdGV4dF9zdHJlYW1fcmVhZGVyX2V2",
-            "ZW50GCMgASgLMiQubGl2ZWtpdC5wcm90by5UZXh0U3RyZWFtUmVhZGVyRXZl",
-            "bnRIABJVCht0ZXh0X3N0cmVhbV9yZWFkZXJfcmVhZF9hbGwYJCABKAsyLi5s",
-            "aXZla2l0LnByb3RvLlRleHRTdHJlYW1SZWFkZXJSZWFkQWxsQ2FsbGJhY2tI",
-            "ABJBChB0ZXh0X3N0cmVhbV9vcGVuGCUgASgLMiUubGl2ZWtpdC5wcm90by5U",
-            "ZXh0U3RyZWFtT3BlbkNhbGxiYWNrSAASUAoYdGV4dF9zdHJlYW1fd3JpdGVy",
-            "X3dyaXRlGCYgASgLMiwubGl2ZWtpdC5wcm90by5UZXh0U3RyZWFtV3JpdGVy",
-            "V3JpdGVDYWxsYmFja0gAElAKGHRleHRfc3RyZWFtX3dyaXRlcl9jbG9zZRgn",
-            "IAEoCzIsLmxpdmVraXQucHJvdG8uVGV4dFN0cmVhbVdyaXRlckNsb3NlQ2Fs",
-            "bGJhY2tIABI6CglzZW5kX3RleHQYKCABKAsyJS5saXZla2l0LnByb3RvLlN0",
-            "cmVhbVNlbmRUZXh0Q2FsbGJhY2tIABI8CgpzZW5kX2J5dGVzGCkgASgLMiYu",
-            "bGl2ZWtpdC5wcm90by5TdHJlYW1TZW5kQnl0ZXNDYWxsYmFja0gAEkUKEnB1",
-            "Ymxpc2hfZGF0YV90cmFjaxgqIAEoCzInLmxpdmVraXQucHJvdG8uUHVibGlz",
-            "aERhdGFUcmFja0NhbGxiYWNrSAASRgoXZGF0YV90cmFja19zdHJlYW1fZXZl",
-            "bnQYKyABKAsyIy5saXZla2l0LnByb3RvLkRhdGFUcmFja1N0cmVhbUV2ZW50",
-            "SAASRAoRc2ltdWxhdGVfc2NlbmFyaW8YLCABKAsyJy5saXZla2l0LnByb3Rv",
-            "LlNpbXVsYXRlU2NlbmFyaW9DYWxsYmFja0gAEjwKDWRlZmluZV9zY2hlbWEY",
-            "LSABKAsyIy5saXZla2l0LnByb3RvLkRlZmluZVNjaGVtYUNhbGxiYWNrSAAS",
-            "NgoKZ2V0X3NjaGVtYRguIAEoCzIgLmxpdmVraXQucHJvdG8uR2V0U2NoZW1h",
-            "Q2FsbGJhY2tIABJFChJuZXdfY2FwdHVyZV9zb3VyY2UYLyABKAsyJy5saXZl",
-            "a2l0LnByb3RvLk5ld0NhcHR1cmVTb3VyY2VDYWxsYmFja0gAEjoKDGpvaW5f",
-            "Y2FwdHVyZRgxIAEoCzIiLmxpdmVraXQucHJvdG8uSm9pbkNhcHR1cmVDYWxs",
-            "YmFja0gAEkYKEnByZXBhcmVfY29ubmVjdGlvbhgyIAEoCzIoLmxpdmVraXQu",
-            "cHJvdG8uUHJlcGFyZUNvbm5lY3Rpb25DYWxsYmFja0gAQgkKB21lc3NhZ2VK",
-            "BAgwEDEiHwoORGlzcG9zZVJlcXVlc3QSDQoFYXN5bmMYASACKAgiIwoPRGlz",
-            "cG9zZVJlc3BvbnNlEhAKCGFzeW5jX2lkGAEgASgEIiMKD0Rpc3Bvc2VDYWxs",
-            "YmFjaxIQCghhc3luY19pZBgBIAIoBCKFAQoJTG9nUmVjb3JkEiYKBWxldmVs",
-            "GAEgAigOMhcubGl2ZWtpdC5wcm90by5Mb2dMZXZlbBIOCgZ0YXJnZXQYAiAC",
-            "KAkSEwoLbW9kdWxlX3BhdGgYAyABKAkSDAoEZmlsZRgEIAEoCRIMCgRsaW5l",
-            "GAUgASgNEg8KB21lc3NhZ2UYBiACKAkiNQoITG9nQmF0Y2gSKQoHcmVjb3Jk",
-            "cxgBIAMoCzIYLmxpdmVraXQucHJvdG8uTG9nUmVjb3JkIhgKBVBhbmljEg8K",
-            "B21lc3NhZ2UYASACKAkqUwoITG9nTGV2ZWwSDQoJTE9HX0VSUk9SEAASDAoI",
-            "TE9HX1dBUk4QARIMCghMT0dfSU5GTxACEg0KCUxPR19ERUJVRxADEg0KCUxP",
-            "R19UUkFDRRAEQhCqAg1MaXZlS2l0LlByb3Rv"));
+            "cm90by5QcmVwYXJlQ29ubmVjdGlvblJlcXVlc3RIABJzCitzZXRfcmVtb3Rl",
+            "X3RyYWNrX3B1YmxpY2F0aW9uX2ZlY19wcm90ZWN0aW9uGF4gASgLMjwubGl2",
+            "ZWtpdC5wcm90by5TZXRSZW1vdGVUcmFja1B1YmxpY2F0aW9uRmVjUHJvdGVj",
+            "dGlvblJlcXVlc3RIAEIJCgdtZXNzYWdlIrA1CgtGZmlSZXNwb25zZRIxCgdk",
+            "aXNwb3NlGAIgASgLMh4ubGl2ZWtpdC5wcm90by5EaXNwb3NlUmVzcG9uc2VI",
+            "ABIxCgdjb25uZWN0GAMgASgLMh4ubGl2ZWtpdC5wcm90by5Db25uZWN0UmVz",
+            "cG9uc2VIABI3CgpkaXNjb25uZWN0GAQgASgLMiEubGl2ZWtpdC5wcm90by5E",
+            "aXNjb25uZWN0UmVzcG9uc2VIABI8Cg1wdWJsaXNoX3RyYWNrGAUgASgLMiMu",
+            "bGl2ZWtpdC5wcm90by5QdWJsaXNoVHJhY2tSZXNwb25zZUgAEkAKD3VucHVi",
+            "bGlzaF90cmFjaxgGIAEoCzIlLmxpdmVraXQucHJvdG8uVW5wdWJsaXNoVHJh",
+            "Y2tSZXNwb25zZUgAEjoKDHB1Ymxpc2hfZGF0YRgHIAEoCzIiLmxpdmVraXQu",
+            "cHJvdG8uUHVibGlzaERhdGFSZXNwb25zZUgAEj4KDnNldF9zdWJzY3JpYmVk",
+            "GAggASgLMiQubGl2ZWtpdC5wcm90by5TZXRTdWJzY3JpYmVkUmVzcG9uc2VI",
+            "ABJFChJzZXRfbG9jYWxfbWV0YWRhdGEYCSABKAsyJy5saXZla2l0LnByb3Rv",
+            "LlNldExvY2FsTWV0YWRhdGFSZXNwb25zZUgAEj0KDnNldF9sb2NhbF9uYW1l",
+            "GAogASgLMiMubGl2ZWtpdC5wcm90by5TZXRMb2NhbE5hbWVSZXNwb25zZUgA",
+            "EkkKFHNldF9sb2NhbF9hdHRyaWJ1dGVzGAsgASgLMikubGl2ZWtpdC5wcm90",
+            "by5TZXRMb2NhbEF0dHJpYnV0ZXNSZXNwb25zZUgAEkMKEWdldF9zZXNzaW9u",
+            "X3N0YXRzGAwgASgLMiYubGl2ZWtpdC5wcm90by5HZXRTZXNzaW9uU3RhdHNS",
+            "ZXNwb25zZUgAEkwKFXB1Ymxpc2hfdHJhbnNjcmlwdGlvbhgNIAEoCzIrLmxp",
+            "dmVraXQucHJvdG8uUHVibGlzaFRyYW5zY3JpcHRpb25SZXNwb25zZUgAEkEK",
+            "EHB1Ymxpc2hfc2lwX2R0bWYYDiABKAsyJS5saXZla2l0LnByb3RvLlB1Ymxp",
+            "c2hTaXBEdG1mUmVzcG9uc2VIABJFChJjcmVhdGVfdmlkZW9fdHJhY2sYDyAB",
+            "KAsyJy5saXZla2l0LnByb3RvLkNyZWF0ZVZpZGVvVHJhY2tSZXNwb25zZUgA",
+            "EkUKEmNyZWF0ZV9hdWRpb190cmFjaxgQIAEoCzInLmxpdmVraXQucHJvdG8u",
+            "Q3JlYXRlQXVkaW9UcmFja1Jlc3BvbnNlSAASQQoQbG9jYWxfdHJhY2tfbXV0",
+            "ZRgRIAEoCzIlLmxpdmVraXQucHJvdG8uTG9jYWxUcmFja011dGVSZXNwb25z",
+            "ZUgAEkcKE2VuYWJsZV9yZW1vdGVfdHJhY2sYEiABKAsyKC5saXZla2l0LnBy",
+            "b3RvLkVuYWJsZVJlbW90ZVRyYWNrUmVzcG9uc2VIABI0CglnZXRfc3RhdHMY",
+            "EyABKAsyHy5saXZla2l0LnByb3RvLkdldFN0YXRzUmVzcG9uc2VIABJkCiJz",
+            "ZXRfdHJhY2tfc3Vic2NyaXB0aW9uX3Blcm1pc3Npb25zGC8gASgLMjYubGl2",
+            "ZWtpdC5wcm90by5TZXRUcmFja1N1YnNjcmlwdGlvblBlcm1pc3Npb25zUmVz",
+            "cG9uc2VIABJBChBuZXdfdmlkZW9fc3RyZWFtGBQgASgLMiUubGl2ZWtpdC5w",
+            "cm90by5OZXdWaWRlb1N0cmVhbVJlc3BvbnNlSAASQQoQbmV3X3ZpZGVvX3Nv",
+            "dXJjZRgVIAEoCzIlLmxpdmVraXQucHJvdG8uTmV3VmlkZW9Tb3VyY2VSZXNw",
+            "b25zZUgAEkcKE2NhcHR1cmVfdmlkZW9fZnJhbWUYFiABKAsyKC5saXZla2l0",
+            "LnByb3RvLkNhcHR1cmVWaWRlb0ZyYW1lUmVzcG9uc2VIABI8Cg12aWRlb19j",
+            "b252ZXJ0GBcgASgLMiMubGl2ZWtpdC5wcm90by5WaWRlb0NvbnZlcnRSZXNw",
+            "b25zZUgAEloKHXZpZGVvX3N0cmVhbV9mcm9tX3BhcnRpY2lwYW50GBggASgL",
+            "MjEubGl2ZWtpdC5wcm90by5WaWRlb1N0cmVhbUZyb21QYXJ0aWNpcGFudFJl",
+            "c3BvbnNlSAASQQoQbmV3X2F1ZGlvX3N0cmVhbRgZIAEoCzIlLmxpdmVraXQu",
+            "cHJvdG8uTmV3QXVkaW9TdHJlYW1SZXNwb25zZUgAEkEKEG5ld19hdWRpb19z",
+            "b3VyY2UYGiABKAsyJS5saXZla2l0LnByb3RvLk5ld0F1ZGlvU291cmNlUmVz",
+            "cG9uc2VIABJHChNjYXB0dXJlX2F1ZGlvX2ZyYW1lGBsgASgLMigubGl2ZWtp",
+            "dC5wcm90by5DYXB0dXJlQXVkaW9GcmFtZVJlc3BvbnNlSAASRQoSY2xlYXJf",
+            "YXVkaW9fYnVmZmVyGBwgASgLMicubGl2ZWtpdC5wcm90by5DbGVhckF1ZGlv",
+            "QnVmZmVyUmVzcG9uc2VIABJHChNuZXdfYXVkaW9fcmVzYW1wbGVyGB0gASgL",
+            "MigubGl2ZWtpdC5wcm90by5OZXdBdWRpb1Jlc2FtcGxlclJlc3BvbnNlSAAS",
+            "RQoScmVtaXhfYW5kX3Jlc2FtcGxlGB4gASgLMicubGl2ZWtpdC5wcm90by5S",
+            "ZW1peEFuZFJlc2FtcGxlUmVzcG9uc2VIABJaCh1hdWRpb19zdHJlYW1fZnJv",
+            "bV9wYXJ0aWNpcGFudBgfIAEoCzIxLmxpdmVraXQucHJvdG8uQXVkaW9TdHJl",
+            "YW1Gcm9tUGFydGljaXBhbnRSZXNwb25zZUgAEisKBGUyZWUYICABKAsyGy5s",
+            "aXZla2l0LnByb3RvLkUyZWVSZXNwb25zZUgAEkMKEW5ld19zb3hfcmVzYW1w",
+            "bGVyGCEgASgLMiYubGl2ZWtpdC5wcm90by5OZXdTb3hSZXNhbXBsZXJSZXNw",
+            "b25zZUgAEkUKEnB1c2hfc294X3Jlc2FtcGxlchgiIAEoCzInLmxpdmVraXQu",
+            "cHJvdG8uUHVzaFNveFJlc2FtcGxlclJlc3BvbnNlSAASRwoTZmx1c2hfc294",
+            "X3Jlc2FtcGxlchgjIAEoCzIoLmxpdmVraXQucHJvdG8uRmx1c2hTb3hSZXNh",
+            "bXBsZXJSZXNwb25zZUgAEkMKEXNlbmRfY2hhdF9tZXNzYWdlGCQgASgLMiYu",
+            "bGl2ZWtpdC5wcm90by5TZW5kQ2hhdE1lc3NhZ2VSZXNwb25zZUgAEjgKC3Bl",
+            "cmZvcm1fcnBjGCUgASgLMiEubGl2ZWtpdC5wcm90by5QZXJmb3JtUnBjUmVz",
+            "cG9uc2VIABJHChNyZWdpc3Rlcl9ycGNfbWV0aG9kGCYgASgLMigubGl2ZWtp",
+            "dC5wcm90by5SZWdpc3RlclJwY01ldGhvZFJlc3BvbnNlSAASSwoVdW5yZWdp",
+            "c3Rlcl9ycGNfbWV0aG9kGCcgASgLMioubGl2ZWtpdC5wcm90by5VbnJlZ2lz",
+            "dGVyUnBjTWV0aG9kUmVzcG9uc2VIABJcCh5ycGNfbWV0aG9kX2ludm9jYXRp",
+            "b25fcmVzcG9uc2UYKCABKAsyMi5saXZla2l0LnByb3RvLlJwY01ldGhvZElu",
+            "dm9jYXRpb25SZXNwb25zZVJlc3BvbnNlSAASXgofZW5hYmxlX3JlbW90ZV90",
+            "cmFja19wdWJsaWNhdGlvbhgpIAEoCzIzLmxpdmVraXQucHJvdG8uRW5hYmxl",
+            "UmVtb3RlVHJhY2tQdWJsaWNhdGlvblJlc3BvbnNlSAAScQopdXBkYXRlX3Jl",
+            "bW90ZV90cmFja19wdWJsaWNhdGlvbl9kaW1lbnNpb24YKiABKAsyPC5saXZl",
+            "a2l0LnByb3RvLlVwZGF0ZVJlbW90ZVRyYWNrUHVibGljYXRpb25EaW1lbnNp",
+            "b25SZXNwb25zZUgAEkUKEnNlbmRfc3RyZWFtX2hlYWRlchgrIAEoCzInLmxp",
+            "dmVraXQucHJvdG8uU2VuZFN0cmVhbUhlYWRlclJlc3BvbnNlSAASQwoRc2Vu",
+            "ZF9zdHJlYW1fY2h1bmsYLCABKAsyJi5saXZla2l0LnByb3RvLlNlbmRTdHJl",
+            "YW1DaHVua1Jlc3BvbnNlSAASRwoTc2VuZF9zdHJlYW1fdHJhaWxlchgtIAEo",
+            "CzIoLmxpdmVraXQucHJvdG8uU2VuZFN0cmVhbVRyYWlsZXJSZXNwb25zZUgA",
+            "EnkKLnNldF9kYXRhX2NoYW5uZWxfYnVmZmVyZWRfYW1vdW50X2xvd190aHJl",
+            "c2hvbGQYLiABKAsyPy5saXZla2l0LnByb3RvLlNldERhdGFDaGFubmVsQnVm",
+            "ZmVyZWRBbW91bnRMb3dUaHJlc2hvbGRSZXNwb25zZUgAElAKGGxvYWRfYXVk",
+            "aW9fZmlsdGVyX3BsdWdpbhgwIAEoCzIsLmxpdmVraXQucHJvdG8uTG9hZEF1",
+            "ZGlvRmlsdGVyUGx1Z2luUmVzcG9uc2VIABIwCgduZXdfYXBtGDEgASgLMh0u",
+            "bGl2ZWtpdC5wcm90by5OZXdBcG1SZXNwb25zZUgAEkUKEmFwbV9wcm9jZXNz",
+            "X3N0cmVhbRgyIAEoCzInLmxpdmVraXQucHJvdG8uQXBtUHJvY2Vzc1N0cmVh",
+            "bVJlc3BvbnNlSAASVAoaYXBtX3Byb2Nlc3NfcmV2ZXJzZV9zdHJlYW0YMyAB",
+            "KAsyLi5saXZla2l0LnByb3RvLkFwbVByb2Nlc3NSZXZlcnNlU3RyZWFtUmVz",
+            "cG9uc2VIABJIChRhcG1fc2V0X3N0cmVhbV9kZWxheRg0IAEoCzIoLmxpdmVr",
+            "aXQucHJvdG8uQXBtU2V0U3RyZWFtRGVsYXlSZXNwb25zZUgAElcKFWJ5dGVf",
+            "cmVhZF9pbmNyZW1lbnRhbBg1IAEoCzI2LmxpdmVraXQucHJvdG8uQnl0ZVN0",
+            "cmVhbVJlYWRlclJlYWRJbmNyZW1lbnRhbFJlc3BvbnNlSAASRwoNYnl0ZV9y",
+            "ZWFkX2FsbBg2IAEoCzIuLmxpdmVraXQucHJvdG8uQnl0ZVN0cmVhbVJlYWRl",
+            "clJlYWRBbGxSZXNwb25zZUgAElAKEmJ5dGVfd3JpdGVfdG9fZmlsZRg3IAEo",
+            "CzIyLmxpdmVraXQucHJvdG8uQnl0ZVN0cmVhbVJlYWRlcldyaXRlVG9GaWxl",
+            "UmVzcG9uc2VIABJXChV0ZXh0X3JlYWRfaW5jcmVtZW50YWwYOCABKAsyNi5s",
+            "aXZla2l0LnByb3RvLlRleHRTdHJlYW1SZWFkZXJSZWFkSW5jcmVtZW50YWxS",
+            "ZXNwb25zZUgAEkcKDXRleHRfcmVhZF9hbGwYOSABKAsyLi5saXZla2l0LnBy",
+            "b3RvLlRleHRTdHJlYW1SZWFkZXJSZWFkQWxsUmVzcG9uc2VIABI6CglzZW5k",
+            "X2ZpbGUYOiABKAsyJS5saXZla2l0LnByb3RvLlN0cmVhbVNlbmRGaWxlUmVz",
+            "cG9uc2VIABI6CglzZW5kX3RleHQYOyABKAsyJS5saXZla2l0LnByb3RvLlN0",
+            "cmVhbVNlbmRUZXh0UmVzcG9uc2VIABJBChBieXRlX3N0cmVhbV9vcGVuGDwg",
+            "ASgLMiUubGl2ZWtpdC5wcm90by5CeXRlU3RyZWFtT3BlblJlc3BvbnNlSAAS",
+            "SQoRYnl0ZV9zdHJlYW1fd3JpdGUYPSABKAsyLC5saXZla2l0LnByb3RvLkJ5",
+            "dGVTdHJlYW1Xcml0ZXJXcml0ZVJlc3BvbnNlSAASSQoRYnl0ZV9zdHJlYW1f",
+            "Y2xvc2UYPiABKAsyLC5saXZla2l0LnByb3RvLkJ5dGVTdHJlYW1Xcml0ZXJD",
+            "bG9zZVJlc3BvbnNlSAASQQoQdGV4dF9zdHJlYW1fb3Blbhg/IAEoCzIlLmxp",
+            "dmVraXQucHJvdG8uVGV4dFN0cmVhbU9wZW5SZXNwb25zZUgAEkkKEXRleHRf",
+            "c3RyZWFtX3dyaXRlGEAgASgLMiwubGl2ZWtpdC5wcm90by5UZXh0U3RyZWFt",
+            "V3JpdGVyV3JpdGVSZXNwb25zZUgAEkkKEXRleHRfc3RyZWFtX2Nsb3NlGEEg",
+            "ASgLMiwubGl2ZWtpdC5wcm90by5UZXh0U3RyZWFtV3JpdGVyQ2xvc2VSZXNw",
+            "b25zZUgAEjwKCnNlbmRfYnl0ZXMYQiABKAsyJi5saXZla2l0LnByb3RvLlN0",
+            "cmVhbVNlbmRCeXRlc1Jlc3BvbnNlSAASZwokc2V0X3JlbW90ZV90cmFja19w",
+            "dWJsaWNhdGlvbl9xdWFsaXR5GEMgASgLMjcubGl2ZWtpdC5wcm90by5TZXRS",
+            "ZW1vdGVUcmFja1B1YmxpY2F0aW9uUXVhbGl0eVJlc3BvbnNlSAASRQoScHVi",
+            "bGlzaF9kYXRhX3RyYWNrGEQgASgLMicubGl2ZWtpdC5wcm90by5QdWJsaXNo",
+            "RGF0YVRyYWNrUmVzcG9uc2VIABJRChlsb2NhbF9kYXRhX3RyYWNrX3RyeV9w",
+            "dXNoGEUgASgLMiwubGl2ZWtpdC5wcm90by5Mb2NhbERhdGFUcmFja1RyeVB1",
+            "c2hSZXNwb25zZUgAElQKGmxvY2FsX2RhdGFfdHJhY2tfdW5wdWJsaXNoGEYg",
+            "ASgLMi4ubGl2ZWtpdC5wcm90by5Mb2NhbERhdGFUcmFja1VucHVibGlzaFJl",
+            "c3BvbnNlSAASWQodbG9jYWxfZGF0YV90cmFja19pc19wdWJsaXNoZWQYRyAB",
+            "KAsyMC5saXZla2l0LnByb3RvLkxvY2FsRGF0YVRyYWNrSXNQdWJsaXNoZWRS",
+            "ZXNwb25zZUgAEkkKFHN1YnNjcmliZV9kYXRhX3RyYWNrGEggASgLMikubGl2",
+            "ZWtpdC5wcm90by5TdWJzY3JpYmVEYXRhVHJhY2tSZXNwb25zZUgAElsKHnJl",
+            "bW90ZV9kYXRhX3RyYWNrX2lzX3B1Ymxpc2hlZBhJIAEoCzIxLmxpdmVraXQu",
+            "cHJvdG8uUmVtb3RlRGF0YVRyYWNrSXNQdWJsaXNoZWRSZXNwb25zZUgAEkwK",
+            "FmRhdGFfdHJhY2tfc3RyZWFtX3JlYWQYSiABKAsyKi5saXZla2l0LnByb3Rv",
+            "LkRhdGFUcmFja1N0cmVhbVJlYWRSZXNwb25zZUgAEmoKJnJlbW90ZV9kYXRh",
+            "X3RyYWNrX3NldF9waXBlbGluZV9vcHRpb25zGFQgASgLMjgubGl2ZWtpdC5w",
+            "cm90by5SZW1vdGVEYXRhVHJhY2tTZXRQaXBlbGluZU9wdGlvbnNSZXNwb25z",
+            "ZUgAEjwKDWRlZmluZV9zY2hlbWEYVSABKAsyIy5saXZla2l0LnByb3RvLkRl",
+            "ZmluZVNjaGVtYVJlc3BvbnNlSAASNgoKZ2V0X3NjaGVtYRhWIAEoCzIgLmxp",
+            "dmVraXQucHJvdG8uR2V0U2NoZW1hUmVzcG9uc2VIABJWChtjYXB0dXJlX2Vu",
+            "Y29kZWRfdmlkZW9fZnJhbWUYVyABKAsyLy5saXZla2l0LnByb3RvLkNhcHR1",
+            "cmVFbmNvZGVkVmlkZW9GcmFtZVJlc3BvbnNlSAASYwoidGFrZV9lbmNvZGVk",
+            "X3ZpZGVvX3NvdXJjZV9mZWVkYmFjaxhYIAEoCzI1LmxpdmVraXQucHJvdG8u",
+            "VGFrZUVuY29kZWRWaWRlb1NvdXJjZUZlZWRiYWNrUmVzcG9uc2VIABJEChFz",
+            "aW11bGF0ZV9zY2VuYXJpbxhLIAEoCzInLmxpdmVraXQucHJvdG8uU2ltdWxh",
+            "dGVTY2VuYXJpb1Jlc3BvbnNlSAASRQoSbmV3X3BsYXRmb3JtX2F1ZGlvGEwg",
+            "ASgLMicubGl2ZWtpdC5wcm90by5OZXdQbGF0Zm9ybUF1ZGlvUmVzcG9uc2VI",
+            "ABJDChFnZXRfYXVkaW9fZGV2aWNlcxhNIAEoCzImLmxpdmVraXQucHJvdG8u",
+            "R2V0QXVkaW9EZXZpY2VzUmVzcG9uc2VIABJJChRzZXRfcmVjb3JkaW5nX2Rl",
+            "dmljZRhOIAEoCzIpLmxpdmVraXQucHJvdG8uU2V0UmVjb3JkaW5nRGV2aWNl",
+            "UmVzcG9uc2VIABJFChJzZXRfcGxheW91dF9kZXZpY2UYTyABKAsyJy5saXZl",
+            "a2l0LnByb3RvLlNldFBsYXlvdXREZXZpY2VSZXNwb25zZUgAEkAKD3N0YXJ0",
+            "X3JlY29yZGluZxhQIAEoCzIlLmxpdmVraXQucHJvdG8uU3RhcnRSZWNvcmRp",
+            "bmdSZXNwb25zZUgAEj4KDnN0b3BfcmVjb3JkaW5nGFEgASgLMiQubGl2ZWtp",
+            "dC5wcm90by5TdG9wUmVjb3JkaW5nUmVzcG9uc2VIABJIChRyZWFkeV9mb3Jf",
+            "cm9vbV9ldmVudBhSIAEoCzIoLmxpdmVraXQucHJvdG8uUmVhZHlGb3JSb29t",
+            "RXZlbnRSZXNwb25zZUgAEkUKEm5ld19jYXB0dXJlX3NvdXJjZRhbIAEoCzIn",
+            "LmxpdmVraXQucHJvdG8uTmV3Q2FwdHVyZVNvdXJjZVJlc3BvbnNlSAASPAoN",
+            "c3RhcnRfY2FwdHVyZRhZIAEoCzIjLmxpdmVraXQucHJvdG8uU3RhcnRDYXB0",
+            "dXJlUmVzcG9uc2VIABI6CgxzdG9wX2NhcHR1cmUYWiABKAsyIi5saXZla2l0",
+            "LnByb3RvLlN0b3BDYXB0dXJlUmVzcG9uc2VIABI6Cgxqb2luX2NhcHR1cmUY",
+            "XCABKAsyIi5saXZla2l0LnByb3RvLkpvaW5DYXB0dXJlUmVzcG9uc2VIABJG",
+            "ChJwcmVwYXJlX2Nvbm5lY3Rpb24YXSABKAsyKC5saXZla2l0LnByb3RvLlBy",
+            "ZXBhcmVDb25uZWN0aW9uUmVzcG9uc2VIABJ0CitzZXRfcmVtb3RlX3RyYWNr",
+            "X3B1YmxpY2F0aW9uX2ZlY19wcm90ZWN0aW9uGF4gASgLMj0ubGl2ZWtpdC5w",
+            "cm90by5TZXRSZW1vdGVUcmFja1B1YmxpY2F0aW9uRmVjUHJvdGVjdGlvblJl",
+            "c3BvbnNlSABCCQoHbWVzc2FnZSKhGQoIRmZpRXZlbnQSLgoKcm9vbV9ldmVu",
+            "dBgBIAEoCzIYLmxpdmVraXQucHJvdG8uUm9vbUV2ZW50SAASMAoLdHJhY2tf",
+            "ZXZlbnQYAiABKAsyGS5saXZla2l0LnByb3RvLlRyYWNrRXZlbnRIABI9ChJ2",
+            "aWRlb19zdHJlYW1fZXZlbnQYAyABKAsyHy5saXZla2l0LnByb3RvLlZpZGVv",
+            "U3RyZWFtRXZlbnRIABI9ChJhdWRpb19zdHJlYW1fZXZlbnQYBCABKAsyHy5s",
+            "aXZla2l0LnByb3RvLkF1ZGlvU3RyZWFtRXZlbnRIABIxCgdjb25uZWN0GAUg",
+            "ASgLMh4ubGl2ZWtpdC5wcm90by5Db25uZWN0Q2FsbGJhY2tIABI3CgpkaXNj",
+            "b25uZWN0GAcgASgLMiEubGl2ZWtpdC5wcm90by5EaXNjb25uZWN0Q2FsbGJh",
+            "Y2tIABIxCgdkaXNwb3NlGAggASgLMh4ubGl2ZWtpdC5wcm90by5EaXNwb3Nl",
+            "Q2FsbGJhY2tIABI8Cg1wdWJsaXNoX3RyYWNrGAkgASgLMiMubGl2ZWtpdC5w",
+            "cm90by5QdWJsaXNoVHJhY2tDYWxsYmFja0gAEkAKD3VucHVibGlzaF90cmFj",
+            "axgKIAEoCzIlLmxpdmVraXQucHJvdG8uVW5wdWJsaXNoVHJhY2tDYWxsYmFj",
+            "a0gAEjoKDHB1Ymxpc2hfZGF0YRgLIAEoCzIiLmxpdmVraXQucHJvdG8uUHVi",
+            "bGlzaERhdGFDYWxsYmFja0gAEkwKFXB1Ymxpc2hfdHJhbnNjcmlwdGlvbhgM",
+            "IAEoCzIrLmxpdmVraXQucHJvdG8uUHVibGlzaFRyYW5zY3JpcHRpb25DYWxs",
+            "YmFja0gAEkcKE2NhcHR1cmVfYXVkaW9fZnJhbWUYDSABKAsyKC5saXZla2l0",
+            "LnByb3RvLkNhcHR1cmVBdWRpb0ZyYW1lQ2FsbGJhY2tIABJFChJzZXRfbG9j",
+            "YWxfbWV0YWRhdGEYDiABKAsyJy5saXZla2l0LnByb3RvLlNldExvY2FsTWV0",
+            "YWRhdGFDYWxsYmFja0gAEj0KDnNldF9sb2NhbF9uYW1lGA8gASgLMiMubGl2",
+            "ZWtpdC5wcm90by5TZXRMb2NhbE5hbWVDYWxsYmFja0gAEkkKFHNldF9sb2Nh",
+            "bF9hdHRyaWJ1dGVzGBAgASgLMikubGl2ZWtpdC5wcm90by5TZXRMb2NhbEF0",
+            "dHJpYnV0ZXNDYWxsYmFja0gAEjQKCWdldF9zdGF0cxgRIAEoCzIfLmxpdmVr",
+            "aXQucHJvdG8uR2V0U3RhdHNDYWxsYmFja0gAEicKBGxvZ3MYEiABKAsyFy5s",
+            "aXZla2l0LnByb3RvLkxvZ0JhdGNoSAASQwoRZ2V0X3Nlc3Npb25fc3RhdHMY",
+            "EyABKAsyJi5saXZla2l0LnByb3RvLkdldFNlc3Npb25TdGF0c0NhbGxiYWNr",
+            "SAASJQoFcGFuaWMYFCABKAsyFC5saXZla2l0LnByb3RvLlBhbmljSAASQQoQ",
+            "cHVibGlzaF9zaXBfZHRtZhgVIAEoCzIlLmxpdmVraXQucHJvdG8uUHVibGlz",
+            "aFNpcER0bWZDYWxsYmFja0gAEj4KDGNoYXRfbWVzc2FnZRgWIAEoCzImLmxp",
+            "dmVraXQucHJvdG8uU2VuZENoYXRNZXNzYWdlQ2FsbGJhY2tIABI4CgtwZXJm",
+            "b3JtX3JwYxgXIAEoCzIhLmxpdmVraXQucHJvdG8uUGVyZm9ybVJwY0NhbGxi",
+            "YWNrSAASSAoVcnBjX21ldGhvZF9pbnZvY2F0aW9uGBggASgLMicubGl2ZWtp",
+            "dC5wcm90by5ScGNNZXRob2RJbnZvY2F0aW9uRXZlbnRIABJFChJzZW5kX3N0",
+            "cmVhbV9oZWFkZXIYGSABKAsyJy5saXZla2l0LnByb3RvLlNlbmRTdHJlYW1I",
+            "ZWFkZXJDYWxsYmFja0gAEkMKEXNlbmRfc3RyZWFtX2NodW5rGBogASgLMiYu",
+            "bGl2ZWtpdC5wcm90by5TZW5kU3RyZWFtQ2h1bmtDYWxsYmFja0gAEkcKE3Nl",
+            "bmRfc3RyZWFtX3RyYWlsZXIYGyABKAsyKC5saXZla2l0LnByb3RvLlNlbmRT",
+            "dHJlYW1UcmFpbGVyQ2FsbGJhY2tIABJIChhieXRlX3N0cmVhbV9yZWFkZXJf",
+            "ZXZlbnQYHCABKAsyJC5saXZla2l0LnByb3RvLkJ5dGVTdHJlYW1SZWFkZXJF",
+            "dmVudEgAElUKG2J5dGVfc3RyZWFtX3JlYWRlcl9yZWFkX2FsbBgdIAEoCzIu",
+            "LmxpdmVraXQucHJvdG8uQnl0ZVN0cmVhbVJlYWRlclJlYWRBbGxDYWxsYmFj",
+            "a0gAEl4KIGJ5dGVfc3RyZWFtX3JlYWRlcl93cml0ZV90b19maWxlGB4gASgL",
+            "MjIubGl2ZWtpdC5wcm90by5CeXRlU3RyZWFtUmVhZGVyV3JpdGVUb0ZpbGVD",
+            "YWxsYmFja0gAEkEKEGJ5dGVfc3RyZWFtX29wZW4YHyABKAsyJS5saXZla2l0",
+            "LnByb3RvLkJ5dGVTdHJlYW1PcGVuQ2FsbGJhY2tIABJQChhieXRlX3N0cmVh",
+            "bV93cml0ZXJfd3JpdGUYICABKAsyLC5saXZla2l0LnByb3RvLkJ5dGVTdHJl",
+            "YW1Xcml0ZXJXcml0ZUNhbGxiYWNrSAASUAoYYnl0ZV9zdHJlYW1fd3JpdGVy",
+            "X2Nsb3NlGCEgASgLMiwubGl2ZWtpdC5wcm90by5CeXRlU3RyZWFtV3JpdGVy",
+            "Q2xvc2VDYWxsYmFja0gAEjoKCXNlbmRfZmlsZRgiIAEoCzIlLmxpdmVraXQu",
+            "cHJvdG8uU3RyZWFtU2VuZEZpbGVDYWxsYmFja0gAEkgKGHRleHRfc3RyZWFt",
+            "X3JlYWRlcl9ldmVudBgjIAEoCzIkLmxpdmVraXQucHJvdG8uVGV4dFN0cmVh",
+            "bVJlYWRlckV2ZW50SAASVQobdGV4dF9zdHJlYW1fcmVhZGVyX3JlYWRfYWxs",
+            "GCQgASgLMi4ubGl2ZWtpdC5wcm90by5UZXh0U3RyZWFtUmVhZGVyUmVhZEFs",
+            "bENhbGxiYWNrSAASQQoQdGV4dF9zdHJlYW1fb3BlbhglIAEoCzIlLmxpdmVr",
+            "aXQucHJvdG8uVGV4dFN0cmVhbU9wZW5DYWxsYmFja0gAElAKGHRleHRfc3Ry",
+            "ZWFtX3dyaXRlcl93cml0ZRgmIAEoCzIsLmxpdmVraXQucHJvdG8uVGV4dFN0",
+            "cmVhbVdyaXRlcldyaXRlQ2FsbGJhY2tIABJQChh0ZXh0X3N0cmVhbV93cml0",
+            "ZXJfY2xvc2UYJyABKAsyLC5saXZla2l0LnByb3RvLlRleHRTdHJlYW1Xcml0",
+            "ZXJDbG9zZUNhbGxiYWNrSAASOgoJc2VuZF90ZXh0GCggASgLMiUubGl2ZWtp",
+            "dC5wcm90by5TdHJlYW1TZW5kVGV4dENhbGxiYWNrSAASPAoKc2VuZF9ieXRl",
+            "cxgpIAEoCzImLmxpdmVraXQucHJvdG8uU3RyZWFtU2VuZEJ5dGVzQ2FsbGJh",
+            "Y2tIABJFChJwdWJsaXNoX2RhdGFfdHJhY2sYKiABKAsyJy5saXZla2l0LnBy",
+            "b3RvLlB1Ymxpc2hEYXRhVHJhY2tDYWxsYmFja0gAEkYKF2RhdGFfdHJhY2tf",
+            "c3RyZWFtX2V2ZW50GCsgASgLMiMubGl2ZWtpdC5wcm90by5EYXRhVHJhY2tT",
+            "dHJlYW1FdmVudEgAEkQKEXNpbXVsYXRlX3NjZW5hcmlvGCwgASgLMicubGl2",
+            "ZWtpdC5wcm90by5TaW11bGF0ZVNjZW5hcmlvQ2FsbGJhY2tIABI8Cg1kZWZp",
+            "bmVfc2NoZW1hGC0gASgLMiMubGl2ZWtpdC5wcm90by5EZWZpbmVTY2hlbWFD",
+            "YWxsYmFja0gAEjYKCmdldF9zY2hlbWEYLiABKAsyIC5saXZla2l0LnByb3Rv",
+            "LkdldFNjaGVtYUNhbGxiYWNrSAASRQoSbmV3X2NhcHR1cmVfc291cmNlGC8g",
+            "ASgLMicubGl2ZWtpdC5wcm90by5OZXdDYXB0dXJlU291cmNlQ2FsbGJhY2tI",
+            "ABI6Cgxqb2luX2NhcHR1cmUYMSABKAsyIi5saXZla2l0LnByb3RvLkpvaW5D",
+            "YXB0dXJlQ2FsbGJhY2tIABJGChJwcmVwYXJlX2Nvbm5lY3Rpb24YMiABKAsy",
+            "KC5saXZla2l0LnByb3RvLlByZXBhcmVDb25uZWN0aW9uQ2FsbGJhY2tIAEIJ",
+            "CgdtZXNzYWdlSgQIMBAxIh8KDkRpc3Bvc2VSZXF1ZXN0Eg0KBWFzeW5jGAEg",
+            "AigIIiMKD0Rpc3Bvc2VSZXNwb25zZRIQCghhc3luY19pZBgBIAEoBCIjCg9E",
+            "aXNwb3NlQ2FsbGJhY2sSEAoIYXN5bmNfaWQYASACKAQihQEKCUxvZ1JlY29y",
+            "ZBImCgVsZXZlbBgBIAIoDjIXLmxpdmVraXQucHJvdG8uTG9nTGV2ZWwSDgoG",
+            "dGFyZ2V0GAIgAigJEhMKC21vZHVsZV9wYXRoGAMgASgJEgwKBGZpbGUYBCAB",
+            "KAkSDAoEbGluZRgFIAEoDRIPCgdtZXNzYWdlGAYgAigJIjUKCExvZ0JhdGNo",
+            "EikKB3JlY29yZHMYASADKAsyGC5saXZla2l0LnByb3RvLkxvZ1JlY29yZCIY",
+            "CgVQYW5pYxIPCgdtZXNzYWdlGAEgAigJKlMKCExvZ0xldmVsEg0KCUxPR19F",
+            "UlJPUhAAEgwKCExPR19XQVJOEAESDAoITE9HX0lORk8QAhINCglMT0dfREVC",
+            "VUcQAxINCglMT0dfVFJBQ0UQBEIQqgINTGl2ZUtpdC5Qcm90bw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::LiveKit.Proto.AudioFrameReflection.Descriptor, global::LiveKit.Proto.DataStreamReflection.Descriptor, global::LiveKit.Proto.DataTrackReflection.Descriptor, global::LiveKit.Proto.CaptureReflection.Descriptor, global::LiveKit.Proto.E2EeReflection.Descriptor, global::LiveKit.Proto.RoomReflection.Descriptor, global::LiveKit.Proto.RpcReflection.Descriptor, global::LiveKit.Proto.TrackReflection.Descriptor, global::LiveKit.Proto.TrackPublicationReflection.Descriptor, global::LiveKit.Proto.VideoFrameReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::LiveKit.Proto.LogLevel), }, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::LiveKit.Proto.FfiRequest), global::LiveKit.Proto.FfiRequest.Parser, new[]{ "Dispose", "Connect", "Disconnect", "PublishTrack", "UnpublishTrack", "PublishData", "SetSubscribed", "SetLocalMetadata", "SetLocalName", "SetLocalAttributes", "GetSessionStats", "PublishTranscription", "PublishSipDtmf", "CreateVideoTrack", "CreateAudioTrack", "LocalTrackMute", "EnableRemoteTrack", "GetStats", "SetTrackSubscriptionPermissions", "NewVideoStream", "NewVideoSource", "CaptureVideoFrame", "VideoConvert", "VideoStreamFromParticipant", "NewAudioStream", "NewAudioSource", "CaptureAudioFrame", "ClearAudioBuffer", "NewAudioResampler", "RemixAndResample", "E2Ee", "AudioStreamFromParticipant", "NewSoxResampler", "PushSoxResampler", "FlushSoxResampler", "SendChatMessage", "EditChatMessage", "PerformRpc", "RegisterRpcMethod", "UnregisterRpcMethod", "RpcMethodInvocationResponse", "EnableRemoteTrackPublication", "UpdateRemoteTrackPublicationDimension", "SendStreamHeader", "SendStreamChunk", "SendStreamTrailer", "SetDataChannelBufferedAmountLowThreshold", "LoadAudioFilterPlugin", "NewApm", "ApmProcessStream", "ApmProcessReverseStream", "ApmSetStreamDelay", "ByteReadIncremental", "ByteReadAll", "ByteWriteToFile", "TextReadIncremental", "TextReadAll", "SendFile", "SendText", "ByteStreamOpen", "ByteStreamWrite", "ByteStreamClose", "TextStreamOpen", "TextStreamWrite", "TextStreamClose", "SendBytes", "SetRemoteTrackPublicationQuality", "PublishDataTrack", "LocalDataTrackTryPush", "LocalDataTrackUnpublish", "LocalDataTrackIsPublished", "SubscribeDataTrack", "RemoteDataTrackIsPublished", "DataTrackStreamRead", "RemoteDataTrackSetPipelineOptions", "DefineSchema", "GetSchema", "CaptureEncodedVideoFrame", "TakeEncodedVideoSourceFeedback", "SimulateScenario", "NewPlatformAudio", "GetAudioDevices", "SetRecordingDevice", "SetPlayoutDevice", "StartRecording", "StopRecording", "ReadyForRoomEvent", "NewCaptureSource", "StartCapture", "StopCapture", "JoinCapture", "PrepareConnection" }, new[]{ "Message" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::LiveKit.Proto.FfiResponse), global::LiveKit.Proto.FfiResponse.Parser, new[]{ "Dispose", "Connect", "Disconnect", "PublishTrack", "UnpublishTrack", "PublishData", "SetSubscribed", "SetLocalMetadata", "SetLocalName", "SetLocalAttributes", "GetSessionStats", "PublishTranscription", "PublishSipDtmf", "CreateVideoTrack", "CreateAudioTrack", "LocalTrackMute", "EnableRemoteTrack", "GetStats", "SetTrackSubscriptionPermissions", "NewVideoStream", "NewVideoSource", "CaptureVideoFrame", "VideoConvert", "VideoStreamFromParticipant", "NewAudioStream", "NewAudioSource", "CaptureAudioFrame", "ClearAudioBuffer", "NewAudioResampler", "RemixAndResample", "AudioStreamFromParticipant", "E2Ee", "NewSoxResampler", "PushSoxResampler", "FlushSoxResampler", "SendChatMessage", "PerformRpc", "RegisterRpcMethod", "UnregisterRpcMethod", "RpcMethodInvocationResponse", "EnableRemoteTrackPublication", "UpdateRemoteTrackPublicationDimension", "SendStreamHeader", "SendStreamChunk", "SendStreamTrailer", "SetDataChannelBufferedAmountLowThreshold", "LoadAudioFilterPlugin", "NewApm", "ApmProcessStream", "ApmProcessReverseStream", "ApmSetStreamDelay", "ByteReadIncremental", "ByteReadAll", "ByteWriteToFile", "TextReadIncremental", "TextReadAll", "SendFile", "SendText", "ByteStreamOpen", "ByteStreamWrite", "ByteStreamClose", "TextStreamOpen", "TextStreamWrite", "TextStreamClose", "SendBytes", "SetRemoteTrackPublicationQuality", "PublishDataTrack", "LocalDataTrackTryPush", "LocalDataTrackUnpublish", "LocalDataTrackIsPublished", "SubscribeDataTrack", "RemoteDataTrackIsPublished", "DataTrackStreamRead", "RemoteDataTrackSetPipelineOptions", "DefineSchema", "GetSchema", "CaptureEncodedVideoFrame", "TakeEncodedVideoSourceFeedback", "SimulateScenario", "NewPlatformAudio", "GetAudioDevices", "SetRecordingDevice", "SetPlayoutDevice", "StartRecording", "StopRecording", "ReadyForRoomEvent", "NewCaptureSource", "StartCapture", "StopCapture", "JoinCapture", "PrepareConnection" }, new[]{ "Message" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::LiveKit.Proto.FfiRequest), global::LiveKit.Proto.FfiRequest.Parser, new[]{ "Dispose", "Connect", "Disconnect", "PublishTrack", "UnpublishTrack", "PublishData", "SetSubscribed", "SetLocalMetadata", "SetLocalName", "SetLocalAttributes", "GetSessionStats", "PublishTranscription", "PublishSipDtmf", "CreateVideoTrack", "CreateAudioTrack", "LocalTrackMute", "EnableRemoteTrack", "GetStats", "SetTrackSubscriptionPermissions", "NewVideoStream", "NewVideoSource", "CaptureVideoFrame", "VideoConvert", "VideoStreamFromParticipant", "NewAudioStream", "NewAudioSource", "CaptureAudioFrame", "ClearAudioBuffer", "NewAudioResampler", "RemixAndResample", "E2Ee", "AudioStreamFromParticipant", "NewSoxResampler", "PushSoxResampler", "FlushSoxResampler", "SendChatMessage", "EditChatMessage", "PerformRpc", "RegisterRpcMethod", "UnregisterRpcMethod", "RpcMethodInvocationResponse", "EnableRemoteTrackPublication", "UpdateRemoteTrackPublicationDimension", "SendStreamHeader", "SendStreamChunk", "SendStreamTrailer", "SetDataChannelBufferedAmountLowThreshold", "LoadAudioFilterPlugin", "NewApm", "ApmProcessStream", "ApmProcessReverseStream", "ApmSetStreamDelay", "ByteReadIncremental", "ByteReadAll", "ByteWriteToFile", "TextReadIncremental", "TextReadAll", "SendFile", "SendText", "ByteStreamOpen", "ByteStreamWrite", "ByteStreamClose", "TextStreamOpen", "TextStreamWrite", "TextStreamClose", "SendBytes", "SetRemoteTrackPublicationQuality", "PublishDataTrack", "LocalDataTrackTryPush", "LocalDataTrackUnpublish", "LocalDataTrackIsPublished", "SubscribeDataTrack", "RemoteDataTrackIsPublished", "DataTrackStreamRead", "RemoteDataTrackSetPipelineOptions", "DefineSchema", "GetSchema", "CaptureEncodedVideoFrame", "TakeEncodedVideoSourceFeedback", "SimulateScenario", "NewPlatformAudio", "GetAudioDevices", "SetRecordingDevice", "SetPlayoutDevice", "StartRecording", "StopRecording", "ReadyForRoomEvent", "NewCaptureSource", "StartCapture", "StopCapture", "JoinCapture", "PrepareConnection", "SetRemoteTrackPublicationFecProtection" }, new[]{ "Message" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::LiveKit.Proto.FfiResponse), global::LiveKit.Proto.FfiResponse.Parser, new[]{ "Dispose", "Connect", "Disconnect", "PublishTrack", "UnpublishTrack", "PublishData", "SetSubscribed", "SetLocalMetadata", "SetLocalName", "SetLocalAttributes", "GetSessionStats", "PublishTranscription", "PublishSipDtmf", "CreateVideoTrack", "CreateAudioTrack", "LocalTrackMute", "EnableRemoteTrack", "GetStats", "SetTrackSubscriptionPermissions", "NewVideoStream", "NewVideoSource", "CaptureVideoFrame", "VideoConvert", "VideoStreamFromParticipant", "NewAudioStream", "NewAudioSource", "CaptureAudioFrame", "ClearAudioBuffer", "NewAudioResampler", "RemixAndResample", "AudioStreamFromParticipant", "E2Ee", "NewSoxResampler", "PushSoxResampler", "FlushSoxResampler", "SendChatMessage", "PerformRpc", "RegisterRpcMethod", "UnregisterRpcMethod", "RpcMethodInvocationResponse", "EnableRemoteTrackPublication", "UpdateRemoteTrackPublicationDimension", "SendStreamHeader", "SendStreamChunk", "SendStreamTrailer", "SetDataChannelBufferedAmountLowThreshold", "LoadAudioFilterPlugin", "NewApm", "ApmProcessStream", "ApmProcessReverseStream", "ApmSetStreamDelay", "ByteReadIncremental", "ByteReadAll", "ByteWriteToFile", "TextReadIncremental", "TextReadAll", "SendFile", "SendText", "ByteStreamOpen", "ByteStreamWrite", "ByteStreamClose", "TextStreamOpen", "TextStreamWrite", "TextStreamClose", "SendBytes", "SetRemoteTrackPublicationQuality", "PublishDataTrack", "LocalDataTrackTryPush", "LocalDataTrackUnpublish", "LocalDataTrackIsPublished", "SubscribeDataTrack", "RemoteDataTrackIsPublished", "DataTrackStreamRead", "RemoteDataTrackSetPipelineOptions", "DefineSchema", "GetSchema", "CaptureEncodedVideoFrame", "TakeEncodedVideoSourceFeedback", "SimulateScenario", "NewPlatformAudio", "GetAudioDevices", "SetRecordingDevice", "SetPlayoutDevice", "StartRecording", "StopRecording", "ReadyForRoomEvent", "NewCaptureSource", "StartCapture", "StopCapture", "JoinCapture", "PrepareConnection", "SetRemoteTrackPublicationFecProtection" }, new[]{ "Message" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::LiveKit.Proto.FfiEvent), global::LiveKit.Proto.FfiEvent.Parser, new[]{ "RoomEvent", "TrackEvent", "VideoStreamEvent", "AudioStreamEvent", "Connect", "Disconnect", "Dispose", "PublishTrack", "UnpublishTrack", "PublishData", "PublishTranscription", "CaptureAudioFrame", "SetLocalMetadata", "SetLocalName", "SetLocalAttributes", "GetStats", "Logs", "GetSessionStats", "Panic", "PublishSipDtmf", "ChatMessage", "PerformRpc", "RpcMethodInvocation", "SendStreamHeader", "SendStreamChunk", "SendStreamTrailer", "ByteStreamReaderEvent", "ByteStreamReaderReadAll", "ByteStreamReaderWriteToFile", "ByteStreamOpen", "ByteStreamWriterWrite", "ByteStreamWriterClose", "SendFile", "TextStreamReaderEvent", "TextStreamReaderReadAll", "TextStreamOpen", "TextStreamWriterWrite", "TextStreamWriterClose", "SendText", "SendBytes", "PublishDataTrack", "DataTrackStreamEvent", "SimulateScenario", "DefineSchema", "GetSchema", "NewCaptureSource", "JoinCapture", "PrepareConnection" }, new[]{ "Message" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::LiveKit.Proto.DisposeRequest), global::LiveKit.Proto.DisposeRequest.Parser, new[]{ "Async" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::LiveKit.Proto.DisposeResponse), global::LiveKit.Proto.DisposeResponse.Parser, new[]{ "AsyncId" }, null, null, null, null),
@@ -752,6 +757,9 @@ namespace LiveKit.Proto {
           break;
         case MessageOneofCase.PrepareConnection:
           PrepareConnection = other.PrepareConnection.Clone();
+          break;
+        case MessageOneofCase.SetRemoteTrackPublicationFecProtection:
+          SetRemoteTrackPublicationFecProtection = other.SetRemoteTrackPublicationFecProtection.Clone();
           break;
       }
 
@@ -1922,6 +1930,18 @@ namespace LiveKit.Proto {
       }
     }
 
+    /// <summary>Field number for the "set_remote_track_publication_fec_protection" field.</summary>
+    public const int SetRemoteTrackPublicationFecProtectionFieldNumber = 94;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::LiveKit.Proto.SetRemoteTrackPublicationFecProtectionRequest SetRemoteTrackPublicationFecProtection {
+      get { return messageCase_ == MessageOneofCase.SetRemoteTrackPublicationFecProtection ? (global::LiveKit.Proto.SetRemoteTrackPublicationFecProtectionRequest) message_ : null; }
+      set {
+        message_ = value;
+        messageCase_ = value == null ? MessageOneofCase.None : MessageOneofCase.SetRemoteTrackPublicationFecProtection;
+      }
+    }
+
     private object message_;
     /// <summary>Enum of possible cases for the "message" oneof.</summary>
     public enum MessageOneofCase {
@@ -2018,6 +2038,7 @@ namespace LiveKit.Proto {
       StopCapture = 90,
       JoinCapture = 92,
       PrepareConnection = 93,
+      SetRemoteTrackPublicationFecProtection = 94,
     }
     private MessageOneofCase messageCase_ = MessageOneofCase.None;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2140,6 +2161,7 @@ namespace LiveKit.Proto {
       if (!object.Equals(StopCapture, other.StopCapture)) return false;
       if (!object.Equals(JoinCapture, other.JoinCapture)) return false;
       if (!object.Equals(PrepareConnection, other.PrepareConnection)) return false;
+      if (!object.Equals(SetRemoteTrackPublicationFecProtection, other.SetRemoteTrackPublicationFecProtection)) return false;
       if (MessageCase != other.MessageCase) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -2240,6 +2262,7 @@ namespace LiveKit.Proto {
       if (messageCase_ == MessageOneofCase.StopCapture) hash ^= StopCapture.GetHashCode();
       if (messageCase_ == MessageOneofCase.JoinCapture) hash ^= JoinCapture.GetHashCode();
       if (messageCase_ == MessageOneofCase.PrepareConnection) hash ^= PrepareConnection.GetHashCode();
+      if (messageCase_ == MessageOneofCase.SetRemoteTrackPublicationFecProtection) hash ^= SetRemoteTrackPublicationFecProtection.GetHashCode();
       hash ^= (int) messageCase_;
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -2627,6 +2650,10 @@ namespace LiveKit.Proto {
         output.WriteRawTag(234, 5);
         output.WriteMessage(PrepareConnection);
       }
+      if (messageCase_ == MessageOneofCase.SetRemoteTrackPublicationFecProtection) {
+        output.WriteRawTag(242, 5);
+        output.WriteMessage(SetRemoteTrackPublicationFecProtection);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -3005,6 +3032,10 @@ namespace LiveKit.Proto {
         output.WriteRawTag(234, 5);
         output.WriteMessage(PrepareConnection);
       }
+      if (messageCase_ == MessageOneofCase.SetRemoteTrackPublicationFecProtection) {
+        output.WriteRawTag(242, 5);
+        output.WriteMessage(SetRemoteTrackPublicationFecProtection);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -3290,6 +3321,9 @@ namespace LiveKit.Proto {
       }
       if (messageCase_ == MessageOneofCase.PrepareConnection) {
         size += 2 + pb::CodedOutputStream.ComputeMessageSize(PrepareConnection);
+      }
+      if (messageCase_ == MessageOneofCase.SetRemoteTrackPublicationFecProtection) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(SetRemoteTrackPublicationFecProtection);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -3855,6 +3889,12 @@ namespace LiveKit.Proto {
             PrepareConnection = new global::LiveKit.Proto.PrepareConnectionRequest();
           }
           PrepareConnection.MergeFrom(other.PrepareConnection);
+          break;
+        case MessageOneofCase.SetRemoteTrackPublicationFecProtection:
+          if (SetRemoteTrackPublicationFecProtection == null) {
+            SetRemoteTrackPublicationFecProtection = new global::LiveKit.Proto.SetRemoteTrackPublicationFecProtectionRequest();
+          }
+          SetRemoteTrackPublicationFecProtection.MergeFrom(other.SetRemoteTrackPublicationFecProtection);
           break;
       }
 
@@ -4705,6 +4745,15 @@ namespace LiveKit.Proto {
             PrepareConnection = subBuilder;
             break;
           }
+          case 754: {
+            global::LiveKit.Proto.SetRemoteTrackPublicationFecProtectionRequest subBuilder = new global::LiveKit.Proto.SetRemoteTrackPublicationFecProtectionRequest();
+            if (messageCase_ == MessageOneofCase.SetRemoteTrackPublicationFecProtection) {
+              subBuilder.MergeFrom(SetRemoteTrackPublicationFecProtection);
+            }
+            input.ReadMessage(subBuilder);
+            SetRemoteTrackPublicationFecProtection = subBuilder;
+            break;
+          }
         }
       }
     #endif
@@ -5552,6 +5601,15 @@ namespace LiveKit.Proto {
             PrepareConnection = subBuilder;
             break;
           }
+          case 754: {
+            global::LiveKit.Proto.SetRemoteTrackPublicationFecProtectionRequest subBuilder = new global::LiveKit.Proto.SetRemoteTrackPublicationFecProtectionRequest();
+            if (messageCase_ == MessageOneofCase.SetRemoteTrackPublicationFecProtection) {
+              subBuilder.MergeFrom(SetRemoteTrackPublicationFecProtection);
+            }
+            input.ReadMessage(subBuilder);
+            SetRemoteTrackPublicationFecProtection = subBuilder;
+            break;
+          }
         }
       }
     }
@@ -5870,6 +5928,9 @@ namespace LiveKit.Proto {
           break;
         case MessageOneofCase.PrepareConnection:
           PrepareConnection = other.PrepareConnection.Clone();
+          break;
+        case MessageOneofCase.SetRemoteTrackPublicationFecProtection:
+          SetRemoteTrackPublicationFecProtection = other.SetRemoteTrackPublicationFecProtection.Clone();
           break;
       }
 
@@ -7028,6 +7089,18 @@ namespace LiveKit.Proto {
       }
     }
 
+    /// <summary>Field number for the "set_remote_track_publication_fec_protection" field.</summary>
+    public const int SetRemoteTrackPublicationFecProtectionFieldNumber = 94;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::LiveKit.Proto.SetRemoteTrackPublicationFecProtectionResponse SetRemoteTrackPublicationFecProtection {
+      get { return messageCase_ == MessageOneofCase.SetRemoteTrackPublicationFecProtection ? (global::LiveKit.Proto.SetRemoteTrackPublicationFecProtectionResponse) message_ : null; }
+      set {
+        message_ = value;
+        messageCase_ = value == null ? MessageOneofCase.None : MessageOneofCase.SetRemoteTrackPublicationFecProtection;
+      }
+    }
+
     private object message_;
     /// <summary>Enum of possible cases for the "message" oneof.</summary>
     public enum MessageOneofCase {
@@ -7123,6 +7196,7 @@ namespace LiveKit.Proto {
       StopCapture = 90,
       JoinCapture = 92,
       PrepareConnection = 93,
+      SetRemoteTrackPublicationFecProtection = 94,
     }
     private MessageOneofCase messageCase_ = MessageOneofCase.None;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7244,6 +7318,7 @@ namespace LiveKit.Proto {
       if (!object.Equals(StopCapture, other.StopCapture)) return false;
       if (!object.Equals(JoinCapture, other.JoinCapture)) return false;
       if (!object.Equals(PrepareConnection, other.PrepareConnection)) return false;
+      if (!object.Equals(SetRemoteTrackPublicationFecProtection, other.SetRemoteTrackPublicationFecProtection)) return false;
       if (MessageCase != other.MessageCase) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -7343,6 +7418,7 @@ namespace LiveKit.Proto {
       if (messageCase_ == MessageOneofCase.StopCapture) hash ^= StopCapture.GetHashCode();
       if (messageCase_ == MessageOneofCase.JoinCapture) hash ^= JoinCapture.GetHashCode();
       if (messageCase_ == MessageOneofCase.PrepareConnection) hash ^= PrepareConnection.GetHashCode();
+      if (messageCase_ == MessageOneofCase.SetRemoteTrackPublicationFecProtection) hash ^= SetRemoteTrackPublicationFecProtection.GetHashCode();
       hash ^= (int) messageCase_;
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -7726,6 +7802,10 @@ namespace LiveKit.Proto {
         output.WriteRawTag(234, 5);
         output.WriteMessage(PrepareConnection);
       }
+      if (messageCase_ == MessageOneofCase.SetRemoteTrackPublicationFecProtection) {
+        output.WriteRawTag(242, 5);
+        output.WriteMessage(SetRemoteTrackPublicationFecProtection);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -8100,6 +8180,10 @@ namespace LiveKit.Proto {
         output.WriteRawTag(234, 5);
         output.WriteMessage(PrepareConnection);
       }
+      if (messageCase_ == MessageOneofCase.SetRemoteTrackPublicationFecProtection) {
+        output.WriteRawTag(242, 5);
+        output.WriteMessage(SetRemoteTrackPublicationFecProtection);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -8382,6 +8466,9 @@ namespace LiveKit.Proto {
       }
       if (messageCase_ == MessageOneofCase.PrepareConnection) {
         size += 2 + pb::CodedOutputStream.ComputeMessageSize(PrepareConnection);
+      }
+      if (messageCase_ == MessageOneofCase.SetRemoteTrackPublicationFecProtection) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(SetRemoteTrackPublicationFecProtection);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -8941,6 +9028,12 @@ namespace LiveKit.Proto {
             PrepareConnection = new global::LiveKit.Proto.PrepareConnectionResponse();
           }
           PrepareConnection.MergeFrom(other.PrepareConnection);
+          break;
+        case MessageOneofCase.SetRemoteTrackPublicationFecProtection:
+          if (SetRemoteTrackPublicationFecProtection == null) {
+            SetRemoteTrackPublicationFecProtection = new global::LiveKit.Proto.SetRemoteTrackPublicationFecProtectionResponse();
+          }
+          SetRemoteTrackPublicationFecProtection.MergeFrom(other.SetRemoteTrackPublicationFecProtection);
           break;
       }
 
@@ -9782,6 +9875,15 @@ namespace LiveKit.Proto {
             PrepareConnection = subBuilder;
             break;
           }
+          case 754: {
+            global::LiveKit.Proto.SetRemoteTrackPublicationFecProtectionResponse subBuilder = new global::LiveKit.Proto.SetRemoteTrackPublicationFecProtectionResponse();
+            if (messageCase_ == MessageOneofCase.SetRemoteTrackPublicationFecProtection) {
+              subBuilder.MergeFrom(SetRemoteTrackPublicationFecProtection);
+            }
+            input.ReadMessage(subBuilder);
+            SetRemoteTrackPublicationFecProtection = subBuilder;
+            break;
+          }
         }
       }
     #endif
@@ -10618,6 +10720,15 @@ namespace LiveKit.Proto {
             }
             input.ReadMessage(subBuilder);
             PrepareConnection = subBuilder;
+            break;
+          }
+          case 754: {
+            global::LiveKit.Proto.SetRemoteTrackPublicationFecProtectionResponse subBuilder = new global::LiveKit.Proto.SetRemoteTrackPublicationFecProtectionResponse();
+            if (messageCase_ == MessageOneofCase.SetRemoteTrackPublicationFecProtection) {
+              subBuilder.MergeFrom(SetRemoteTrackPublicationFecProtection);
+            }
+            input.ReadMessage(subBuilder);
+            SetRemoteTrackPublicationFecProtection = subBuilder;
             break;
           }
         }
