@@ -54,7 +54,7 @@ This library is crafted based on three core principles:
 
 ### Real-Time Media
 
-Publish and subscribe to audio/video tracks with full programmatic control. Process frames in real-time, mix audio sources, publish pre-encoded video without re-encoding it, and build custom media pipelines. Perfect for server-side processing.
+Publish and subscribe to audio/video tracks with full programmatic control. Process frames in real-time, mix audio sources, publish pre-encoded video without re-encoding it, protect video against packet loss with FlexFEC, and build custom media pipelines. Perfect for server-side processing.
 
 ### Data & Communication
 
@@ -159,6 +159,20 @@ await room.LocalParticipant!.PublishTrackAsync(videoTrack, new TrackPublishOptio
     },
 });
 videoSource.CaptureFrame(videoFrame, metadata: new Proto.FrameMetadata { FrameId = 1, UserTimestamp = captureTimeUs });
+```
+
+To protect a video track against packet loss with FlexFEC (forward error correction), set `Fec` when publishing. The sender adds repair packets that let the receiver recover lost packets without waiting for a retransmission, at the cost of extra bandwidth: `FecModeFixed` sends a constant amount set by the level (low, medium or high: about 15%, 25% or 35% overhead), `FecModeMinimum` follows the observed loss but never drops below the level, and `FecModeAdaptive` follows the observed loss and ignores the level. Unset, FEC is disabled. Simulcast tracks do not negotiate FlexFEC, so publish protected tracks with `Simulcast = false`:
+
+```csharp
+await room.LocalParticipant!.PublishTrackAsync(videoTrack, new TrackPublishOptions
+{
+    Simulcast = false,
+    Fec = new FecProtectionOptions
+    {
+        Mode = Proto.FecProtectionMode.FecModeFixed,
+        Level = Proto.FecProtectionLevel.FecLevelMedium,
+    },
+});
 ```
 
 ### Receiving Media

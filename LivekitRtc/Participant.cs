@@ -1721,6 +1721,15 @@ namespace LiveKit.Rtc
         /// </summary>
         public Proto.DegradationPreference? DegradationPreference { get; set; }
 
+        /// <summary>
+        /// Proactive FlexFEC (forward error correction) protection for a video track: the sender
+        /// adds repair packets that let subscribers recover lost packets without waiting for a
+        /// retransmission, at the cost of extra bandwidth. When null, the SDK default (disabled)
+        /// is used. Ignored for audio tracks and for simulcast video tracks, which do not
+        /// negotiate FlexFEC: set <see cref="Simulcast"/> to false to use it.
+        /// </summary>
+        public FecProtectionOptions? Fec { get; set; }
+
         internal Proto.TrackPublishOptions ToProto()
         {
             var proto = new Proto.TrackPublishOptions { Source = Source, Simulcast = Simulcast };
@@ -1770,6 +1779,16 @@ namespace LiveKit.Rtc
                 proto.DegradationPreference = DegradationPreference.Value;
             }
 
+            if (Fec != null)
+            {
+                var fec = new Proto.FecProtection { Mode = Fec.Mode };
+                if (Fec.Level != null)
+                {
+                    fec.Level = Fec.Level.Value;
+                }
+                proto.Fec = fec;
+            }
+
             if (AudioEncoding != null)
             {
                 proto.AudioEncoding = new Proto.AudioEncoding
@@ -1805,6 +1824,27 @@ namespace LiveKit.Rtc
         /// Maximum framerate.
         /// </summary>
         public uint MaxFramerate { get; set; }
+    }
+
+    /// <summary>
+    /// Proactive FlexFEC protection of a published video track, set through
+    /// <see cref="TrackPublishOptions.Fec"/>.
+    /// </summary>
+    public class FecProtectionOptions
+    {
+        /// <summary>
+        /// How the protection is controlled: disabled, adaptive (follows the observed packet
+        /// loss), fixed (constant at <see cref="Level"/>) or minimum (never below
+        /// <see cref="Level"/>, higher under heavier loss). Defaults to disabled.
+        /// </summary>
+        public Proto.FecProtectionMode Mode { get; set; } = Proto.FecProtectionMode.FecModeDisabled;
+
+        /// <summary>
+        /// Amount of repair packets for the fixed and minimum modes: low (about 15% overhead),
+        /// medium (about 25%) or high (about 35%). Ignored by the other modes. When null, the
+        /// SDK default (low) is used.
+        /// </summary>
+        public Proto.FecProtectionLevel? Level { get; set; }
     }
 
     /// <summary>

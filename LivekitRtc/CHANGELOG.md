@@ -1,5 +1,22 @@
 # Changelog (Release Notes)
 
+## Unreleased
+
+- Update rust-sdks to [livekit-ffi/v0.18.0](https://github.com/livekit/rust-sdks/releases/tag/livekit-ffi%2Fv0.18.0) [PR #224](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/224)
+- New `TrackPublishOptions.Fec` option (`FecProtectionOptions`, with a `Mode` of type
+  `Proto.FecProtectionMode` and a `Level` of type `Proto.FecProtectionLevel`) to protect a
+  published video track against packet loss with FlexFEC repair packets: fixed, minimum or
+  adaptive protection, at a low, medium or high level (about 15%, 25% or 35% overhead), as the
+  `fec` field of the Python SDK's `TrackPublishOptions`. Unset keeps FEC disabled. Simulcast
+  tracks do not negotiate FlexFEC, so a protected track needs `TrackPublishOptions.Simulcast =
+  false`. See [Publishing Video](https://github.com/pabloFuente/livekit-server-sdk-dotnet/blob/main/LivekitRtc/README.md#publishing-video). [PR #224](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/224)
+- Changed with livekit-ffi v0.18.0 (no public API change):
+  - Every video track published with `Simulcast = false` now negotiates FlexFEC (`flexfec-03`)
+    with the server, and every subscription accepts FlexFEC repair streams. No repair packets are
+    sent unless `TrackPublishOptions.Fec` asks for them. A simulcast track published with a `Fec`
+    mode other than disabled logs the native warning `FEC protection ... has no effect on a
+    simulcast track; publish with simulcast disabled to send FlexFEC`. [PR #224](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/224)
+
 ## 0.1.9
 
 - Update rust-sdks to [livekit-ffi/v0.17.0](https://github.com/livekit/rust-sdks/releases/tag/livekit-ffi%2Fv0.17.0) [PR #219](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/219)
