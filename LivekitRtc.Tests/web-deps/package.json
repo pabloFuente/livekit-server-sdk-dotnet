@@ -3,6 +3,6 @@
   "private": true,
   "description": "Pins the livekit-client bundle that the browser pages of LivekitRtc.Tests load. Bumped by Dependabot (npm entry).",
   "dependencies": {
-    "livekit-client": "2.25.0"
+    "livekit-client": "2.26.2"
   }
 }
