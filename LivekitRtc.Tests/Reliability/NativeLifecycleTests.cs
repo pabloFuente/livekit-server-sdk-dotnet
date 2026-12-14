@@ -303,40 +303,69 @@ public class NativeLifecycleTests
         // capture while it still consumes the previous frame. The SDK must surface that refusal
         // instead of hanging, must not deliver the late callback of the cancelled capture to a
         // later one, and the source must work again once the frame is consumed.
-        using var source = new AudioSource(48000, 1, queueSizeMs: 100);
-        using var cts = new CancellationTokenSource();
-        var cancelled = source.CaptureFrameAsync(
-            new AudioFrame(new short[48000], 48000, 1, 48000), // 1 s
-            cts.Token
-        );
-        cts.Cancel();
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => cancelled);
+        //
+        // An accepted capture does not mean the frame is consumed: the FFI inserts a long frame
+        // into the native queue one queue size (100 ms) at a time, a capture made between two parts
+        // is accepted, and the next part can then take the queue again. The cancelled capture ends
+        // with its request's callback. Every capture request gets one, refused ones included, and
+        // the captures below are awaited one at a time: the callback in excess is that one.
+        var callbacks = 0;
+        EventHandler<FfiEvent> countCallbacks = (_, e) =>
+        {
+            if (e.MessageCase == FfiEvent.MessageOneofCase.CaptureAudioFrame)
+                Interlocked.Increment(ref callbacks);
+        };
+        FfiClient.Instance.EventReceived += countCallbacks;
+        try
+        {
+            using var source = new AudioSource(48000, 1, queueSizeMs: 100);
+            using var cts = new CancellationTokenSource();
+            var cancelled = source.CaptureFrameAsync(
+                new AudioFrame(new short[48000], 48000, 1, 48000), // 1 s
+                cts.Token
+            );
+            cts.Cancel();
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => cancelled);
 
-        var tenMs = new AudioFrame(new short[480], 48000, 1, 480);
-        var refused = 0;
-        await Eventually.TrueAsync(
-            async () =>
-            {
-                var error = await Record.ExceptionAsync(() =>
-                    source
-                        .CaptureFrameAsync(tenMs)
-                        .Within(TimeSpan.FromSeconds(15), "a capture after a cancelled one")
-                );
-                if (error == null)
-                    return true;
-                Assert.IsType<InvalidOperationException>(error);
-                refused++;
-                return false;
-            },
-            TimeSpan.FromSeconds(10),
-            "the source accepts captures again"
-        );
-        _output.WriteLine($"{refused} capture(s) refused while the cancelled frame drained");
+            var tenMs = new AudioFrame(new short[480], 48000, 1, 480);
+            var captures = 0;
+            var refused = 0;
+            await Eventually.TrueAsync(
+                async () =>
+                {
+                    // Checked before the next capture, a poll interval after the previous one
+                    // returned, so that the previous one's callback has been counted
+                    if (Volatile.Read(ref callbacks) > captures)
+                        return true;
+                    captures++;
+                    var error = await Record.ExceptionAsync(() =>
+                        source
+                            .CaptureFrameAsync(tenMs)
+                            .Within(TimeSpan.FromSeconds(15), "a capture after a cancelled one")
+                    );
+                    if (error != null)
+                    {
+                        Assert.IsType<InvalidOperationException>(error);
+                        refused++;
+                    }
+                    return false;
+                },
+                TimeSpan.FromSeconds(10),
+                "the cancelled capture ends"
+            );
+            _output.WriteLine(
+                $"{refused} of {captures} capture(s) refused while the cancelled frame drained"
+            );
 
-        for (var i = 0; i < 20; i++)
-            await source
-                .CaptureFrameAsync(tenMs)
-                .Within(TimeSpan.FromSeconds(15), $"capture {i} after recovery");
+            for (var i = 0; i < 20; i++)
+                await source
+                    .CaptureFrameAsync(tenMs)
+                    .Within(TimeSpan.FromSeconds(15), $"capture {i} after recovery");
+        }
+        finally
+        {
+            FfiClient.Instance.EventReceived -= countCallbacks;
+        }
     }
 
     [Fact]
