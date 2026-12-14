@@ -33,10 +33,12 @@ updates:
           - "Testcontainers*"
     ignore:
       # GHSA-jhxf-6qff-p2jg: 11.0.0 is affected (fixed in 11.0.1, and in 10.0.16 on the 10.0
-      # line). Only that version is skipped: 11.0.1 and later are still proposed. A NuGet range,
-      # which Dependabot reads as >= 11.0.0 and < 11.0.1 ("[11.0.0]" alone is not understood)
+      # line). Only that version is skipped: 11.0.1 and later are still proposed. Dependabot's
+      # NuGet updater reads RubyGems-style requirements (a bare version means "= 11.0.0", and
+      # ">= a, < b" a range): NuGet interval notation such as "[11.0.0, 11.0.1)" fails every
+      # nuget update job with illformed_requirement
       - dependency-name: "Microsoft.Bcl.Cryptography"
-        versions: ["[11.0.0, 11.0.1)"]
+        versions: ["11.0.0"]
   # The Twirp plugin (github.com/pabloFuente/twirp-csharp), a Go tool in tools/go.mod, and its
   # dependencies. Go marks a tool dependency "// indirect", which Dependabot skips unless allowed.
   # The Generated code workflow checks that a bump still reproduces the committed Twirp.cs
