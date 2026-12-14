@@ -279,7 +279,7 @@ Both test projects are xUnit on `net10.0`. Integration tests start real services
   an `rtc-` release. These tests target the .NET layer and its FFI contract, not the Rust SDK's
   behavior. A leak or race test must be shown to fail without its fix.
 - `RtcTestFixture` starts, per fixture instance, a private network with redis,
-  `livekit/livekit-server:latest`, nginx serving `LivekitRtc.Tests/web/*.html` and
+  `livekit/livekit-server`, nginx serving `LivekitRtc.Tests/web/*.html` and
   `selenium/standalone-chrome`. The HTML pages load the `livekit-client` bundle pinned in
   `LivekitRtc.Tests/web-deps` (`package.json` and lockfile, bumped by Dependabot's `npm` entry),
   which the build copies to `web/vendor/` once `npm ci --ignore-scripts --prefix
@@ -313,16 +313,18 @@ Both test projects are xUnit on `net10.0`. Integration tests start real services
   does with encryption on (`Room.E2EEManager.GetFrameCryptors()`), or compare tone power in the
   frequency domain. `E2EETests` has both accepted styles; `E2EEOptionsMappingTests` only checks
   the `RoomOptions.ToProto()` mapping.
-- Every image of both test projects except `livekit/livekit-server` is pinned to a version tag in
-  `test-images/Dockerfile` (never built), one `FROM <image> AS <stage>` line per image. The
-  fixtures read it through `TestImages.Get("<stage>")` (`test-images/TestImages.cs`, linked into
-  both projects, which copy the Dockerfile to their output), Dependabot's `docker` entry bumps it,
-  and the unit test `TestImagesTest` fails on a tag that is not a version. A new image goes there,
-  never in a fixture.
-- `livekit/livekit-server` floats on purpose: `master` for the API tests, which follow features
-  that livekit/protocol releases before a server release ships them, and `latest` for the RTC and
-  reliability tests, for early warning. A sudden failure may come from one of those upstream
-  changes rather than from this repo.
+- Every image of both test projects except the API tests' `livekit/livekit-server:master` is
+  pinned to a version tag in `test-images/Dockerfile` (never built), one `FROM <image> AS <stage>`
+  line per image. The fixtures read it through `TestImages.Get("<stage>")`
+  (`test-images/TestImages.cs`, linked into both projects, which copy the Dockerfile to their
+  output), Dependabot's `docker` entry bumps it, and the unit test `TestImagesTest` fails on a tag
+  that is not a version. A new image goes there, never in a fixture.
+- The RTC and reliability tests run the `livekit-server` stage. Dependabot bumps it in a pull
+  request of its own, outside the `livekit` group, so that a server release that breaks a test
+  fails only that pull request: while those tests ran `latest`, v1.14.0 failed every pull request
+  at once. The API tests run `livekit/livekit-server:master`, which floats on purpose: they follow
+  features that livekit/protocol releases before a server release ships them. A sudden API test
+  failure may come from it rather than from this repo.
 
 **Coverage**
 
@@ -646,7 +648,8 @@ two commits. As with `sync-protocol.yml`, a version whose branch exists is skipp
   A `gomod` entry does the same for `tools/go.mod`: the Twirp
   plugin and its dependencies, all marked `// indirect` (as Go marks a tool's), hence its
   `allow: all`. A `dotnet-sdk` entry moves the SDK in `global.json` within 10.0, a `docker` entry
-  bumps the test images of `test-images/Dockerfile`, the LiveKit ones in one pull request, and an
+  bumps the test images of `test-images/Dockerfile`, the LiveKit ones in one pull request except
+  `livekit/livekit-server`, which gets its own, and an
   `npm` entry bumps `livekit-client` in `LivekitRtc.Tests/web-deps`.
 - Workflows pin every action to a full commit SHA, never a tag or branch, with the release in a
   comment on the same line (`uses: actions/checkout@<40-char sha> # v4.4.0`). Dependabot's

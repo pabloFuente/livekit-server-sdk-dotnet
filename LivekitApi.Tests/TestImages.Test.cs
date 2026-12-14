@@ -26,6 +26,7 @@ namespace Livekit.Server.Sdk.Dotnet.Test
 
         [Theory]
         [Trait("Category", "Unit")]
+        [InlineData("livekit-server")]
         [InlineData("egress")]
         [InlineData("ingress")]
         [InlineData("sip")]

@@ -74,8 +74,10 @@ updates:
         update-types:
           - "version-update:semver-major"
   # The container images of the integration tests (test-images/Dockerfile, never built; the
-  # fixtures read it). livekit/livekit-server is not in it: the tests run :master and :latest on
-  # purpose. The LiveKit images move together
+  # fixtures read it). The LiveKit images move together, except livekit/livekit-server, the server
+  # of the RTC tests: it gets a pull request of its own, so that a server release that breaks a
+  # test fails only that pull request. The API tests run livekit/livekit-server:master instead,
+  # which is not in the Dockerfile
   - package-ecosystem: "docker"
     directory: "/test-images"
     schedule:
@@ -86,6 +88,8 @@ updates:
       livekit:
         patterns:
           - "livekit/*"
+        exclude-patterns:
+          - "livekit/livekit-server"
   # livekit-client, which the browser pages of the RTC tests load (LivekitRtc.Tests/web-deps)
   - package-ecosystem: "npm"
     directory: "/LivekitRtc.Tests/web-deps"

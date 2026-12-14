@@ -16,9 +16,9 @@ public class RtcTestFixture : IAsyncLifetime
     public const string API_KEY = "devkey";
     public const string API_SECRET = "secretsecretsecretsecretsecretsecretsecret";
 
-    // Floating on purpose, for early warning of server changes (ReliabilityServerFixture runs the
-    // same). The other images are pinned in test-images/Dockerfile, which Dependabot bumps
-    private const string LIVEKIT_SERVER_IMAGE = "livekit/livekit-server:latest";
+    // Pinned in test-images/Dockerfile, which Dependabot bumps (ReliabilityServerFixture runs the
+    // same server)
+    private static string LIVEKIT_SERVER_IMAGE => TestImages.Get("livekit-server");
     private static string REDIS_IMAGE => TestImages.Get("redis");
     private static string CHROME_IMAGE => TestImages.Get("chrome");
     private static string HTTP_SERVER_IMAGE => TestImages.Get("nginx");

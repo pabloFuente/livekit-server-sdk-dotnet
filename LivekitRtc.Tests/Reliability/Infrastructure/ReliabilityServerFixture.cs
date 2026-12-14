@@ -4,6 +4,7 @@ using System.Net;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Containers;
 using Livekit.Server.Sdk.Dotnet;
+using LiveKit.TestSupport;
 
 namespace LiveKit.Rtc.Tests.Reliability;
 
@@ -15,8 +16,8 @@ namespace LiveKit.Rtc.Tests.Reliability;
 /// </summary>
 public sealed class ReliabilityServerFixture : IAsyncLifetime
 {
-    // Floating on purpose, like RtcTestFixture's server: not in test-images/Dockerfile
-    private const string Image = "livekit/livekit-server:latest";
+    // The same server as RtcTestFixture's, pinned in test-images/Dockerfile
+    private static string Image => TestImages.Get("livekit-server");
 
     private IContainer? _server;
 
