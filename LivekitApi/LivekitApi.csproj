@@ -51,6 +51,12 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" />
+    <!--
+      Not used directly: Microsoft.IdentityModel.Tokens (through System.IdentityModel.Tokens.Jwt)
+      requires 10.0.2, affected by GHSA-jhxf-6qff-p2jg. This reference lifts it to a fixed version.
+      Remove it once Microsoft.IdentityModel.Tokens requires 10.0.16 or later.
+    -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
     <None Include="README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
   <Target

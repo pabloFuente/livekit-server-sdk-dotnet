@@ -1,5 +1,9 @@
 # Changelog (Release Notes)
 
+## Unreleased
+
+- Depend on `Microsoft.Bcl.Cryptography` 10.0.16, so applications no longer get version 10.0.2, which `System.IdentityModel.Tokens.Jwt` brings in (through `Microsoft.IdentityModel.Tokens`, still at its latest version) and which is affected by the .NET denial of service vulnerability [CVE-2026-128145](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) (high severity). The SDK does not call that package itself.
+
 ## 1.2.8
 
 - Update livekit/protocol to [v1.56.0](https://github.com/livekit/protocol/releases/tag/%40livekit%2Fprotocol%401.56.0) ([PR #196](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/196), [PR #202](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/202), [PR #220](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/220))
