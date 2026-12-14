@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Depend on `Microsoft.Bcl.Cryptography` 10.0.16, so applications no longer get version 10.0.2, which `System.IdentityModel.Tokens.Jwt` brings in (through `Microsoft.IdentityModel.Tokens`, still at its latest version) and which is affected by the .NET denial of service vulnerability [CVE-2026-128145](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) (high severity). The SDK does not call that package itself.
+- Depend on `Microsoft.Bcl.Cryptography` 10.0.16, so applications no longer get version 10.0.2, which `System.IdentityModel.Tokens.Jwt` brings in (through `Microsoft.IdentityModel.Tokens`, still at its latest version) and which is affected by the .NET denial of service vulnerability [CVE-2026-128145](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) (high severity). The SDK does not call that package itself. [commit 3a12526](https://github.com/pabloFuente/livekit-server-sdk-dotnet/commit/3a12526566ebb3f4212fca4af2db6272d9c554a3)
 
 ## 1.2.8
 
