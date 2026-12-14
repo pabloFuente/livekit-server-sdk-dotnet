@@ -109,7 +109,13 @@ public class RoomResourceLeakTests
         var log = SdkLog.BeginScope();
         var streams = StressLevel.Scale(32, 64);
         const int Size = 1024 * 1024;
+        // Since v1.14.0, livekit-server fails a participant's connection when more than 16 MiB wait
+        // to be sent on one of its data channels: the participant reconnects and the queued data is
+        // lost. The streams therefore go in batches of 8 MiB, each one sent once the previous one
+        // has been read.
+        const int Batch = 8;
         var read = 0;
+        var reconnections = 0;
         await using var group = await RoomGroup.ConnectAsync(
             _server,
             ReliabilityServerFixture.NewRoomName("stream-memory"),
@@ -118,6 +124,7 @@ public class RoomResourceLeakTests
             {
                 if (identity != "receiver")
                     return;
+                room.Reconnecting += (_, _) => Interlocked.Increment(ref reconnections);
                 room.RegisterTextStreamHandler("handled", (reader, _) =>
                 {
                     reader.ReadAllAsync().AsTask().GetAwaiter().GetResult();
@@ -135,10 +142,13 @@ public class RoomResourceLeakTests
         var text = new string('t', Size);
         var bytes = new byte[Size];
 
+        // Half of the streams on a topic without handler. Every group of 4 ends with handled
+        // streams, so reading the last stream of a batch means the whole batch was delivered.
+        static bool IsHandled(int i) => i % 4 >= 2;
+
         async Task SendAsync(int i)
         {
-            // Half of the streams on a topic without handler
-            var topic = i % 4 < 2 ? "handled" : "unhandled";
+            var topic = IsHandled(i) ? "handled" : "unhandled";
             if (i % 2 == 0)
             {
                 await sender.SendTextAsync(text, topic, destinationIdentities: to);
@@ -163,14 +173,24 @@ public class RoomResourceLeakTests
         );
         var baseline = ResourceSnapshot.Capture();
 
-        for (var i = 0; i < streams; i++)
-            await SendAsync(i);
-        var handled = 2 + streams / 2;
-        await Eventually.TrueAsync(
-            () => Volatile.Read(ref read) >= handled,
-            TimeSpan.FromSeconds(60),
-            "every handled stream is read"
-        );
+        var handled = 2;
+        for (var batch = 0; batch < streams; batch += Batch)
+        {
+            for (var i = batch; i < Math.Min(batch + Batch, streams); i++)
+            {
+                await SendAsync(i);
+                if (IsHandled(i))
+                    handled++;
+            }
+            await Eventually.TrueAsync(
+                () => Volatile.Read(ref read) >= handled,
+                Settle,
+                () =>
+                    $"the handled streams up to {Math.Min(batch + Batch, streams)} of {streams} "
+                    + $"are read ({Volatile.Read(ref read)} of {handled}; the receiver "
+                    + $"reconnected {Volatile.Read(ref reconnections)} times)"
+            );
+        }
 
         // Unreleased readers would keep the 32 MB the streams carried
         await ResourceSnapshot.AssertWithinAsync(
