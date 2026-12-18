@@ -162,6 +162,11 @@ namespace LiveKit.Rtc
         /// <summary>
         /// Tries to push a frame to the subscribers of the track.
         /// </summary>
+        /// <remarks>
+        /// With <see cref="RoomOptions.Dynacast"/> enabled, once the server has reported that no
+        /// participant subscribes to the track, the frame is accepted and dropped instead of being
+        /// sent, without an exception.
+        /// </remarks>
         /// <param name="frame">The frame to send.</param>
         /// <exception cref="PushFrameException">The frame could not be pushed.</exception>
         public void TryPush(DataTrackFrame frame)
