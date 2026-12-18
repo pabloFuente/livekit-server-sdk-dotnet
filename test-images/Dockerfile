@@ -13,7 +13,7 @@ FROM livekit/egress:v1.15.0 AS egress
 FROM livekit/ingress:v1.6.0 AS ingress
 FROM livekit/sip:v1.27.0 AS sip
 FROM livekit/livekit-cli:v2.20.2 AS livekit-cli
-FROM redis:8.12.1 AS redis
+FROM redis:8.12.2 AS redis
 FROM nginx:1.31.10-alpine AS nginx
 # The browser version tag (its grid is 4.54.0): Selenium.WebDriver in Directory.Packages.props
 # talks to that grid
