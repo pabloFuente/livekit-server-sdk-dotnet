@@ -295,7 +295,7 @@ Streams from every LiveKit SDK are read, including the compressed ones that the 
 
 ### Data Tracks
 
-Data tracks stream application frames (telemetry, sensor data, game state...) from one publisher to any number of subscribers. Unlike data messages they are a named, subscribable track; frames are not buffered for subscribers that join later.
+Data tracks stream application frames (telemetry, sensor data, game state...) from one publisher to any number of subscribers. Unlike data messages they are a named, subscribable track; frames are not buffered for subscribers that join later. With `RoomOptions.Dynacast` enabled, `TryPush` drops the frames of a track nobody subscribes to, without an exception.
 
 ```csharp
 // Publisher

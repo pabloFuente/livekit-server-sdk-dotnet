@@ -22,8 +22,9 @@ namespace LiveKit.Rtc
         public bool AutoSubscribe { get; set; } = true;
 
         /// <summary>
-        /// Whether to enable dynacast, which pauses the video layers no subscriber receives. Defaults to
-        /// false.
+        /// Whether to enable dynacast, which pauses the video layers no subscriber receives and makes
+        /// <see cref="LocalDataTrack.TryPush"/> drop the frames of a data track that no participant
+        /// subscribes to. Defaults to false.
         /// </summary>
         public bool Dynacast { get; set; } = false;
 

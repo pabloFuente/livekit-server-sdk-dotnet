@@ -65,7 +65,7 @@ namespace LiveKit.Rtc
 
         /// <summary>
         /// Number of keys kept per participant, addressed by the key indices 0 to
-        /// <c>KeyRingSize - 1</c>. The native SDK clamps it to the range 1 to 255. Defaults to
+        /// <c>KeyRingSize - 1</c>. The native SDK clamps it to the range 1 to 256. Defaults to
         /// <see cref="E2EEDefaults.KeyRingSize"/>.
         /// </summary>
         public int KeyRingSize { get; set; } = E2EEDefaults.KeyRingSize;
@@ -109,7 +109,7 @@ namespace LiveKit.Rtc
                     RatchetSalt = Google.Protobuf.ByteString.CopyFrom(
                         KeyProviderOptions.RatchetSalt ?? E2EEDefaults.RatchetSalt
                     ),
-                    // Sent as set: the native SDK clamps it to the range 1 to 255
+                    // Sent as set: the native SDK clamps it to the range 1 to 256
                     KeyRingSize = KeyProviderOptions.KeyRingSize,
                     KeyDerivationFunction = KeyProviderOptions.KeyDerivationFunction,
                 },

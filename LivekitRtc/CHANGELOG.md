@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+- Update rust-sdks to [livekit-ffi/v0.19.0](https://github.com/livekit/rust-sdks/releases/tag/livekit-ffi%2Fv0.19.0) [PR #240](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/240)
+- Changed with livekit-ffi v0.19.0 (no public API change):
+  - Data track dynacast: with `RoomOptions.Dynacast` enabled, once the server reports that no
+    participant subscribes to a local data track, `LocalDataTrack.TryPush` accepts the frame and
+    drops it instead of sending it, without throwing. With `Dynacast` disabled (the default),
+    frames are sent as before. [PR #240](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/240)
+  - When the server moves a participant to another server (`Room.Moved`), the room now resumes
+    the connection instead of usually falling back to a full reconnection, which gave the
+    participant a new SID, showed a leave and rejoin to the rest of the room and republished every
+    local track (`Room.LocalTrackRepublished`). [PR #240](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/240)
+  - `E2EEManager.SetEnabled(false)` now also stops encrypting outgoing data packets (data
+    messages, chat, transcriptions, RPC), so participants without end-to-end encryption can read
+    them after a downgrade. Before, only media stopped being encrypted. Incoming encrypted
+    packets are still decrypted. [PR #240](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/240)
+  - `KeyProviderOptions.KeyRingSize` can be 256 again (the native SDK clamped it to 255), so key
+    index 255 can be set and read, as in the JavaScript SDK. [PR #240](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/240)
 - Update rust-sdks to [livekit-ffi/v0.18.0](https://github.com/livekit/rust-sdks/releases/tag/livekit-ffi%2Fv0.18.0) [PR #224](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/224)
 - New `TrackPublishOptions.Fec` option (`FecProtectionOptions`, with a `Mode` of type
   `Proto.FecProtectionMode` and a `Level` of type `Proto.FecProtectionLevel`) to protect a
