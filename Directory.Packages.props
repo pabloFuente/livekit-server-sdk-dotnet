@@ -12,7 +12,7 @@
     <PackageVersion Include="DotNet.ReproducibleBuilds" Version="2.0.5" />
     <PackageVersion Include="Google.Protobuf" Version="3.36.2" />
     <!-- Transitive through System.IdentityModel.Tokens.Jwt; see LivekitApi.csproj -->
-    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageVersion Include="StyleCop.Analyzers" Version="1.3.180" />
     <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
