@@ -550,6 +550,12 @@ public class RoomLifecycleTests
         await room.ConnectAsync(_server.Url, _server.Token("kicked", roomName));
         Assert.True(room.IsConnected);
         await room.DisconnectAsync();
+        // Disconnected is raised from the event chain, after DisconnectAsync returned
+        await Eventually.TrueAsync(
+            () => reasons.Count >= 2,
+            ServerSettle,
+            "Disconnected (client initiated)"
+        );
         Assert.Single(reasons.Skip(1));
         log.AssertNoProblems();
     }
