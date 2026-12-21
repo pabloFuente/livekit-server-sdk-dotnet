@@ -126,94 +126,132 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
   #region Enums
-  /// <summary>
-  /// Phone number status enumeration
-  /// </summary>
+  /**
+   * <summary>
+   *  Phone number status enumeration
+   * </summary>
+   */
   public enum PhoneNumberStatus {
-    /// <summary>
-    /// Default value
-    /// </summary>
+    /**
+     * <summary>
+     *  Default value
+     * </summary>
+     */
     [pbr::OriginalName("PHONE_NUMBER_STATUS_UNSPECIFIED")] Unspecified = 0,
-    /// <summary>
-    /// Number is active and ready for use
-    /// </summary>
+    /**
+     * <summary>
+     *  Number is active and ready for use
+     * </summary>
+     */
     [pbr::OriginalName("PHONE_NUMBER_STATUS_ACTIVE")] Active = 1,
-    /// <summary>
-    /// Number is being provisioned
-    /// </summary>
+    /**
+     * <summary>
+     *  Number is being provisioned
+     * </summary>
+     */
     [pbr::OriginalName("PHONE_NUMBER_STATUS_PENDING")] Pending = 2,
-    /// <summary>
-    /// Number has been released
-    /// </summary>
+    /**
+     * <summary>
+     *  Number has been released
+     * </summary>
+     */
     [pbr::OriginalName("PHONE_NUMBER_STATUS_RELEASED")] Released = 3,
-    /// <summary>
-    /// Number is offline (provider is unreachable)
-    /// </summary>
+    /**
+     * <summary>
+     *  Number is offline (provider is unreachable)
+     * </summary>
+     */
     [pbr::OriginalName("PHONE_NUMBER_STATUS_OFFLINE")] Offline = 4,
   }
 
   public enum PhoneNumberInboundStatus {
-    /// <summary>
-    /// Default value
-    /// </summary>
+    /**
+     * <summary>
+     *  Default value
+     * </summary>
+     */
     [pbr::OriginalName("PHONE_NUMBER_IN_STATUS_UNSPECIFIED")] PhoneNumberInStatusUnspecified = 0,
-    /// <summary>
-    /// Number is serving inbound calls
-    /// </summary>
+    /**
+     * <summary>
+     *  Number is serving inbound calls
+     * </summary>
+     */
     [pbr::OriginalName("PHONE_NUMBER_IN_STATUS_ACTIVE")] PhoneNumberInStatusActive = 1,
-    /// <summary>
-    /// Inbound calling is unavailable
-    /// </summary>
+    /**
+     * <summary>
+     *  Inbound calling is unavailable
+     * </summary>
+     */
     [pbr::OriginalName("PHONE_NUMBER_IN_STATUS_UNAVAILABLE")] PhoneNumberInStatusUnavailable = 2,
-    /// <summary>
-    /// Number is not serving calls (not associated with dispatch rules)
-    /// </summary>
+    /**
+     * <summary>
+     *  Number is not serving calls (not associated with dispatch rules)
+     * </summary>
+     */
     [pbr::OriginalName("PHONE_NUMBER_IN_STATUS_DETACHED")] PhoneNumberInStatusDetached = 3,
   }
 
   public enum PhoneNumberOutboundStatus {
-    /// <summary>
-    /// Default value
-    /// </summary>
+    /**
+     * <summary>
+     *  Default value
+     * </summary>
+     */
     [pbr::OriginalName("PHONE_NUMBER_OUT_STATUS_UNSPECIFIED")] PhoneNumberOutStatusUnspecified = 0,
-    /// <summary>
-    /// Number is can be used to initiate outbound calls
-    /// </summary>
+    /**
+     * <summary>
+     *  Number is can be used to initiate outbound calls
+     * </summary>
+     */
     [pbr::OriginalName("PHONE_NUMBER_OUT_STATUS_ACTIVE")] PhoneNumberOutStatusActive = 1,
-    /// <summary>
-    /// Outbound calling is unavailable
-    /// </summary>
+    /**
+     * <summary>
+     *  Outbound calling is unavailable
+     * </summary>
+     */
     [pbr::OriginalName("PHONE_NUMBER_OUT_STATUS_UNAVAILABLE")] PhoneNumberOutStatusUnavailable = 2,
   }
 
-  /// <summary>
-  /// Phone number type enumeration
-  /// </summary>
+  /**
+   * <summary>
+   *  Phone number type enumeration
+   * </summary>
+   */
   public enum PhoneNumberType {
-    /// <summary>
-    /// Default value - unknown or parsing error
-    /// </summary>
+    /**
+     * <summary>
+     *  Default value - unknown or parsing error
+     * </summary>
+     */
     [pbr::OriginalName("PHONE_NUMBER_TYPE_UNKNOWN")] Unknown = 0,
-    /// <summary>
-    /// Mobile phone number
-    /// </summary>
+    /**
+     * <summary>
+     *  Mobile phone number
+     * </summary>
+     */
     [pbr::OriginalName("PHONE_NUMBER_TYPE_MOBILE")] Mobile = 1,
-    /// <summary>
-    /// Local/fixed line number
-    /// </summary>
+    /**
+     * <summary>
+     *  Local/fixed line number
+     * </summary>
+     */
     [pbr::OriginalName("PHONE_NUMBER_TYPE_LOCAL")] Local = 2,
-    /// <summary>
-    /// Toll-free number
-    /// </summary>
+    /**
+     * <summary>
+     *  Toll-free number
+     * </summary>
+     */
     [pbr::OriginalName("PHONE_NUMBER_TYPE_TOLL_FREE")] TollFree = 3,
   }
 
   #endregion
 
   #region Messages
-  /// <summary>
-  /// SearchPhoneNumbersRequest - Request to search available phone numbers
-  /// </summary>
+  /**
+   * <summary>
+   *  SearchPhoneNumbersRequest - Request to search available phone numbers
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SearchPhoneNumbersRequest : pb::IMessage<SearchPhoneNumbersRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -267,9 +305,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "country_code" field.</summary>
     public const int CountryCodeFieldNumber = 1;
     private string countryCode_ = "";
-    /// <summary>
-    /// Filter by country code (e.g., "US", "CA")
-    /// </summary>
+    /**
+     * <summary>
+     *  Filter by country code (e.g., "US", "CA")
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string CountryCode {
@@ -284,9 +324,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static string AreaCodeDefaultValue = "";
 
     private string areaCode_;
-    /// <summary>
-    /// Filter by area code (e.g., "415")
-    /// </summary>
+    /**
+     * <summary>
+     *  Filter by area code (e.g., "415")
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string AreaCode {
@@ -313,9 +355,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static int LimitDefaultValue = 0;
 
     private int limit_;
-    /// <summary>
-    /// Maximum number of results (default: 50)
-    /// </summary>
+    /**
+     * <summary>
+     *  Maximum number of results (default: 50)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int Limit {
@@ -341,9 +385,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "page_token" field.</summary>
     public const int PageTokenFieldNumber = 4;
     private global::Livekit.Server.Sdk.Dotnet.TokenPagination pageToken_;
-    /// <summary>
-    /// Token for pagination (empty for first page)
-    /// </summary>
+    /**
+     * <summary>
+     *  Token for pagination (empty for first page)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.TokenPagination PageToken {
@@ -575,9 +621,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// SearchPhoneNumbersResponse - Response containing available phone numbers
-  /// </summary>
+  /**
+   * <summary>
+   *  SearchPhoneNumbersResponse - Response containing available phone numbers
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SearchPhoneNumbersResponse : pb::IMessage<SearchPhoneNumbersResponse>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -629,9 +677,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.PhoneNumber> _repeated_items_codec
         = pb::FieldCodec.ForMessage(10, global::Livekit.Server.Sdk.Dotnet.PhoneNumber.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.PhoneNumber> items_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.PhoneNumber>();
-    /// <summary>
-    /// List of available phone numbers
-    /// </summary>
+    /**
+     * <summary>
+     *  List of available phone numbers
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.PhoneNumber> Items {
@@ -641,9 +691,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "next_page_token" field.</summary>
     public const int NextPageTokenFieldNumber = 2;
     private global::Livekit.Server.Sdk.Dotnet.TokenPagination nextPageToken_;
-    /// <summary>
-    /// Token for next page (empty if no more pages)
-    /// </summary>
+    /**
+     * <summary>
+     *  Token for next page (empty if no more pages)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.TokenPagination NextPageToken {
@@ -817,9 +869,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// PurchasePhoneNumberRequest - Request to purchase phone numbers
-  /// </summary>
+  /**
+   * <summary>
+   *  PurchasePhoneNumberRequest - Request to purchase phone numbers
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class PurchasePhoneNumberRequest : pb::IMessage<PurchasePhoneNumberRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -871,9 +925,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_phoneNumbers_codec
         = pb::FieldCodec.ForString(10);
     private readonly pbc::RepeatedField<string> phoneNumbers_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Phone numbers to purchase (e.g., ["+1234567890", "+1234567891"])
-    /// </summary>
+    /**
+     * <summary>
+     *  Phone numbers to purchase (e.g., ["+1234567890", "+1234567891"])
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> PhoneNumbers {
@@ -885,9 +941,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static string SipDispatchRuleIdDefaultValue = "";
 
     private string sipDispatchRuleId_;
-    /// <summary>
-    /// SIP dispatch rule ID to apply to all purchased numbers
-    /// </summary>
+    /**
+     * <summary>
+     *  SIP dispatch rule ID to apply to all purchased numbers
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string SipDispatchRuleId {
@@ -1064,9 +1122,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// PurchasePhoneNumberResponse - Response containing the purchased phone numbers
-  /// </summary>
+  /**
+   * <summary>
+   *  PurchasePhoneNumberResponse - Response containing the purchased phone numbers
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class PurchasePhoneNumberResponse : pb::IMessage<PurchasePhoneNumberResponse>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1117,9 +1177,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.PhoneNumber> _repeated_phoneNumbers_codec
         = pb::FieldCodec.ForMessage(10, global::Livekit.Server.Sdk.Dotnet.PhoneNumber.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.PhoneNumber> phoneNumbers_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.PhoneNumber>();
-    /// <summary>
-    /// Details of the purchased phone numbers
-    /// </summary>
+    /**
+     * <summary>
+     *  Details of the purchased phone numbers
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.PhoneNumber> PhoneNumbers {
@@ -1257,9 +1319,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// ListPhoneNumbersRequest - Request to list phone numbers
-  /// </summary>
+  /**
+   * <summary>
+   *  ListPhoneNumbersRequest - Request to list phone numbers
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ListPhoneNumbersRequest : pb::IMessage<ListPhoneNumbersRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1315,9 +1379,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static int LimitDefaultValue = 0;
 
     private int limit_;
-    /// <summary>
-    /// Maximum number of results (default: 50)
-    /// </summary>
+    /**
+     * <summary>
+     *  Maximum number of results (default: 50)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int Limit {
@@ -1345,9 +1411,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.PhoneNumberStatus> _repeated_statuses_codec
         = pb::FieldCodec.ForEnum(18, x => (int) x, x => (global::Livekit.Server.Sdk.Dotnet.PhoneNumberStatus) x);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.PhoneNumberStatus> statuses_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.PhoneNumberStatus>();
-    /// <summary>
-    /// Filter by statuses (active, pending, released)
-    /// </summary>
+    /**
+     * <summary>
+     *  Filter by statuses (active, pending, released)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.PhoneNumberStatus> Statuses {
@@ -1357,9 +1425,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "page_token" field.</summary>
     public const int PageTokenFieldNumber = 3;
     private global::Livekit.Server.Sdk.Dotnet.TokenPagination pageToken_;
-    /// <summary>
-    /// Token for pagination (empty for first page)
-    /// </summary>
+    /**
+     * <summary>
+     *  Token for pagination (empty for first page)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.TokenPagination PageToken {
@@ -1374,9 +1444,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static string SipDispatchRuleIdDefaultValue = "";
 
     private string sipDispatchRuleId_;
-    /// <summary>
-    /// Filter by SIP dispatch rule ID
-    /// </summary>
+    /**
+     * <summary>
+     *  Filter by SIP dispatch rule ID
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string SipDispatchRuleId {
@@ -1612,9 +1684,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// ListPhoneNumbersResponse - Response containing phone numbers
-  /// </summary>
+  /**
+   * <summary>
+   *  ListPhoneNumbersResponse - Response containing phone numbers
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ListPhoneNumbersResponse : pb::IMessage<ListPhoneNumbersResponse>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1668,9 +1742,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.PhoneNumber> _repeated_items_codec
         = pb::FieldCodec.ForMessage(10, global::Livekit.Server.Sdk.Dotnet.PhoneNumber.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.PhoneNumber> items_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.PhoneNumber>();
-    /// <summary>
-    /// List of phone numbers
-    /// </summary>
+    /**
+     * <summary>
+     *  List of phone numbers
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.PhoneNumber> Items {
@@ -1680,9 +1756,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "next_page_token" field.</summary>
     public const int NextPageTokenFieldNumber = 2;
     private global::Livekit.Server.Sdk.Dotnet.TokenPagination nextPageToken_;
-    /// <summary>
-    /// Token for next page (empty if no more pages)
-    /// </summary>
+    /**
+     * <summary>
+     *  Token for next page (empty if no more pages)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.TokenPagination NextPageToken {
@@ -1695,9 +1773,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "total_count" field.</summary>
     public const int TotalCountFieldNumber = 3;
     private int totalCount_;
-    /// <summary>
-    /// Total number of phone numbers
-    /// </summary>
+    /**
+     * <summary>
+     *  Total number of phone numbers
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int TotalCount {
@@ -1710,9 +1790,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "offline_count" field.</summary>
     public const int OfflineCountFieldNumber = 4;
     private int offlineCount_;
-    /// <summary>
-    /// Total number of offline phone numbers
-    /// </summary>
+    /**
+     * <summary>
+     *  Total number of offline phone numbers
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int OfflineCount {
@@ -1934,9 +2016,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// GetPhoneNumberRequest - Request to get a phone number
-  /// </summary>
+  /**
+   * <summary>
+   *  GetPhoneNumberRequest - Request to get a phone number
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class GetPhoneNumberRequest : pb::IMessage<GetPhoneNumberRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1988,9 +2072,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static string IdDefaultValue = "";
 
     private string id_;
-    /// <summary>
-    /// Use phone number ID for direct lookup
-    /// </summary>
+    /**
+     * <summary>
+     *  Use phone number ID for direct lookup
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Id {
@@ -2017,9 +2103,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static string PhoneNumberDefaultValue = "";
 
     private string phoneNumber_;
-    /// <summary>
-    /// Use phone number string for lookup
-    /// </summary>
+    /**
+     * <summary>
+     *  Use phone number string for lookup
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string PhoneNumber {
@@ -2206,9 +2294,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// GetPhoneNumberResponse - Response containing the phone number
-  /// </summary>
+  /**
+   * <summary>
+   *  GetPhoneNumberResponse - Response containing the phone number
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class GetPhoneNumberResponse : pb::IMessage<GetPhoneNumberResponse>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -2257,9 +2347,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "phone_number" field.</summary>
     public const int PhoneNumberFieldNumber = 1;
     private global::Livekit.Server.Sdk.Dotnet.PhoneNumber phoneNumber_;
-    /// <summary>
-    /// The phone number details
-    /// </summary>
+    /**
+     * <summary>
+     *  The phone number details
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.PhoneNumber PhoneNumber {
@@ -2419,9 +2511,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// UpdatePhoneNumberRequest - Request to update a phone number
-  /// </summary>
+  /**
+   * <summary>
+   *  UpdatePhoneNumberRequest - Request to update a phone number
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class UpdatePhoneNumberRequest : pb::IMessage<UpdatePhoneNumberRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -2475,9 +2569,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static string IdDefaultValue = "";
 
     private string id_;
-    /// <summary>
-    /// Use phone number ID for direct lookup
-    /// </summary>
+    /**
+     * <summary>
+     *  Use phone number ID for direct lookup
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Id {
@@ -2504,9 +2600,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static string PhoneNumberDefaultValue = "";
 
     private string phoneNumber_;
-    /// <summary>
-    /// Use phone number string for lookup
-    /// </summary>
+    /**
+     * <summary>
+     *  Use phone number string for lookup
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string PhoneNumber {
@@ -2533,9 +2631,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static string SipDispatchRuleIdDefaultValue = "";
 
     private string sipDispatchRuleId_;
-    /// <summary>
-    /// SIP dispatch rule ID to assign to the phone number
-    /// </summary>
+    /**
+     * <summary>
+     *  SIP dispatch rule ID to assign to the phone number
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string SipDispatchRuleId {
@@ -2796,9 +2896,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// UpdatePhoneNumberResponse - Response containing the updated phone number
-  /// </summary>
+  /**
+   * <summary>
+   *  UpdatePhoneNumberResponse - Response containing the updated phone number
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class UpdatePhoneNumberResponse : pb::IMessage<UpdatePhoneNumberResponse>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -2847,9 +2949,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "phone_number" field.</summary>
     public const int PhoneNumberFieldNumber = 1;
     private global::Livekit.Server.Sdk.Dotnet.PhoneNumber phoneNumber_;
-    /// <summary>
-    /// The updated phone number details
-    /// </summary>
+    /**
+     * <summary>
+     *  The updated phone number details
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.PhoneNumber PhoneNumber {
@@ -3009,9 +3113,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// ReleasePhoneNumbersRequest - Request to release phone numbers
-  /// </summary>
+  /**
+   * <summary>
+   *  ReleasePhoneNumbersRequest - Request to release phone numbers
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ReleasePhoneNumbersRequest : pb::IMessage<ReleasePhoneNumbersRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3063,9 +3169,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_ids_codec
         = pb::FieldCodec.ForString(10);
     private readonly pbc::RepeatedField<string> ids_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Use phone number IDs for direct lookup
-    /// </summary>
+    /**
+     * <summary>
+     *  Use phone number IDs for direct lookup
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> Ids {
@@ -3077,9 +3185,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_phoneNumbers_codec
         = pb::FieldCodec.ForString(18);
     private readonly pbc::RepeatedField<string> phoneNumbers_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Use phone number strings for lookup
-    /// </summary>
+    /**
+     * <summary>
+     *  Use phone number strings for lookup
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> PhoneNumbers {
@@ -3231,9 +3341,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// ReleasePhoneNumbersResponse - Response for releasing phone numbers
-  /// </summary>
+  /**
+   * <summary>
+   *  ReleasePhoneNumbersResponse - Response for releasing phone numbers
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ReleasePhoneNumbersResponse : pb::IMessage<ReleasePhoneNumbersResponse>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3395,9 +3507,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// PhoneNumber - Unified phone number type for inventory and purchased numbers
-  /// </summary>
+  /**
+   * <summary>
+   *  PhoneNumber - Unified phone number type for inventory and purchased numbers
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class PhoneNumber : pb::IMessage<PhoneNumber>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3464,9 +3578,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "id" field.</summary>
     public const int IdFieldNumber = 1;
     private string id_ = "";
-    /// <summary>
-    /// Unique identifier
-    /// </summary>
+    /**
+     * <summary>
+     *  Unique identifier
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Id {
@@ -3479,9 +3595,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "name" field.</summary>
     public const int NameFieldNumber = 17;
     private string name_ = "";
-    /// <summary>
-    /// Human-readable name/label for the phone number
-    /// </summary>
+    /**
+     * <summary>
+     *  Human-readable name/label for the phone number
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Name {
@@ -3494,9 +3612,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "e164_format" field.</summary>
     public const int E164FormatFieldNumber = 2;
     private string e164Format_ = "";
-    /// <summary>
-    /// Phone number in E.164 format (e.g., "+14155552671")
-    /// </summary>
+    /**
+     * <summary>
+     *  Phone number in E.164 format (e.g., "+14155552671")
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string E164Format {
@@ -3509,9 +3629,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "country_code" field.</summary>
     public const int CountryCodeFieldNumber = 3;
     private string countryCode_ = "";
-    /// <summary>
-    /// Country code (e.g., "US")
-    /// </summary>
+    /**
+     * <summary>
+     *  Country code (e.g., "US")
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string CountryCode {
@@ -3524,9 +3646,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "area_code" field.</summary>
     public const int AreaCodeFieldNumber = 4;
     private string areaCode_ = "";
-    /// <summary>
-    /// Area code (e.g., "415")
-    /// </summary>
+    /**
+     * <summary>
+     *  Area code (e.g., "415")
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string AreaCode {
@@ -3539,9 +3663,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "number_type" field.</summary>
     public const int NumberTypeFieldNumber = 5;
     private global::Livekit.Server.Sdk.Dotnet.PhoneNumberType numberType_ = global::Livekit.Server.Sdk.Dotnet.PhoneNumberType.Unknown;
-    /// <summary>
-    /// Number type (mobile, local, toll-free, unknown)
-    /// </summary>
+    /**
+     * <summary>
+     *  Number type (mobile, local, toll-free, unknown)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.PhoneNumberType NumberType {
@@ -3554,9 +3680,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "locality" field.</summary>
     public const int LocalityFieldNumber = 6;
     private string locality_ = "";
-    /// <summary>
-    /// City/locality (e.g., "San Francisco")
-    /// </summary>
+    /**
+     * <summary>
+     *  City/locality (e.g., "San Francisco")
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Locality {
@@ -3569,9 +3697,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "region" field.</summary>
     public const int RegionFieldNumber = 7;
     private string region_ = "";
-    /// <summary>
-    /// State/region (e.g., "CA")
-    /// </summary>
+    /**
+     * <summary>
+     *  State/region (e.g., "CA")
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Region {
@@ -3584,9 +3714,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "spam_score" field.</summary>
     public const int SpamScoreFieldNumber = 8;
     private double spamScore_;
-    /// <summary>
-    /// Spam score for fraud detection
-    /// </summary>
+    /**
+     * <summary>
+     *  Spam score for fraud detection
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public double SpamScore {
@@ -3599,9 +3731,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "created_at" field.</summary>
     public const int CreatedAtFieldNumber = 9;
     private global::Google.Protobuf.WellKnownTypes.Timestamp createdAt_;
-    /// <summary>
-    /// Creation timestamp
-    /// </summary>
+    /**
+     * <summary>
+     *  Creation timestamp
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Google.Protobuf.WellKnownTypes.Timestamp CreatedAt {
@@ -3614,9 +3748,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "updated_at" field.</summary>
     public const int UpdatedAtFieldNumber = 10;
     private global::Google.Protobuf.WellKnownTypes.Timestamp updatedAt_;
-    /// <summary>
-    /// Last update timestamp
-    /// </summary>
+    /**
+     * <summary>
+     *  Last update timestamp
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Google.Protobuf.WellKnownTypes.Timestamp UpdatedAt {
@@ -3631,9 +3767,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_capabilities_codec
         = pb::FieldCodec.ForString(90);
     private readonly pbc::RepeatedField<string> capabilities_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Available capabilities (e.g., "voice", "sms")
-    /// </summary>
+    /**
+     * <summary>
+     *  Available capabilities (e.g., "voice", "sms")
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> Capabilities {
@@ -3643,9 +3781,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "status" field.</summary>
     public const int StatusFieldNumber = 12;
     private global::Livekit.Server.Sdk.Dotnet.PhoneNumberStatus status_ = global::Livekit.Server.Sdk.Dotnet.PhoneNumberStatus.Unspecified;
-    /// <summary>
-    /// Current status
-    /// </summary>
+    /**
+     * <summary>
+     *  Current status
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.PhoneNumberStatus Status {
@@ -3658,9 +3798,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "inbound_status" field.</summary>
     public const int InboundStatusFieldNumber = 18;
     private global::Livekit.Server.Sdk.Dotnet.PhoneNumberInboundStatus inboundStatus_ = global::Livekit.Server.Sdk.Dotnet.PhoneNumberInboundStatus.PhoneNumberInStatusUnspecified;
-    /// <summary>
-    /// Inbound calling status
-    /// </summary>
+    /**
+     * <summary>
+     *  Inbound calling status
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.PhoneNumberInboundStatus InboundStatus {
@@ -3673,9 +3815,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "outbound_status" field.</summary>
     public const int OutboundStatusFieldNumber = 19;
     private global::Livekit.Server.Sdk.Dotnet.PhoneNumberOutboundStatus outboundStatus_ = global::Livekit.Server.Sdk.Dotnet.PhoneNumberOutboundStatus.PhoneNumberOutStatusUnspecified;
-    /// <summary>
-    /// Outbound calling status
-    /// </summary>
+    /**
+     * <summary>
+     *  Outbound calling status
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.PhoneNumberOutboundStatus OutboundStatus {
@@ -3688,9 +3832,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "assigned_at" field.</summary>
     public const int AssignedAtFieldNumber = 13;
     private global::Google.Protobuf.WellKnownTypes.Timestamp assignedAt_;
-    /// <summary>
-    /// Assignment timestamp
-    /// </summary>
+    /**
+     * <summary>
+     *  Assignment timestamp
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Google.Protobuf.WellKnownTypes.Timestamp AssignedAt {
@@ -3703,9 +3849,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "released_at" field.</summary>
     public const int ReleasedAtFieldNumber = 14;
     private global::Google.Protobuf.WellKnownTypes.Timestamp releasedAt_;
-    /// <summary>
-    /// Release timestamp (if applicable)
-    /// </summary>
+    /**
+     * <summary>
+     *  Release timestamp (if applicable)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Google.Protobuf.WellKnownTypes.Timestamp ReleasedAt {
@@ -3718,9 +3866,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sip_dispatch_rule_id" field.</summary>
     public const int SipDispatchRuleIdFieldNumber = 15;
     private string sipDispatchRuleId_ = "";
-    /// <summary>
-    /// Associated SIP dispatch rule ID (deprecated: use sip_dispatch_rule_ids instead)
-    /// </summary>
+    /**
+     * <summary>
+     *  Associated SIP dispatch rule ID (deprecated: use sip_dispatch_rule_ids instead)
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -3736,9 +3886,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_sipDispatchRuleIds_codec
         = pb::FieldCodec.ForString(130);
     private readonly pbc::RepeatedField<string> sipDispatchRuleIds_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Associated SIP dispatch rule IDs
-    /// </summary>
+    /**
+     * <summary>
+     *  Associated SIP dispatch rule IDs
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> SipDispatchRuleIds {

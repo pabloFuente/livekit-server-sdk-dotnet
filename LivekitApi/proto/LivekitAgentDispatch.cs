@@ -88,32 +88,44 @@ namespace Livekit.Server.Sdk.Dotnet {
   }
   #region Enums
   public enum JobRestartPolicy {
-    /// <summary>
-    /// restart when the job fails (default)
-    /// </summary>
+    /**
+     * <summary>
+     *  restart when the job fails (default)
+     * </summary>
+     */
     [pbr::OriginalName("JRP_ON_FAILURE")] JrpOnFailure = 0,
-    /// <summary>
-    /// never restart
-    /// </summary>
+    /**
+     * <summary>
+     *  never restart
+     * </summary>
+     */
     [pbr::OriginalName("JRP_NEVER")] JrpNever = 1,
   }
 
-  /// <summary>
-  /// what created the dispatch
-  /// </summary>
+  /**
+   * <summary>
+   *  what created the dispatch
+   * </summary>
+   */
   public enum AgentDispatchTrigger {
     [pbr::OriginalName("ADT_UNSPECIFIED")] AdtUnspecified = 0,
-    /// <summary>
-    /// a participant joining created the room, and with it the dispatch
-    /// </summary>
+    /**
+     * <summary>
+     *  a participant joining created the room, and with it the dispatch
+     * </summary>
+     */
     [pbr::OriginalName("ADT_JOIN")] AdtJoin = 1,
-    /// <summary>
-    /// the CreateRoom API created the room, and with it the dispatch
-    /// </summary>
+    /**
+     * <summary>
+     *  the CreateRoom API created the room, and with it the dispatch
+     * </summary>
+     */
     [pbr::OriginalName("ADT_ROOM_API")] AdtRoomApi = 2,
-    /// <summary>
-    /// the CreateDispatch API
-    /// </summary>
+    /**
+     * <summary>
+     *  the CreateDispatch API
+     * </summary>
+     */
     [pbr::OriginalName("ADT_DISPATCH_API")] AdtDispatchApi = 3,
   }
 
@@ -210,9 +222,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "restart_policy" field.</summary>
     public const int RestartPolicyFieldNumber = 4;
     private global::Livekit.Server.Sdk.Dotnet.JobRestartPolicy restartPolicy_ = global::Livekit.Server.Sdk.Dotnet.JobRestartPolicy.JrpOnFailure;
-    /// <summary>
-    /// cloud only
-    /// </summary>
+    /**
+     * <summary>
+     *  cloud only
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.JobRestartPolicy RestartPolicy {
@@ -248,10 +262,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "thread_id" field.</summary>
     public const int ThreadIdFieldNumber = 7;
     private string threadId_ = "";
-    /// <summary>
-    /// The agent thread (an AT_ id, see agent/livekit_agent_thread.proto) the dispatched job's
-    /// call reads and writes. Empty means the call keeps no durable thread.
-    /// </summary>
+    /**
+     * <summary>
+     *  The agent thread (an AT_ id, see agent/livekit_agent_thread.proto) the dispatched job's
+     *  call reads and writes. Empty means the call keeps no durable thread.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ThreadId {
@@ -613,9 +629,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "restart_policy" field.</summary>
     public const int RestartPolicyFieldNumber = 3;
     private global::Livekit.Server.Sdk.Dotnet.JobRestartPolicy restartPolicy_ = global::Livekit.Server.Sdk.Dotnet.JobRestartPolicy.JrpOnFailure;
-    /// <summary>
-    /// cloud only
-    /// </summary>
+    /**
+     * <summary>
+     *  cloud only
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.JobRestartPolicy RestartPolicy {
@@ -651,10 +669,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "thread_id" field.</summary>
     public const int ThreadIdFieldNumber = 6;
     private string threadId_ = "";
-    /// <summary>
-    /// The agent thread (an AT_ id, see agent/livekit_agent_thread.proto) the dispatched job's
-    /// call reads and writes. Empty means the call keeps no durable thread.
-    /// </summary>
+    /**
+     * <summary>
+     *  The agent thread (an AT_ id, see agent/livekit_agent_thread.proto) the dispatched job's
+     *  call reads and writes. Empty means the call keeps no durable thread.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ThreadId {
@@ -1199,9 +1219,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "dispatch_id" field.</summary>
     public const int DispatchIdFieldNumber = 1;
     private string dispatchId_ = "";
-    /// <summary>
-    /// if set, only the dispatch whose id is given will be returned
-    /// </summary>
+    /**
+     * <summary>
+     *  if set, only the dispatch whose id is given will be returned
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string DispatchId {
@@ -1214,9 +1236,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room" field.</summary>
     public const int RoomFieldNumber = 2;
     private string room_ = "";
-    /// <summary>
-    /// name of the room to list agents for. Must be set.
-    /// </summary>
+    /**
+     * <summary>
+     *  name of the room to list agents for. Must be set.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Room {
@@ -1694,9 +1718,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "restart_policy" field.</summary>
     public const int RestartPolicyFieldNumber = 6;
     private global::Livekit.Server.Sdk.Dotnet.JobRestartPolicy restartPolicy_ = global::Livekit.Server.Sdk.Dotnet.JobRestartPolicy.JrpOnFailure;
-    /// <summary>
-    /// cloud only
-    /// </summary>
+    /**
+     * <summary>
+     *  cloud only
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.JobRestartPolicy RestartPolicy {
@@ -1732,10 +1758,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "thread_id" field.</summary>
     public const int ThreadIdFieldNumber = 9;
     private string threadId_ = "";
-    /// <summary>
-    /// The agent thread (an AT_ id, see agent/livekit_agent_thread.proto) the dispatched job's
-    /// call reads and writes. Empty means the call keeps no durable thread.
-    /// </summary>
+    /**
+     * <summary>
+     *  The agent thread (an AT_ id, see agent/livekit_agent_thread.proto) the dispatched job's
+     *  call reads and writes. Empty means the call keeps no durable thread.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ThreadId {
@@ -2130,10 +2158,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.Job> _repeated_jobs_codec
         = pb::FieldCodec.ForMessage(10, global::Livekit.Server.Sdk.Dotnet.Job.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.Job> jobs_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.Job>();
-    /// <summary>
-    /// For dispatches of tyoe JT_ROOM, there will be at most 1 job.
-    /// For dispatches of type JT_PUBLISHER, there will be 1 per publisher.
-    /// </summary>
+    /**
+     * <summary>
+     *  For dispatches of tyoe JT_ROOM, there will be at most 1 job.
+     *  For dispatches of type JT_PUBLISHER, there will be 1 per publisher.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.Job> Jobs {

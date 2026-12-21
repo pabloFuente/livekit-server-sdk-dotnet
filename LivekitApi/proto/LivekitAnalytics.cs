@@ -1469,9 +1469,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "id" field.</summary>
     public const int IdFieldNumber = 14;
     private string id_ = "";
-    /// <summary>
-    /// unique id for this stat
-    /// </summary>
+    /**
+     * <summary>
+     *  unique id for this stat
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Id {
@@ -1580,9 +1582,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "score" field.</summary>
     public const int ScoreFieldNumber = 9;
     private float score_;
-    /// <summary>
-    /// average score
-    /// </summary>
+    /**
+     * <summary>
+     *  average score
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float Score {
@@ -2384,9 +2388,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "connection_type" field.</summary>
     public const int ConnectionTypeFieldNumber = 5;
     private string connectionType_ = "";
-    /// <summary>
-    /// udp, tcp, turn
-    /// </summary>
+    /**
+     * <summary>
+     *  udp, tcp, turn
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ConnectionType {
@@ -2902,9 +2908,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "id" field.</summary>
     public const int IdFieldNumber = 25;
     private string id_ = "";
-    /// <summary>
-    /// unique id for this event
-    /// </summary>
+    /**
+     * <summary>
+     *  unique id for this event
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Id {
@@ -6270,11 +6278,13 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.TimeRange> _repeated_timeRanges_codec
         = pb::FieldCodec.ForMessage(66, global::Livekit.Server.Sdk.Dotnet.TimeRange.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.TimeRange> timeRanges_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.TimeRange>();
-    /// <summary>
-    /// time ranges during which the feature was enabled.
-    /// for e. g., noise cancellation may not be applied when a media track is paused/muted,
-    /// this allows reporting only periods during which a feature is active.
-    /// </summary>
+    /**
+     * <summary>
+     *  time ranges during which the feature was enabled.
+     *  for e. g., noise cancellation may not be applied when a media track is paused/muted,
+     *  this allows reporting only periods during which a feature is active.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.TimeRange> TimeRanges {
@@ -6286,9 +6296,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_featureInfo_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 74);
     private readonly pbc::MapField<string, string> featureInfo_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Feature specific metadata included in the report
-    /// </summary>
+    /**
+     * <summary>
+     *  Feature specific metadata included in the report
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> FeatureInfo {
@@ -8409,9 +8421,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "http_status_code" field.</summary>
     public const int HttpStatusCodeFieldNumber = 23;
     private int httpStatusCode_;
-    /// <summary>
-    /// HTTP response status code for the delivery attempt (0 if no response).
-    /// </summary>
+    /**
+     * <summary>
+     *  HTTP response status code for the delivery attempt (0 if no response).
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int HttpStatusCode {

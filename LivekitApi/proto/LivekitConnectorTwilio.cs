@@ -111,9 +111,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "twilio_call_direction" field.</summary>
     public const int TwilioCallDirectionFieldNumber = 1;
     private global::Livekit.Server.Sdk.Dotnet.ConnectTwilioCallRequest.Types.TwilioCallDirection twilioCallDirection_ = global::Livekit.Server.Sdk.Dotnet.ConnectTwilioCallRequest.Types.TwilioCallDirection.Inbound;
-    /// <summary>
-    /// The Direction of the call
-    /// </summary>
+    /**
+     * <summary>
+     *  The Direction of the call
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.ConnectTwilioCallRequest.Types.TwilioCallDirection TwilioCallDirection {
@@ -126,9 +128,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_name" field.</summary>
     public const int RoomNameFieldNumber = 2;
     private string roomName_ = "";
-    /// <summary>
-    /// What LiveKit room should this call be connected to
-    /// </summary>
+    /**
+     * <summary>
+     *  What LiveKit room should this call be connected to
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string RoomName {
@@ -143,9 +147,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch> _repeated_agents_codec
         = pb::FieldCodec.ForMessage(26, global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch> agents_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch>();
-    /// <summary>
-    /// Optional agents to dispatch the call to
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional agents to dispatch the call to
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch> Agents {
@@ -155,10 +161,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_identity" field.</summary>
     public const int ParticipantIdentityFieldNumber = 4;
     private string participantIdentity_ = "";
-    /// <summary>
-    /// Optional identity of the participant in LiveKit room
-    /// This is used for logging purposes, so it is advised to not put PII in this field.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional identity of the participant in LiveKit room
+     *  This is used for logging purposes, so it is advised to not put PII in this field.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantIdentity {
@@ -171,9 +179,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_name" field.</summary>
     public const int ParticipantNameFieldNumber = 5;
     private string participantName_ = "";
-    /// <summary>
-    /// Optional name of the participant in LiveKit room
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional name of the participant in LiveKit room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantName {
@@ -186,9 +196,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_metadata" field.</summary>
     public const int ParticipantMetadataFieldNumber = 6;
     private string participantMetadata_ = "";
-    /// <summary>
-    /// Optional user-defined metadata. Will be attached to a created Participant in the room.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional user-defined metadata. Will be attached to a created Participant in the room.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantMetadata {
@@ -203,9 +215,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_participantAttributes_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 58);
     private readonly pbc::MapField<string, string> participantAttributes_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Optional user-defined attributes. Will be attached to a created Participant in the room.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional user-defined attributes. Will be attached to a created Participant in the room.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> ParticipantAttributes {
@@ -215,9 +229,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "destination_country" field.</summary>
     public const int DestinationCountryFieldNumber = 8;
     private string destinationCountry_ = "";
-    /// <summary>
-    /// Country where the call terminates as ISO 3166-1 alpha-2 (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). This will be used by the livekit infrastructure to route calls.
-    /// </summary>
+    /**
+     * <summary>
+     *  Country where the call terminates as ISO 3166-1 alpha-2 (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). This will be used by the livekit infrastructure to route calls.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string DestinationCountry {
@@ -520,13 +536,17 @@ namespace Livekit.Server.Sdk.Dotnet {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static partial class Types {
       public enum TwilioCallDirection {
-        /// <summary>
-        /// Call is inbound to LiveKit from Twilio
-        /// </summary>
+        /**
+         * <summary>
+         *  Call is inbound to LiveKit from Twilio
+         * </summary>
+         */
         [pbr::OriginalName("TWILIO_CALL_DIRECTION_INBOUND")] Inbound = 0,
-        /// <summary>
-        /// Call is outbound from LiveKit to Twilio
-        /// </summary>
+        /**
+         * <summary>
+         *  Call is outbound from LiveKit to Twilio
+         * </summary>
+         */
         [pbr::OriginalName("TWILIO_CALL_DIRECTION_OUTBOUND")] Outbound = 1,
       }
 
@@ -584,9 +604,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "connect_url" field.</summary>
     public const int ConnectUrlFieldNumber = 1;
     private string connectUrl_ = "";
-    /// <summary>
-    /// The websocket URL which twilio media stream will connect to
-    /// </summary>
+    /**
+     * <summary>
+     *  The websocket URL which twilio media stream will connect to
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ConnectUrl {
@@ -599,9 +621,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "call_id" field.</summary>
     public const int CallIdFieldNumber = 2;
     private string callId_ = "";
-    /// <summary>
-    /// The LiveKit call ID
-    /// </summary>
+    /**
+     * <summary>
+     *  The LiveKit call ID
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string CallId {

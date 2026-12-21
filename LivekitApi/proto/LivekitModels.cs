@@ -462,28 +462,38 @@ namespace Livekit.Server.Sdk.Dotnet {
     [pbr::OriginalName("IC_JPEG")] IcJpeg = 1,
   }
 
-  /// <summary>
-  /// Policy for publisher to handle subscribers that are unable to support the primary codec of a track
-  /// </summary>
+  /**
+   * <summary>
+   *  Policy for publisher to handle subscribers that are unable to support the primary codec of a track
+   * </summary>
+   */
   public enum BackupCodecPolicy {
-    /// <summary>
-    /// default behavior, the track prefer to regress to backup codec and all subscribers will receive the backup codec,
-    /// the sfu will try to regress codec if possible but not assured.
-    /// </summary>
+    /**
+     * <summary>
+     *  default behavior, the track prefer to regress to backup codec and all subscribers will receive the backup codec,
+     *  the sfu will try to regress codec if possible but not assured.
+     * </summary>
+     */
     [pbr::OriginalName("PREFER_REGRESSION")] PreferRegression = 0,
-    /// <summary>
-    /// encoding/send the primary and backup codec simultaneously
-    /// </summary>
+    /**
+     * <summary>
+     *  encoding/send the primary and backup codec simultaneously
+     * </summary>
+     */
     [pbr::OriginalName("SIMULCAST")] Simulcast = 1,
-    /// <summary>
-    /// force the track to regress to backup codec, this option can be used in video conference or the publisher has limited bandwidth/encoding power
-    /// </summary>
+    /**
+     * <summary>
+     *  force the track to regress to backup codec, this option can be used in video conference or the publisher has limited bandwidth/encoding power
+     * </summary>
+     */
     [pbr::OriginalName("REGRESSION")] Regression = 2,
   }
 
-  /// <summary>
-  /// LiveKit Cloud delivers data of a class only to participants whose can_receive_sensitive_data lists it.
-  /// </summary>
+  /**
+   * <summary>
+   *  LiveKit Cloud delivers data of a class only to participants whose can_receive_sensitive_data lists it.
+   * </summary>
+   */
   public enum SensitivityClass {
     [pbr::OriginalName("SC_NONE")] ScNone = 0,
     [pbr::OriginalName("SC_CALL_INPUT")] ScCallInput = 1,
@@ -532,96 +542,140 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   public enum DisconnectReason {
     [pbr::OriginalName("UNKNOWN_REASON")] UnknownReason = 0,
-    /// <summary>
-    /// the client initiated the disconnect
-    /// </summary>
+    /**
+     * <summary>
+     *  the client initiated the disconnect
+     * </summary>
+     */
     [pbr::OriginalName("CLIENT_INITIATED")] ClientInitiated = 1,
-    /// <summary>
-    /// another participant with the same identity has joined the room
-    /// </summary>
+    /**
+     * <summary>
+     *  another participant with the same identity has joined the room
+     * </summary>
+     */
     [pbr::OriginalName("DUPLICATE_IDENTITY")] DuplicateIdentity = 2,
-    /// <summary>
-    /// the server instance is shutting down
-    /// </summary>
+    /**
+     * <summary>
+     *  the server instance is shutting down
+     * </summary>
+     */
     [pbr::OriginalName("SERVER_SHUTDOWN")] ServerShutdown = 3,
-    /// <summary>
-    /// RoomService.RemoveParticipant was called
-    /// </summary>
+    /**
+     * <summary>
+     *  RoomService.RemoveParticipant was called
+     * </summary>
+     */
     [pbr::OriginalName("PARTICIPANT_REMOVED")] ParticipantRemoved = 4,
-    /// <summary>
-    /// RoomService.DeleteRoom was called
-    /// </summary>
+    /**
+     * <summary>
+     *  RoomService.DeleteRoom was called
+     * </summary>
+     */
     [pbr::OriginalName("ROOM_DELETED")] RoomDeleted = 5,
-    /// <summary>
-    /// the client is attempting to resume a session, but server is not aware of it
-    /// </summary>
+    /**
+     * <summary>
+     *  the client is attempting to resume a session, but server is not aware of it
+     * </summary>
+     */
     [pbr::OriginalName("STATE_MISMATCH")] StateMismatch = 6,
-    /// <summary>
-    /// client was unable to connect fully
-    /// </summary>
+    /**
+     * <summary>
+     *  client was unable to connect fully
+     * </summary>
+     */
     [pbr::OriginalName("JOIN_FAILURE")] JoinFailure = 7,
-    /// <summary>
-    /// Cloud-only, the server requested Participant to migrate the connection elsewhere
-    /// </summary>
+    /**
+     * <summary>
+     *  Cloud-only, the server requested Participant to migrate the connection elsewhere
+     * </summary>
+     */
     [pbr::OriginalName("MIGRATION")] Migration = 8,
-    /// <summary>
-    /// the signal websocket was closed unexpectedly
-    /// </summary>
+    /**
+     * <summary>
+     *  the signal websocket was closed unexpectedly
+     * </summary>
+     */
     [pbr::OriginalName("SIGNAL_CLOSE")] SignalClose = 9,
-    /// <summary>
-    /// the room was closed, due to all Standard and Ingress participants having left
-    /// </summary>
+    /**
+     * <summary>
+     *  the room was closed, due to all Standard and Ingress participants having left
+     * </summary>
+     */
     [pbr::OriginalName("ROOM_CLOSED")] RoomClosed = 10,
-    /// <summary>
-    /// SIP callee did not respond in time
-    /// </summary>
+    /**
+     * <summary>
+     *  SIP callee did not respond in time
+     * </summary>
+     */
     [pbr::OriginalName("USER_UNAVAILABLE")] UserUnavailable = 11,
-    /// <summary>
-    /// SIP callee rejected the call (busy)
-    /// </summary>
+    /**
+     * <summary>
+     *  SIP callee rejected the call (busy)
+     * </summary>
+     */
     [pbr::OriginalName("USER_REJECTED")] UserRejected = 12,
-    /// <summary>
-    /// SIP protocol failure or unexpected response
-    /// </summary>
+    /**
+     * <summary>
+     *  SIP protocol failure or unexpected response
+     * </summary>
+     */
     [pbr::OriginalName("SIP_TRUNK_FAILURE")] SipTrunkFailure = 13,
-    /// <summary>
-    /// server timed out a participant session
-    /// </summary>
+    /**
+     * <summary>
+     *  server timed out a participant session
+     * </summary>
+     */
     [pbr::OriginalName("CONNECTION_TIMEOUT")] ConnectionTimeout = 14,
-    /// <summary>
-    /// media stream failure or media timeout
-    /// </summary>
+    /**
+     * <summary>
+     *  media stream failure or media timeout
+     * </summary>
+     */
     [pbr::OriginalName("MEDIA_FAILURE")] MediaFailure = 15,
-    /// <summary>
-    /// agent encountered an error
-    /// </summary>
+    /**
+     * <summary>
+     *  agent encountered an error
+     * </summary>
+     */
     [pbr::OriginalName("AGENT_ERROR")] AgentError = 16,
   }
 
-  /// <summary>
-  /// why a room ended, reported on room-ended telemetry
-  /// </summary>
+  /**
+   * <summary>
+   *  why a room ended, reported on room-ended telemetry
+   * </summary>
+   */
   public enum RoomEndReason {
     [pbr::OriginalName("ROOM_END_UNKNOWN")] RoomEndUnknown = 0,
-    /// <summary>
-    /// RoomService.DeleteRoom was called
-    /// </summary>
+    /**
+     * <summary>
+     *  RoomService.DeleteRoom was called
+     * </summary>
+     */
     [pbr::OriginalName("ROOM_END_API_DELETE")] RoomEndApiDelete = 1,
-    /// <summary>
-    /// the room sat empty past its empty or departure timeout
-    /// </summary>
+    /**
+     * <summary>
+     *  the room sat empty past its empty or departure timeout
+     * </summary>
+     */
     [pbr::OriginalName("ROOM_END_IDLE_TIMEOUT")] RoomEndIdleTimeout = 2,
-    /// <summary>
-    /// the server instance is shutting down
-    /// </summary>
+    /**
+     * <summary>
+     *  the server instance is shutting down
+     * </summary>
+     */
     [pbr::OriginalName("ROOM_END_SERVER_SHUTDOWN")] RoomEndServerShutdown = 3,
-    /// <summary>
-    /// the room was restarted or replaced elsewhere
-    /// </summary>
+    /**
+     * <summary>
+     *  the room was restarted or replaced elsewhere
+     * </summary>
+     */
     [pbr::OriginalName("ROOM_END_SUPERSEDED")] RoomEndSuperseded = 4,
-    /// <summary>
-    /// the room failed to finish opening
-    /// </summary>
+    /**
+     * <summary>
+     *  the room failed to finish opening
+     * </summary>
+     */
     [pbr::OriginalName("ROOM_END_OPEN_FAILED")] RoomEndOpenFailed = 5,
   }
 
@@ -646,9 +700,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     [pbr::OriginalName("TF_ECHO_CANCELLATION")] TfEchoCancellation = 3,
     [pbr::OriginalName("TF_NOISE_SUPPRESSION")] TfNoiseSuppression = 4,
     [pbr::OriginalName("TF_ENHANCED_NOISE_CANCELLATION")] TfEnhancedNoiseCancellation = 5,
-    /// <summary>
-    /// client will buffer audio once available and send it to the server via bytes stream once connected
-    /// </summary>
+    /**
+     * <summary>
+     *  client will buffer audio once available and send it to the server via bytes stream once connected
+     * </summary>
+     */
     [pbr::OriginalName("TF_PRECONNECT_BUFFER")] TfPreconnectBuffer = 6,
   }
 
@@ -660,26 +716,36 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   public enum SensitiveInputErrorReason {
     [pbr::OriginalName("SIE_UNKNOWN")] SieUnknown = 0,
-    /// <summary>
-    /// Sensitive input is turned off. Start only.
-    /// </summary>
+    /**
+     * <summary>
+     *  Sensitive input is turned off. Start only.
+     * </summary>
+     */
     [pbr::OriginalName("SIE_DISABLED")] SieDisabled = 1,
-    /// <summary>
-    /// The sensitive input ID was already stopped. Start only.
-    /// </summary>
+    /**
+     * <summary>
+     *  The sensitive input ID was already stopped. Start only.
+     * </summary>
+     */
     [pbr::OriginalName("SIE_INPUT_STOPPED")] SieInputStopped = 2,
     [pbr::OriginalName("SIE_CALL_NOT_ANSWERED")] SieCallNotAnswered = 3,
-    /// <summary>
-    /// The call did not negotiate RFC 4733 telephone events, so its digits exist only in the audio.
-    /// </summary>
+    /**
+     * <summary>
+     *  The call did not negotiate RFC 4733 telephone events, so its digits exist only in the audio.
+     * </summary>
+     */
     [pbr::OriginalName("SIE_NO_TELEPHONE_EVENTS")] SieNoTelephoneEvents = 4,
-    /// <summary>
-    /// The project has no call with this ID in a room.
-    /// </summary>
+    /**
+     * <summary>
+     *  The project has no call with this ID in a room.
+     * </summary>
+     */
     [pbr::OriginalName("SIE_CALL_NOT_FOUND")] SieCallNotFound = 5,
-    /// <summary>
-    /// The call has no sensitive input with this ID. Stop only.
-    /// </summary>
+    /**
+     * <summary>
+     *  The call has no sensitive input with this ID. Stop only.
+     * </summary>
+     */
     [pbr::OriginalName("SIE_INPUT_NOT_FOUND")] SieInputNotFound = 6,
   }
 
@@ -735,9 +801,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "after_id" field.</summary>
     public const int AfterIdFieldNumber = 1;
     private string afterId_ = "";
-    /// <summary>
-    /// list entities which IDs are greater
-    /// </summary>
+    /**
+     * <summary>
+     *  list entities which IDs are greater
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string AfterId {
@@ -1122,9 +1190,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// ListUpdate is used for updated APIs where 'repeated string' field is modified.
-  /// </summary>
+  /**
+   * <summary>
+   *  ListUpdate is used for updated APIs where 'repeated string' field is modified.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ListUpdate : pb::IMessage<ListUpdate>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1178,9 +1248,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_set_codec
         = pb::FieldCodec.ForString(10);
     private readonly pbc::RepeatedField<string> set_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// set the field to a new list
-    /// </summary>
+    /**
+     * <summary>
+     *  set the field to a new list
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> Set {
@@ -1192,9 +1264,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_add_codec
         = pb::FieldCodec.ForString(18);
     private readonly pbc::RepeatedField<string> add_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// append items to a list, avoiding duplicates
-    /// </summary>
+    /**
+     * <summary>
+     *  append items to a list, avoiding duplicates
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> Add {
@@ -1206,9 +1280,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_remove_codec
         = pb::FieldCodec.ForString(26);
     private readonly pbc::RepeatedField<string> remove_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// delete items from a list
-    /// </summary>
+    /**
+     * <summary>
+     *  delete items from a list
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> Remove {
@@ -1218,9 +1294,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "clear" field.</summary>
     public const int ClearFieldNumber = 4;
     private bool clear_;
-    /// <summary>
-    /// sets the list to an empty list
-    /// </summary>
+    /**
+     * <summary>
+     *  sets the list to an empty list
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Clear {
@@ -2655,9 +2733,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "can_subscribe" field.</summary>
     public const int CanSubscribeFieldNumber = 1;
     private bool canSubscribe_;
-    /// <summary>
-    /// allow participant to subscribe to other tracks in the room
-    /// </summary>
+    /**
+     * <summary>
+     *  allow participant to subscribe to other tracks in the room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool CanSubscribe {
@@ -2670,9 +2750,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "can_publish" field.</summary>
     public const int CanPublishFieldNumber = 2;
     private bool canPublish_;
-    /// <summary>
-    /// allow participant to publish new tracks to room
-    /// </summary>
+    /**
+     * <summary>
+     *  allow participant to publish new tracks to room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool CanPublish {
@@ -2685,9 +2767,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "can_publish_data" field.</summary>
     public const int CanPublishDataFieldNumber = 3;
     private bool canPublishData_;
-    /// <summary>
-    /// allow participant to publish data
-    /// </summary>
+    /**
+     * <summary>
+     *  allow participant to publish data
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool CanPublishData {
@@ -2702,9 +2786,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.TrackSource> _repeated_canPublishSources_codec
         = pb::FieldCodec.ForEnum(74, x => (int) x, x => (global::Livekit.Server.Sdk.Dotnet.TrackSource) x);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.TrackSource> canPublishSources_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.TrackSource>();
-    /// <summary>
-    /// sources that are allowed to be published
-    /// </summary>
+    /**
+     * <summary>
+     *  sources that are allowed to be published
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.TrackSource> CanPublishSources {
@@ -2714,9 +2800,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "hidden" field.</summary>
     public const int HiddenFieldNumber = 7;
     private bool hidden_;
-    /// <summary>
-    /// indicates that it's hidden to others
-    /// </summary>
+    /**
+     * <summary>
+     *  indicates that it's hidden to others
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Hidden {
@@ -2729,10 +2817,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "recorder" field.</summary>
     public const int RecorderFieldNumber = 8;
     private bool recorder_;
-    /// <summary>
-    /// indicates it's a recorder instance
-    /// deprecated: use ParticipantInfo.kind instead
-    /// </summary>
+    /**
+     * <summary>
+     *  indicates it's a recorder instance
+     *  deprecated: use ParticipantInfo.kind instead
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -2746,9 +2836,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "can_update_metadata" field.</summary>
     public const int CanUpdateMetadataFieldNumber = 10;
     private bool canUpdateMetadata_;
-    /// <summary>
-    /// indicates that participant can update own metadata and attributes
-    /// </summary>
+    /**
+     * <summary>
+     *  indicates that participant can update own metadata and attributes
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool CanUpdateMetadata {
@@ -2761,10 +2853,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "agent" field.</summary>
     public const int AgentFieldNumber = 11;
     private bool agent_;
-    /// <summary>
-    /// indicates that participant is an agent
-    /// deprecated: use ParticipantInfo.kind instead
-    /// </summary>
+    /**
+     * <summary>
+     *  indicates that participant is an agent
+     *  deprecated: use ParticipantInfo.kind instead
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -2778,9 +2872,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "can_subscribe_metrics" field.</summary>
     public const int CanSubscribeMetricsFieldNumber = 12;
     private bool canSubscribeMetrics_;
-    /// <summary>
-    /// if a participant can subscribe to metrics
-    /// </summary>
+    /**
+     * <summary>
+     *  if a participant can subscribe to metrics
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool CanSubscribeMetrics {
@@ -2793,9 +2889,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "can_manage_agent_session" field.</summary>
     public const int CanManageAgentSessionFieldNumber = 13;
     private bool canManageAgentSession_;
-    /// <summary>
-    /// if a participant can manage an agent session via RemoteSession (control and access state)
-    /// </summary>
+    /**
+     * <summary>
+     *  if a participant can manage an agent session via RemoteSession (control and access state)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool CanManageAgentSession {
@@ -3306,9 +3404,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "joined_at" field.</summary>
     public const int JoinedAtFieldNumber = 6;
     private long joinedAt_;
-    /// <summary>
-    /// timestamp when participant joined room, in seconds
-    /// </summary>
+    /**
+     * <summary>
+     *  timestamp when participant joined room, in seconds
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long JoinedAt {
@@ -3321,9 +3421,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "joined_at_ms" field.</summary>
     public const int JoinedAtMsFieldNumber = 17;
     private long joinedAtMs_;
-    /// <summary>
-    /// timestamp when participant joined room, in milliseconds
-    /// </summary>
+    /**
+     * <summary>
+     *  timestamp when participant joined room, in milliseconds
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long JoinedAtMs {
@@ -3384,10 +3486,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "is_publisher" field.</summary>
     public const int IsPublisherFieldNumber = 13;
     private bool isPublisher_;
-    /// <summary>
-    /// indicates the participant has an active publisher connection
-    /// and can publish to the server
-    /// </summary>
+    /**
+     * <summary>
+     *  indicates the participant has an active publisher connection
+     *  and can publish to the server
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsPublisher {
@@ -3457,9 +3561,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "client_protocol" field.</summary>
     public const int ClientProtocolFieldNumber = 20;
     private int clientProtocol_;
-    /// <summary>
-    /// protocol version used for client feature compatibility
-    /// </summary>
+    /**
+     * <summary>
+     *  protocol version used for client feature compatibility
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int ClientProtocol {
@@ -3474,10 +3580,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.ClientInfo.Types.Capability> _repeated_capabilities_codec
         = pb::FieldCodec.ForEnum(170, x => (int) x, x => (global::Livekit.Server.Sdk.Dotnet.ClientInfo.Types.Capability) x);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.ClientInfo.Types.Capability> capabilities_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.ClientInfo.Types.Capability>();
-    /// <summary>
-    /// capabilities the participant's client advertises, mirrored from ClientInfo.
-    /// Lets other participants perform client-side feature detection.
-    /// </summary>
+    /**
+     * <summary>
+     *  capabilities the participant's client advertises, mirrored from ClientInfo.
+     *  Lets other participants perform client-side feature detection.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.ClientInfo.Types.Capability> Capabilities {
@@ -4024,52 +4132,74 @@ namespace Livekit.Server.Sdk.Dotnet {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static partial class Types {
       public enum State {
-        /// <summary>
-        /// websocket' connected, but not offered yet
-        /// </summary>
+        /**
+         * <summary>
+         *  websocket' connected, but not offered yet
+         * </summary>
+         */
         [pbr::OriginalName("JOINING")] Joining = 0,
-        /// <summary>
-        /// server received client offer
-        /// </summary>
+        /**
+         * <summary>
+         *  server received client offer
+         * </summary>
+         */
         [pbr::OriginalName("JOINED")] Joined = 1,
-        /// <summary>
-        /// ICE connectivity established
-        /// </summary>
+        /**
+         * <summary>
+         *  ICE connectivity established
+         * </summary>
+         */
         [pbr::OriginalName("ACTIVE")] Active = 2,
-        /// <summary>
-        /// WS disconnected
-        /// </summary>
+        /**
+         * <summary>
+         *  WS disconnected
+         * </summary>
+         */
         [pbr::OriginalName("DISCONNECTED")] Disconnected = 3,
       }
 
       public enum Kind {
-        /// <summary>
-        /// standard participants, e.g. web clients
-        /// </summary>
+        /**
+         * <summary>
+         *  standard participants, e.g. web clients
+         * </summary>
+         */
         [pbr::OriginalName("STANDARD")] Standard = 0,
-        /// <summary>
-        /// only ingests streams
-        /// </summary>
+        /**
+         * <summary>
+         *  only ingests streams
+         * </summary>
+         */
         [pbr::OriginalName("INGRESS")] Ingress = 1,
-        /// <summary>
-        /// only consumes streams
-        /// </summary>
+        /**
+         * <summary>
+         *  only consumes streams
+         * </summary>
+         */
         [pbr::OriginalName("EGRESS")] Egress = 2,
-        /// <summary>
-        /// SIP participants
-        /// </summary>
+        /**
+         * <summary>
+         *  SIP participants
+         * </summary>
+         */
         [pbr::OriginalName("SIP")] Sip = 3,
-        /// <summary>
-        /// LiveKit agents
-        /// </summary>
+        /**
+         * <summary>
+         *  LiveKit agents
+         * </summary>
+         */
         [pbr::OriginalName("AGENT")] Agent = 4,
-        /// <summary>
-        /// Connectors participants
-        /// </summary>
+        /**
+         * <summary>
+         *  Connectors participants
+         * </summary>
+         */
         [pbr::OriginalName("CONNECTOR")] Connector = 7,
-        /// <summary>
-        /// Bridge participants
-        /// </summary>
+        /**
+         * <summary>
+         *  Bridge participants
+         * </summary>
+         */
         [pbr::OriginalName("BRIDGE")] Bridge = 8,
       }
 
@@ -4079,9 +4209,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         [pbr::OriginalName("CONNECTOR_WHATSAPP")] ConnectorWhatsapp = 2,
         [pbr::OriginalName("CONNECTOR_TWILIO")] ConnectorTwilio = 3,
         [pbr::OriginalName("BRIDGE_RTSP")] BridgeRtsp = 4,
-        /// <summary>
-        /// NEXT_ID: 6
-        /// </summary>
+        /**
+         * <summary>
+         *  NEXT_ID: 6
+         * </summary>
+         */
         [pbr::OriginalName("SIMULATION")] Simulation = 5,
       }
 
@@ -4377,12 +4509,14 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sdp_cid" field.</summary>
     public const int SdpCidFieldNumber = 6;
     private string sdpCid_ = "";
-    /// <summary>
-    /// cid (client side id for track) could be different between
-    /// signalling (AddTrackRequest) and SDP offer. This field
-    /// will be populated only if it is different to avoid
-    /// duplication and keep the representation concise.
-    /// </summary>
+    /**
+     * <summary>
+     *  cid (client side id for track) could be different between
+     *  signalling (AddTrackRequest) and SDP offer. This field
+     *  will be populated only if it is different to avoid
+     *  duplication and keep the representation concise.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string SdpCid {
@@ -4759,10 +4893,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "width" field.</summary>
     public const int WidthFieldNumber = 5;
     private uint width_;
-    /// <summary>
-    /// original width of video (unset for audio)
-    /// clients may receive a lower resolution version with simulcast
-    /// </summary>
+    /**
+     * <summary>
+     *  original width of video (unset for audio)
+     *  clients may receive a lower resolution version with simulcast
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Width {
@@ -4775,9 +4911,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "height" field.</summary>
     public const int HeightFieldNumber = 6;
     private uint height_;
-    /// <summary>
-    /// original height of video (unset for audio)
-    /// </summary>
+    /**
+     * <summary>
+     *  original height of video (unset for audio)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Height {
@@ -4790,9 +4928,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "simulcast" field.</summary>
     public const int SimulcastFieldNumber = 7;
     private bool simulcast_;
-    /// <summary>
-    /// true if track is simulcasted
-    /// </summary>
+    /**
+     * <summary>
+     *  true if track is simulcasted
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -4806,9 +4946,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "disable_dtx" field.</summary>
     public const int DisableDtxFieldNumber = 8;
     private bool disableDtx_;
-    /// <summary>
-    /// true if DTX (Discontinuous Transmission) is disabled for audio
-    /// </summary>
+    /**
+     * <summary>
+     *  true if DTX (Discontinuous Transmission) is disabled for audio
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -4822,9 +4964,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "source" field.</summary>
     public const int SourceFieldNumber = 9;
     private global::Livekit.Server.Sdk.Dotnet.TrackSource source_ = global::Livekit.Server.Sdk.Dotnet.TrackSource.Unknown;
-    /// <summary>
-    /// source of media
-    /// </summary>
+    /**
+     * <summary>
+     *  source of media
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.TrackSource Source {
@@ -4839,9 +4983,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.VideoLayer> _repeated_layers_codec
         = pb::FieldCodec.ForMessage(82, global::Livekit.Server.Sdk.Dotnet.VideoLayer.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.VideoLayer> layers_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.VideoLayer>();
-    /// <summary>
-    /// see `codecs` for layers of individual codec
-    /// </summary>
+    /**
+     * <summary>
+     *  see `codecs` for layers of individual codec
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -4852,9 +4998,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "mime_type" field.</summary>
     public const int MimeTypeFieldNumber = 11;
     private string mimeType_ = "";
-    /// <summary>
-    /// mime type of codec
-    /// </summary>
+    /**
+     * <summary>
+     *  mime type of codec
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string MimeType {
@@ -4890,9 +5038,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "stereo" field.</summary>
     public const int StereoFieldNumber = 14;
     private bool stereo_;
-    /// <summary>
-    /// deprecated in favor of `audio_features`
-    /// </summary>
+    /**
+     * <summary>
+     *  deprecated in favor of `audio_features`
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -4906,9 +5056,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "disable_red" field.</summary>
     public const int DisableRedFieldNumber = 15;
     private bool disableRed_;
-    /// <summary>
-    /// true if RED (Redundant Encoding) is disabled for audio
-    /// </summary>
+    /**
+     * <summary>
+     *  true if RED (Redundant Encoding) is disabled for audio
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool DisableRed {
@@ -5635,9 +5787,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "pub_handle" field.</summary>
     public const int PubHandleFieldNumber = 1;
     private uint pubHandle_;
-    /// <summary>
-    /// Client-assigned, 16-bit identifier that will be attached to packets sent by the publisher.
-    /// </summary>
+    /**
+     * <summary>
+     *  Client-assigned, 16-bit identifier that will be attached to packets sent by the publisher.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PubHandle {
@@ -5650,9 +5804,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sid" field.</summary>
     public const int SidFieldNumber = 2;
     private string sid_ = "";
-    /// <summary>
-    /// Server-assigned track identifier.
-    /// </summary>
+    /**
+     * <summary>
+     *  Server-assigned track identifier.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Sid {
@@ -5665,9 +5821,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "name" field.</summary>
     public const int NameFieldNumber = 3;
     private string name_ = "";
-    /// <summary>
-    /// Human-readable identifier (e.g., `geoLocation`, `servoPosition.x`, etc.), unique per publisher.
-    /// </summary>
+    /**
+     * <summary>
+     *  Human-readable identifier (e.g., `geoLocation`, `servoPosition.x`, etc.), unique per publisher.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Name {
@@ -5680,9 +5838,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "encryption" field.</summary>
     public const int EncryptionFieldNumber = 4;
     private global::Livekit.Server.Sdk.Dotnet.Encryption.Types.Type encryption_ = global::Livekit.Server.Sdk.Dotnet.Encryption.Types.Type.None;
-    /// <summary>
-    /// Method used for end-to-end encryption (E2EE) on packet payloads.
-    /// </summary>
+    /**
+     * <summary>
+     *  Method used for end-to-end encryption (E2EE) on packet payloads.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.Encryption.Types.Type Encryption {
@@ -5695,9 +5855,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "frame_encoding" field.</summary>
     public const int FrameEncodingFieldNumber = 5;
     private global::Livekit.Server.Sdk.Dotnet.DataTrackFrameEncoding frameEncoding_;
-    /// <summary>
-    /// Encoding for frame payloads on this track. If unspecified, the track is untyped.
-    /// </summary>
+    /**
+     * <summary>
+     *  Encoding for frame payloads on this track. If unspecified, the track is untyped.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.DataTrackFrameEncoding FrameEncoding {
@@ -5710,9 +5872,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "schema" field.</summary>
     public const int SchemaFieldNumber = 6;
     private global::Livekit.Server.Sdk.Dotnet.DataTrackSchemaId schema_;
-    /// <summary>
-    /// ID of the schema used by frames on this track if the track is typed.
-    /// </summary>
+    /**
+     * <summary>
+     *  ID of the schema used by frames on this track if the track is typed.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.DataTrackSchemaId Schema {
@@ -6001,9 +6165,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// Encoding for frame payloads.
-  /// </summary>
+  /**
+   * <summary>
+   *  Encoding for frame payloads.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DataTrackFrameEncoding : pb::IMessage<DataTrackFrameEncoding>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -6085,10 +6251,12 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "custom" field.</summary>
     public const int CustomFieldNumber = 2;
-    /// <summary>
-    /// Identifier of a custom encoding not covered by the well-known cases.
-    /// This must be non-empty and no longer than 32 characters.
-    /// </summary>
+    /**
+     * <summary>
+     *  Identifier of a custom encoding not covered by the well-known cases.
+     *  This must be non-empty and no longer than 32 characters.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Custom {
@@ -6309,41 +6477,57 @@ namespace Livekit.Server.Sdk.Dotnet {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static partial class Types {
-      /// <summary>
-      /// Well-known encoding for frame payloads.
-      ///
-      /// Mirrors the well-known message encodings from the MCAP spec:
-      /// https://mcap.dev/spec/registry#message-encodings
-      /// </summary>
+      /**
+       * <summary>
+       *  Well-known encoding for frame payloads.
+       * 
+       *  Mirrors the well-known message encodings from the MCAP spec:
+       *  https://mcap.dev/spec/registry#message-encodings
+       * </summary>
+       */
       public enum WellKnownFrameEncoding {
         [pbr::OriginalName("WELL_KNOWN_FRAME_ENCODING_UNSPECIFIED")] Unspecified = 0,
-        /// <summary>
-        /// ROS 1: must be described by `ROS1_MSG` schema encoding.
-        /// </summary>
+        /**
+         * <summary>
+         *  ROS 1: must be described by `ROS1_MSG` schema encoding.
+         * </summary>
+         */
         [pbr::OriginalName("WELL_KNOWN_FRAME_ENCODING_ROS1")] Ros1 = 1,
-        /// <summary>
-        /// CDR: must be described by `ROS2_MSG`, `ROS2_IDL`, or `OMG_IDL` schema encoding.
-        /// </summary>
+        /**
+         * <summary>
+         *  CDR: must be described by `ROS2_MSG`, `ROS2_IDL`, or `OMG_IDL` schema encoding.
+         * </summary>
+         */
         [pbr::OriginalName("WELL_KNOWN_FRAME_ENCODING_CDR")] Cdr = 2,
-        /// <summary>
-        /// Protocol Buffer: must be described by `PROTOBUF` schema encoding.
-        /// </summary>
+        /**
+         * <summary>
+         *  Protocol Buffer: must be described by `PROTOBUF` schema encoding.
+         * </summary>
+         */
         [pbr::OriginalName("WELL_KNOWN_FRAME_ENCODING_PROTOBUF")] Protobuf = 3,
-        /// <summary>
-        /// FlatBuffer: must be described by `FLATBUFFER` schema encoding.
-        /// </summary>
+        /**
+         * <summary>
+         *  FlatBuffer: must be described by `FLATBUFFER` schema encoding.
+         * </summary>
+         */
         [pbr::OriginalName("WELL_KNOWN_FRAME_ENCODING_FLATBUFFER")] Flatbuffer = 4,
-        /// <summary>
-        /// CBOR: self-describing.
-        /// </summary>
+        /**
+         * <summary>
+         *  CBOR: self-describing.
+         * </summary>
+         */
         [pbr::OriginalName("WELL_KNOWN_FRAME_ENCODING_CBOR")] Cbor = 5,
-        /// <summary>
-        /// MessagePack: self-describing.
-        /// </summary>
+        /**
+         * <summary>
+         *  MessagePack: self-describing.
+         * </summary>
+         */
         [pbr::OriginalName("WELL_KNOWN_FRAME_ENCODING_MSGPACK")] Msgpack = 6,
-        /// <summary>
-        /// JSON: self-describing or described by `JSON_SCHEMA` schema encoding.
-        /// </summary>
+        /**
+         * <summary>
+         *  JSON: self-describing or described by `JSON_SCHEMA` schema encoding.
+         * </summary>
+         */
         [pbr::OriginalName("WELL_KNOWN_FRAME_ENCODING_JSON")] Json = 7,
       }
 
@@ -6352,9 +6536,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// Encoding for schema definition.
-  /// </summary>
+  /**
+   * <summary>
+   *  Encoding for schema definition.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DataTrackSchemaEncoding : pb::IMessage<DataTrackSchemaEncoding>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -6436,10 +6622,12 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "custom" field.</summary>
     public const int CustomFieldNumber = 2;
-    /// <summary>
-    /// Identifier of a custom encoding not covered by the well-known cases.
-    /// This must be non-empty and no longer than 32 characters.
-    /// </summary>
+    /**
+     * <summary>
+     *  Identifier of a custom encoding not covered by the well-known cases.
+     *  This must be non-empty and no longer than 32 characters.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Custom {
@@ -6660,41 +6848,57 @@ namespace Livekit.Server.Sdk.Dotnet {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static partial class Types {
-      /// <summary>
-      /// Well-known encoding for schema definition.
-      ///
-      /// Mirrors the well-known schema encodings from the MCAP spec:
-      /// https://mcap.dev/spec/registry#schema-encodings
-      /// </summary>
+      /**
+       * <summary>
+       *  Well-known encoding for schema definition.
+       * 
+       *  Mirrors the well-known schema encodings from the MCAP spec:
+       *  https://mcap.dev/spec/registry#schema-encodings
+       * </summary>
+       */
       public enum WellKnownSchemaEncoding {
         [pbr::OriginalName("WELL_KNOWN_SCHEMA_ENCODING_UNSPECIFIED")] Unspecified = 0,
-        /// <summary>
-        /// Protocol Buffer IDL: describes `PROTOBUF` frame encoding.
-        /// </summary>
+        /**
+         * <summary>
+         *  Protocol Buffer IDL: describes `PROTOBUF` frame encoding.
+         * </summary>
+         */
         [pbr::OriginalName("WELL_KNOWN_SCHEMA_ENCODING_PROTOBUF")] Protobuf = 1,
-        /// <summary>
-        /// FlatBuffer IDL: describes `FLATBUFFER` frame encoding.
-        /// </summary>
+        /**
+         * <summary>
+         *  FlatBuffer IDL: describes `FLATBUFFER` frame encoding.
+         * </summary>
+         */
         [pbr::OriginalName("WELL_KNOWN_SCHEMA_ENCODING_FLATBUFFER")] Flatbuffer = 2,
-        /// <summary>
-        /// ROS 1 Message: describes `ROS1` frame encoding.
-        /// </summary>
+        /**
+         * <summary>
+         *  ROS 1 Message: describes `ROS1` frame encoding.
+         * </summary>
+         */
         [pbr::OriginalName("WELL_KNOWN_SCHEMA_ENCODING_ROS1_MSG")] Ros1Msg = 3,
-        /// <summary>
-        /// ROS 2 Message: describes `CDR` frame encoding.
-        /// </summary>
+        /**
+         * <summary>
+         *  ROS 2 Message: describes `CDR` frame encoding.
+         * </summary>
+         */
         [pbr::OriginalName("WELL_KNOWN_SCHEMA_ENCODING_ROS2_MSG")] Ros2Msg = 4,
-        /// <summary>
-        /// ROS 2 IDL: describes `CDR` frame encoding.
-        /// </summary>
+        /**
+         * <summary>
+         *  ROS 2 IDL: describes `CDR` frame encoding.
+         * </summary>
+         */
         [pbr::OriginalName("WELL_KNOWN_SCHEMA_ENCODING_ROS2_IDL")] Ros2Idl = 5,
-        /// <summary>
-        /// OMG IDL: describes `CDR` frame encoding.
-        /// </summary>
+        /**
+         * <summary>
+         *  OMG IDL: describes `CDR` frame encoding.
+         * </summary>
+         */
         [pbr::OriginalName("WELL_KNOWN_SCHEMA_ENCODING_OMG_IDL")] OmgIdl = 6,
-        /// <summary>
-        /// JSON Schema: describes `JSON` frame encoding.
-        /// </summary>
+        /**
+         * <summary>
+         *  JSON Schema: describes `JSON` frame encoding.
+         * </summary>
+         */
         [pbr::OriginalName("WELL_KNOWN_SCHEMA_ENCODING_JSON_SCHEMA")] JsonSchema = 7,
       }
 
@@ -6703,11 +6907,13 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// Identifier for a data track schema.
-  ///
-  /// Schemas with the same name but different encodings are distinct.
-  /// </summary>
+  /**
+   * <summary>
+   *  Identifier for a data track schema.
+   * 
+   *  Schemas with the same name but different encodings are distinct.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DataTrackSchemaId : pb::IMessage<DataTrackSchemaId>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -6757,9 +6963,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "name" field.</summary>
     public const int NameFieldNumber = 1;
     private string name_ = "";
-    /// <summary>
-    /// This must be non-empty and no longer than 256 characters.
-    /// </summary>
+    /**
+     * <summary>
+     *  This must be non-empty and no longer than 256 characters.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Name {
@@ -7242,10 +7450,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static uint TargetFpsDefaultValue = 0;
 
     private uint targetFps_;
-    /// <summary>
-    /// Rate in frames per second (FPS) the subscriber wants to receive frames at.
-    /// If omitted, the subscriber defaults to the publisher's fps
-    /// </summary>
+    /**
+     * <summary>
+     *  Rate in frames per second (FPS) the subscriber wants to receive frames at.
+     *  If omitted, the subscriber defaults to the publisher's fps
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TargetFps {
@@ -7409,9 +7619,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// Key used to uniquely identify a data blob for storage and retrieval.
-  /// </summary>
+  /**
+   * <summary>
+   *  Key used to uniquely identify a data blob for storage and retrieval.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DataBlobKey : pb::IMessage<DataBlobKey>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -7467,9 +7679,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "generic" field.</summary>
     public const int GenericFieldNumber = 1;
-    /// <summary>
-    /// Generic string key, blob contains arbitrary data.
-    /// </summary>
+    /**
+     * <summary>
+     *  Generic string key, blob contains arbitrary data.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Generic {
@@ -7496,9 +7710,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "schema_id" field.</summary>
     public const int SchemaIdFieldNumber = 2;
-    /// <summary>
-    /// Data track schema identifier, blob contains schema definition.
-    /// </summary>
+    /**
+     * <summary>
+     *  Data track schema identifier, blob contains schema definition.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.DataTrackSchemaId SchemaId {
@@ -7713,9 +7929,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// A blob of data stored in a room identified by a unique key.
-  /// </summary>
+  /**
+   * <summary>
+   *  A blob of data stored in a room identified by a unique key.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DataBlob : pb::IMessage<DataBlob>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -7765,9 +7983,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "key" field.</summary>
     public const int KeyFieldNumber = 1;
     private global::Livekit.Server.Sdk.Dotnet.DataBlobKey key_;
-    /// <summary>
-    /// Unique key the data blob is identified by.
-    /// </summary>
+    /**
+     * <summary>
+     *  Unique key the data blob is identified by.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.DataBlobKey Key {
@@ -7780,9 +8000,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "contents" field.</summary>
     public const int ContentsFieldNumber = 2;
     private pb::ByteString contents_ = pb::ByteString.Empty;
-    /// <summary>
-    /// Contents of the data blob. This must not exceed 50 KB.
-    /// </summary>
+    /**
+     * <summary>
+     *  Contents of the data blob. This must not exceed 50 KB.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pb::ByteString Contents {
@@ -7966,9 +8188,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// provide information about available spatial layers
-  /// </summary>
+  /**
+   * <summary>
+   *  provide information about available spatial layers
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class VideoLayer : pb::IMessage<VideoLayer>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -8024,9 +8248,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "quality" field.</summary>
     public const int QualityFieldNumber = 1;
     private global::Livekit.Server.Sdk.Dotnet.VideoQuality quality_ = global::Livekit.Server.Sdk.Dotnet.VideoQuality.Low;
-    /// <summary>
-    /// for tracks with a single layer, this should be HIGH
-    /// </summary>
+    /**
+     * <summary>
+     *  for tracks with a single layer, this should be HIGH
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.VideoQuality Quality {
@@ -8063,9 +8289,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "bitrate" field.</summary>
     public const int BitrateFieldNumber = 4;
     private uint bitrate_;
-    /// <summary>
-    /// target bitrate in bit per second (bps), server will measure actual
-    /// </summary>
+    /**
+     * <summary>
+     *  target bitrate in bit per second (bps), server will measure actual
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Bitrate {
@@ -8447,9 +8675,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// new DataPacket API
-  /// </summary>
+  /**
+   * <summary>
+   *  new DataPacket API
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DataPacket : pb::IMessage<DataPacket>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -8558,9 +8788,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_identity" field.</summary>
     public const int ParticipantIdentityFieldNumber = 4;
     private string participantIdentity_ = "";
-    /// <summary>
-    /// participant identity of user that sent the message
-    /// </summary>
+    /**
+     * <summary>
+     *  participant identity of user that sent the message
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantIdentity {
@@ -8575,9 +8807,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_destinationIdentities_codec
         = pb::FieldCodec.ForString(42);
     private readonly pbc::RepeatedField<string> destinationIdentities_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// identities of participants who will receive the message (sent to all by default)
-    /// </summary>
+    /**
+     * <summary>
+     *  identities of participants who will receive the message (sent to all by default)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> DestinationIdentities {
@@ -8744,9 +8978,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sequence" field.</summary>
     public const int SequenceFieldNumber = 16;
     private uint sequence_;
-    /// <summary>
-    /// sequence number of reliable packet
-    /// </summary>
+    /**
+     * <summary>
+     *  sequence number of reliable packet
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Sequence {
@@ -8759,9 +8995,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_sid" field.</summary>
     public const int ParticipantSidFieldNumber = 17;
     private string participantSid_ = "";
-    /// <summary>
-    /// sid of the user that sent the message
-    /// </summary>
+    /**
+     * <summary>
+     *  sid of the user that sent the message
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantSid {
@@ -8776,9 +9014,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, pb::ByteString>.Codec _map_metadata_codec
         = new pbc::MapField<string, pb::ByteString>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForBytes(18, pb::ByteString.Empty), 154);
     private readonly pbc::MapField<string, pb::ByteString> metadata_ = new pbc::MapField<string, pb::ByteString>();
-    /// <summary>
-    /// Set by LiveKit services only. LiveKit Cloud drops packets from other participants that set it.
-    /// </summary>
+    /**
+     * <summary>
+     *  Set by LiveKit services only. LiveKit Cloud drops packets from other participants that set it.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, pb::ByteString> Metadata {
@@ -9644,9 +9884,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "encrypted_value" field.</summary>
     public const int EncryptedValueFieldNumber = 4;
     private pb::ByteString encryptedValue_ = pb::ByteString.Empty;
-    /// <summary>
-    /// This is an encrypted EncryptedPacketPayload message representation
-    /// </summary>
+    /**
+     * <summary>
+     *  This is an encrypted EncryptedPacketPayload message representation
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pb::ByteString EncryptedValue {
@@ -10731,9 +10973,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "level" field.</summary>
     public const int LevelFieldNumber = 2;
     private float level_;
-    /// <summary>
-    /// audio level, 0-1.0, 1 is loudest
-    /// </summary>
+    /**
+     * <summary>
+     *  audio level, 0-1.0, 1 is loudest
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float Level {
@@ -10746,9 +10990,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "active" field.</summary>
     public const int ActiveFieldNumber = 3;
     private bool active_;
-    /// <summary>
-    /// true if speaker is currently active
-    /// </summary>
+    /**
+     * <summary>
+     *  true if speaker is currently active
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Active {
@@ -11006,9 +11252,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_sid" field.</summary>
     public const int ParticipantSidFieldNumber = 1;
     private string participantSid_ = "";
-    /// <summary>
-    /// participant ID of user that sent the message
-    /// </summary>
+    /**
+     * <summary>
+     *  participant ID of user that sent the message
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -11035,9 +11283,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "payload" field.</summary>
     public const int PayloadFieldNumber = 2;
     private pb::ByteString payload_ = pb::ByteString.Empty;
-    /// <summary>
-    /// user defined payload
-    /// </summary>
+    /**
+     * <summary>
+     *  user defined payload
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pb::ByteString Payload {
@@ -11052,9 +11302,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_destinationSids_codec
         = pb::FieldCodec.ForString(26);
     private readonly pbc::RepeatedField<string> destinationSids_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// the ID of the participants who will receive the message (sent to all by default)
-    /// </summary>
+    /**
+     * <summary>
+     *  the ID of the participants who will receive the message (sent to all by default)
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -11067,9 +11319,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_destinationIdentities_codec
         = pb::FieldCodec.ForString(50);
     private readonly pbc::RepeatedField<string> destinationIdentities_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// identities of participants who will receive the message (sent to all by default)
-    /// </summary>
+    /**
+     * <summary>
+     *  identities of participants who will receive the message (sent to all by default)
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -11082,9 +11336,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static string TopicDefaultValue = "";
 
     private string topic_;
-    /// <summary>
-    /// topic under which the message was published
-    /// </summary>
+    /**
+     * <summary>
+     *  topic under which the message was published
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Topic {
@@ -11111,9 +11367,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static string IdDefaultValue = "";
 
     private string id_;
-    /// <summary>
-    /// Unique ID to identify the message
-    /// </summary>
+    /**
+     * <summary>
+     *  Unique ID to identify the message
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Id {
@@ -11140,9 +11398,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static ulong StartTimeDefaultValue = 0UL;
 
     private ulong startTime_;
-    /// <summary>
-    /// start and end time allow relating the message to specific media time
-    /// </summary>
+    /**
+     * <summary>
+     *  start and end time allow relating the message to specific media time
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong StartTime {
@@ -11195,9 +11455,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "nonce" field.</summary>
     public const int NonceFieldNumber = 11;
     private pb::ByteString nonce_ = pb::ByteString.Empty;
-    /// <summary>
-    /// added by SDK to enable de-duping of messages, for INTERNAL USE ONLY
-    /// </summary>
+    /**
+     * <summary>
+     *  added by SDK to enable de-duping of messages, for INTERNAL USE ONLY
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pb::ByteString Nonce {
@@ -11829,9 +12091,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "transcribed_participant_identity" field.</summary>
     public const int TranscribedParticipantIdentityFieldNumber = 2;
     private string transcribedParticipantIdentity_ = "";
-    /// <summary>
-    /// Participant that got its speech transcribed
-    /// </summary>
+    /**
+     * <summary>
+     *  Participant that got its speech transcribed
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string TranscribedParticipantIdentity {
@@ -12481,9 +12745,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "id" field.</summary>
     public const int IdFieldNumber = 1;
     private string id_ = "";
-    /// <summary>
-    /// uuid
-    /// </summary>
+    /**
+     * <summary>
+     *  uuid
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Id {
@@ -12510,9 +12776,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static long EditTimestampDefaultValue = 0L;
 
     private long editTimestamp_;
-    /// <summary>
-    /// populated only if the intent is to edit/update an existing message
-    /// </summary>
+    /**
+     * <summary>
+     *  populated only if the intent is to edit/update an existing message
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long EditTimestamp {
@@ -12550,9 +12818,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "deleted" field.</summary>
     public const int DeletedFieldNumber = 5;
     private bool deleted_;
-    /// <summary>
-    /// true to remove message
-    /// </summary>
+    /**
+     * <summary>
+     *  true to remove message
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Deleted {
@@ -12565,9 +12835,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "generated" field.</summary>
     public const int GeneratedFieldNumber = 6;
     private bool generated_;
-    /// <summary>
-    /// true if the chat message has been generated by an agent from a participant's audio transcription
-    /// </summary>
+    /**
+     * <summary>
+     *  true if the chat message has been generated by an agent from a participant's audio transcription
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Generated {
@@ -12951,9 +13223,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "compressed_payload" field.</summary>
     public const int CompressedPayloadFieldNumber = 6;
     private pb::ByteString compressedPayload_ = pb::ByteString.Empty;
-    /// <summary>
-    /// Compressed payload data. When set, this field is used instead of `payload`.
-    /// </summary>
+    /**
+     * <summary>
+     *  Compressed payload data. When set, this field is used instead of `payload`.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pb::ByteString CompressedPayload {
@@ -13531,9 +13805,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "compressed_payload" field.</summary>
     public const int CompressedPayloadFieldNumber = 4;
-    /// <summary>
-    /// Compressed payload data. When set, this field is used instead of `payload`.
-    /// </summary>
+    /**
+     * <summary>
+     *  Compressed payload data. When set, this field is used instead of `payload`.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pb::ByteString CompressedPayload {
@@ -14132,9 +14408,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_sid" field.</summary>
     public const int ParticipantSidFieldNumber = 1;
     private string participantSid_ = "";
-    /// <summary>
-    /// participant ID of participant to whom the tracks belong
-    /// </summary>
+    /**
+     * <summary>
+     *  participant ID of participant to whom the tracks belong
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantSid {
@@ -14310,9 +14588,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// details about the server
-  /// </summary>
+  /**
+   * <summary>
+   *  details about the server
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ServerInfo : pb::IMessage<ServerInfo>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -14427,9 +14707,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "debug_info" field.</summary>
     public const int DebugInfoFieldNumber = 6;
     private string debugInfo_ = "";
-    /// <summary>
-    /// additional debugging information. sent only if server is in development mode
-    /// </summary>
+    /**
+     * <summary>
+     *  additional debugging information. sent only if server is in development mode
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string DebugInfo {
@@ -14749,9 +15031,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// details about the client
-  /// </summary>
+  /**
+   * <summary>
+   *  details about the client
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ClientInfo : pb::IMessage<ClientInfo>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -14920,9 +15204,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "network" field.</summary>
     public const int NetworkFieldNumber = 10;
     private string network_ = "";
-    /// <summary>
-    /// wifi, wired, cellular, vpn, empty if not known
-    /// </summary>
+    /**
+     * <summary>
+     *  wifi, wired, cellular, vpn, empty if not known
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Network {
@@ -14935,10 +15221,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "other_sdks" field.</summary>
     public const int OtherSdksFieldNumber = 11;
     private string otherSdks_ = "";
-    /// <summary>
-    /// comma separated list of additional LiveKit SDKs in use of this client, with versions
-    /// e.g. "components-js:1.2.3,track-processors-js:1.2.3"
-    /// </summary>
+    /**
+     * <summary>
+     *  comma separated list of additional LiveKit SDKs in use of this client, with versions
+     *  e.g. "components-js:1.2.3,track-processors-js:1.2.3"
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string OtherSdks {
@@ -14951,9 +15239,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "client_protocol" field.</summary>
     public const int ClientProtocolFieldNumber = 12;
     private int clientProtocol_;
-    /// <summary>
-    /// client protocol version
-    /// </summary>
+    /**
+     * <summary>
+     *  client protocol version
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int ClientProtocol {
@@ -14968,10 +15258,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.ClientInfo.Types.Capability> _repeated_capabilities_codec
         = pb::FieldCodec.ForEnum(106, x => (int) x, x => (global::Livekit.Server.Sdk.Dotnet.ClientInfo.Types.Capability) x);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.ClientInfo.Types.Capability> capabilities_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.ClientInfo.Types.Capability>();
-    /// <summary>
-    /// capabilities the client advertises. Populated automatically by each SDK;
-    /// not a user-configurable setting.
-    /// </summary>
+    /**
+     * <summary>
+     *  capabilities the client advertises. Populated automatically by each SDK;
+     *  not a user-configurable setting.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.ClientInfo.Types.Capability> Capabilities {
@@ -15421,12 +15713,14 @@ namespace Livekit.Server.Sdk.Dotnet {
         [pbr::OriginalName("DOTNET")] Dotnet = 15,
       }
 
-      /// <summary>
-      /// Optional capabilities advertised by the client at connect time. The SFU
-      /// uses these flags to decide whether to enable features that require
-      /// client-side support (e.g. passing RTP packet trailers through to the
-      /// subscriber instead of stripping them).
-      /// </summary>
+      /**
+       * <summary>
+       *  Optional capabilities advertised by the client at connect time. The SFU
+       *  uses these flags to decide whether to enable features that require
+       *  client-side support (e.g. passing RTP packet trailers through to the
+       *  subscriber instead of stripping them).
+       * </summary>
+       */
       public enum Capability {
         [pbr::OriginalName("CAP_UNUSED")] CapUnused = 0,
         [pbr::OriginalName("CAP_PACKET_TRAILER")] CapPacketTrailer = 1,
@@ -15438,9 +15732,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// server provided client configuration
-  /// </summary>
+  /**
+   * <summary>
+   *  server provided client configuration
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ClientConfiguration : pb::IMessage<ClientConfiguration>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -16063,9 +16359,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.Codec> _repeated_codecs_codec
         = pb::FieldCodec.ForMessage(10, global::Livekit.Server.Sdk.Dotnet.Codec.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.Codec> codecs_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.Codec>();
-    /// <summary>
-    /// disabled for both publish and subscribe
-    /// </summary>
+    /**
+     * <summary>
+     *  disabled for both publish and subscribe
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.Codec> Codecs {
@@ -16077,9 +16375,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.Codec> _repeated_publish_codec
         = pb::FieldCodec.ForMessage(18, global::Livekit.Server.Sdk.Dotnet.Codec.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.Codec> publish_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.Codec>();
-    /// <summary>
-    /// only disable for publish
-    /// </summary>
+    /**
+     * <summary>
+     *  only disable for publish
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.Codec> Publish {
@@ -17414,9 +17714,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "fec_packets_recovered" field.</summary>
     public const int FecPacketsRecoveredFieldNumber = 51;
     private uint fecPacketsRecovered_;
-    /// <summary>
-    /// NEXT_ID: 52
-    /// </summary>
+    /**
+     * <summary>
+     *  NEXT_ID: 52
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint FecPacketsRecovered {
@@ -18889,9 +19191,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "at" field.</summary>
     public const int AtFieldNumber = 4;
     private long at_;
-    /// <summary>
-    /// time at which this happened
-    /// </summary>
+    /**
+     * <summary>
+     *  time at which this happened
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long At {
@@ -19766,10 +20070,12 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// State of a forwarder that writes the dependency descriptor for the subscriber, so
-  /// its frame numbers continue on a migrated subscriber.
-  /// </summary>
+  /**
+   * <summary>
+   *  State of a forwarder that writes the dependency descriptor for the subscriber, so
+   *  its frame numbers continue on a migrated subscriber.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DependencyDescriptorForwarderState : pb::IMessage<DependencyDescriptorForwarderState>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -19818,9 +20124,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "ext_last_frame_number" field.</summary>
     public const int ExtLastFrameNumberFieldNumber = 1;
     private ulong extLastFrameNumber_;
-    /// <summary>
-    /// highest extended frame number sent to the subscriber
-    /// </summary>
+    /**
+     * <summary>
+     *  highest extended frame number sent to the subscriber
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong ExtLastFrameNumber {
@@ -21173,9 +21481,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static partial class Types {
-      /// <summary>
-      /// enum for operation types (specific to TextHeader)
-      /// </summary>
+      /**
+       * <summary>
+       *  enum for operation types (specific to TextHeader)
+       * </summary>
+       */
       public enum OperationType {
         [pbr::OriginalName("CREATE")] Create = 0,
         [pbr::OriginalName("UPDATE")] Update = 1,
@@ -21183,23 +21493,29 @@ namespace Livekit.Server.Sdk.Dotnet {
         [pbr::OriginalName("REACTION")] Reaction = 3,
       }
 
-      /// <summary>
-      /// The compression type of the whole data stream
-      ///
-      /// This will only get populated when send to participants with a
-      /// client protocol >= 2 which advertise a client capability of CAP_COMPRESSION_DEFLATE_RAW
-      /// </summary>
+      /**
+       * <summary>
+       *  The compression type of the whole data stream
+       * 
+       *  This will only get populated when send to participants with a
+       *  client protocol >= 2 which advertise a client capability of CAP_COMPRESSION_DEFLATE_RAW
+       * </summary>
+       */
       public enum CompressionType {
         [pbr::OriginalName("NONE")] None = 0,
-        /// <summary>
-        /// DEFLATE_RAW = DEFLATE without header+checksum/trailer
-        /// </summary>
+        /**
+         * <summary>
+         *  DEFLATE_RAW = DEFLATE without header+checksum/trailer
+         * </summary>
+         */
         [pbr::OriginalName("DEFLATE_RAW")] DeflateRaw = 1,
       }
 
-      /// <summary>
-      /// header properties specific to text streams
-      /// </summary>
+      /**
+       * <summary>
+       *  header properties specific to text streams
+       * </summary>
+       */
       [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
       public sealed partial class TextHeader : pb::IMessage<TextHeader>
       #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -21264,9 +21580,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "version" field.</summary>
         public const int VersionFieldNumber = 2;
         private int version_;
-        /// <summary>
-        /// Optional: Version for updates/edits
-        /// </summary>
+        /**
+         * <summary>
+         *  Optional: Version for updates/edits
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public int Version {
@@ -21279,9 +21597,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "reply_to_stream_id" field.</summary>
         public const int ReplyToStreamIdFieldNumber = 3;
         private string replyToStreamId_ = "";
-        /// <summary>
-        /// Optional: Reply to specific message
-        /// </summary>
+        /**
+         * <summary>
+         *  Optional: Reply to specific message
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public string ReplyToStreamId {
@@ -21296,9 +21616,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         private static readonly pb::FieldCodec<string> _repeated_attachedStreamIds_codec
             = pb::FieldCodec.ForString(34);
         private readonly pbc::RepeatedField<string> attachedStreamIds_ = new pbc::RepeatedField<string>();
-        /// <summary>
-        /// file attachments for text streams
-        /// </summary>
+        /**
+         * <summary>
+         *  file attachments for text streams
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public pbc::RepeatedField<string> AttachedStreamIds {
@@ -21308,9 +21630,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "generated" field.</summary>
         public const int GeneratedFieldNumber = 5;
         private bool generated_;
-        /// <summary>
-        /// true if the text has been generated by an agent from a participant's audio transcription
-        /// </summary>
+        /**
+         * <summary>
+         *  true if the text has been generated by an agent from a participant's audio transcription
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public bool Generated {
@@ -21547,9 +21871,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
       }
 
-      /// <summary>
-      /// header properties specific to byte or file streams
-      /// </summary>
+      /**
+       * <summary>
+       *  header properties specific to byte or file streams
+       * </summary>
+       */
       [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
       public sealed partial class ByteHeader : pb::IMessage<ByteHeader>
       #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -21748,9 +22074,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
       }
 
-      /// <summary>
-      /// main DataStream.Header that contains a oneof for specific headers
-      /// </summary>
+      /**
+       * <summary>
+       *  main DataStream.Header that contains a oneof for specific headers
+       * </summary>
+       */
       [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
       public sealed partial class Header : pb::IMessage<Header>
       #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -21818,9 +22146,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "stream_id" field.</summary>
         public const int StreamIdFieldNumber = 1;
         private string streamId_ = "";
-        /// <summary>
-        /// unique identifier for this data stream
-        /// </summary>
+        /**
+         * <summary>
+         *  unique identifier for this data stream
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public string StreamId {
@@ -21833,9 +22163,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "timestamp" field.</summary>
         public const int TimestampFieldNumber = 2;
         private long timestamp_;
-        /// <summary>
-        /// using int64 for Unix timestamp
-        /// </summary>
+        /**
+         * <summary>
+         *  using int64 for Unix timestamp
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public long Timestamp {
@@ -21874,9 +22206,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         private readonly static ulong TotalLengthDefaultValue = 0UL;
 
         private ulong totalLength_;
-        /// <summary>
-        /// only populated for finite streams, if it's a stream of unknown size this stays empty
-        /// </summary>
+        /**
+         * <summary>
+         *  only populated for finite streams, if it's a stream of unknown size this stays empty
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public ulong TotalLength {
@@ -21902,9 +22236,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "encryption_type" field.</summary>
         public const int EncryptionTypeFieldNumber = 7;
         private global::Livekit.Server.Sdk.Dotnet.Encryption.Types.Type encryptionType_ = global::Livekit.Server.Sdk.Dotnet.Encryption.Types.Type.None;
-        /// <summary>
-        ///  this is set on the DataPacket
-        /// </summary>
+        /**
+         * <summary>
+         *   this is set on the DataPacket
+         * </summary>
+         */
         [global::System.ObsoleteAttribute]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -21920,9 +22256,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         private static readonly pbc::MapField<string, string>.Codec _map_attributes_codec
             = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 66);
         private readonly pbc::MapField<string, string> attributes_ = new pbc::MapField<string, string>();
-        /// <summary>
-        /// user defined attributes map that can carry additional info
-        /// </summary>
+        /**
+         * <summary>
+         *  user defined attributes map that can carry additional info
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public pbc::MapField<string, string> Attributes {
@@ -21958,9 +22296,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         private readonly static pb::ByteString InlineContentDefaultValue = pb::ByteString.Empty;
 
         private pb::ByteString inlineContent_;
-        /// <summary>
-        /// Optional inline content so that a data stream can be sent as a single packet for short payloads.
-        /// </summary>
+        /**
+         * <summary>
+         *  Optional inline content so that a data stream can be sent as a single packet for short payloads.
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public pb::ByteString InlineContent {
@@ -22469,9 +22809,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "stream_id" field.</summary>
         public const int StreamIdFieldNumber = 1;
         private string streamId_ = "";
-        /// <summary>
-        /// unique identifier for this data stream to map it to the correct header
-        /// </summary>
+        /**
+         * <summary>
+         *  unique identifier for this data stream to map it to the correct header
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public string StreamId {
@@ -22496,9 +22838,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "content" field.</summary>
         public const int ContentFieldNumber = 3;
         private pb::ByteString content_ = pb::ByteString.Empty;
-        /// <summary>
-        /// content as binary (bytes)
-        /// </summary>
+        /**
+         * <summary>
+         *  content as binary (bytes)
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public pb::ByteString Content {
@@ -22511,9 +22855,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "version" field.</summary>
         public const int VersionFieldNumber = 4;
         private int version_;
-        /// <summary>
-        /// a version indicating that this chunk_index has been retroactively modified and the original one needs to be replaced
-        /// </summary>
+        /**
+         * <summary>
+         *  a version indicating that this chunk_index has been retroactively modified and the original one needs to be replaced
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public int Version {
@@ -22528,9 +22874,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         private readonly static pb::ByteString IvDefaultValue = pb::ByteString.Empty;
 
         private pb::ByteString iv_;
-        /// <summary>
-        /// this is set on the DataPacket
-        /// </summary>
+        /**
+         * <summary>
+         *  this is set on the DataPacket
+         * </summary>
+         */
         [global::System.ObsoleteAttribute]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -22842,9 +23190,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "stream_id" field.</summary>
         public const int StreamIdFieldNumber = 1;
         private string streamId_ = "";
-        /// <summary>
-        /// unique identifier for this data stream
-        /// </summary>
+        /**
+         * <summary>
+         *  unique identifier for this data stream
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public string StreamId {
@@ -22857,9 +23207,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "reason" field.</summary>
         public const int ReasonFieldNumber = 2;
         private string reason_ = "";
-        /// <summary>
-        /// reason why the stream was closed (could contain "error" / "interrupted" / empty for expected end)
-        /// </summary>
+        /**
+         * <summary>
+         *  reason why the stream was closed (could contain "error" / "interrupted" / empty for expected end)
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public string Reason {
@@ -22874,9 +23226,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         private static readonly pbc::MapField<string, string>.Codec _map_attributes_codec
             = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 26);
         private readonly pbc::MapField<string, string> attributes_ = new pbc::MapField<string, string>();
-        /// <summary>
-        /// finalizing updates for the stream, can also include additional insights for errors or endTime for transcription
-        /// </summary>
+        /**
+         * <summary>
+         *  finalizing updates for the stream, can also include additional insights for errors or endTime for transcription
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public pbc::MapField<string, string> Attributes {
@@ -24342,9 +24696,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// Why a sensitive input request failed, attached to the error.
-  /// </summary>
+  /**
+   * <summary>
+   *  Why a sensitive input request failed, attached to the error.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SensitiveInputError : pb::IMessage<SensitiveInputError>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE

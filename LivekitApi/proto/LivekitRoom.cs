@@ -219,9 +219,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "name" field.</summary>
     public const int NameFieldNumber = 1;
     private string name_ = "";
-    /// <summary>
-    /// name of the room
-    /// </summary>
+    /**
+     * <summary>
+     *  name of the room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Name {
@@ -234,9 +236,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_preset" field.</summary>
     public const int RoomPresetFieldNumber = 12;
     private string roomPreset_ = "";
-    /// <summary>
-    /// configuration to use for this room parameters. Setting parameters below override the config defaults.
-    /// </summary>
+    /**
+     * <summary>
+     *  configuration to use for this room parameters. Setting parameters below override the config defaults.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string RoomPreset {
@@ -249,9 +253,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "empty_timeout" field.</summary>
     public const int EmptyTimeoutFieldNumber = 2;
     private uint emptyTimeout_;
-    /// <summary>
-    /// number of seconds to keep the room open if no one joins
-    /// </summary>
+    /**
+     * <summary>
+     *  number of seconds to keep the room open if no one joins
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EmptyTimeout {
@@ -264,9 +270,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "departure_timeout" field.</summary>
     public const int DepartureTimeoutFieldNumber = 10;
     private uint departureTimeout_;
-    /// <summary>
-    /// number of seconds to keep the room open after everyone leaves
-    /// </summary>
+    /**
+     * <summary>
+     *  number of seconds to keep the room open after everyone leaves
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint DepartureTimeout {
@@ -279,9 +287,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "max_participants" field.</summary>
     public const int MaxParticipantsFieldNumber = 3;
     private uint maxParticipants_;
-    /// <summary>
-    /// limit number of participants that can be in a room
-    /// </summary>
+    /**
+     * <summary>
+     *  limit number of participants that can be in a room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MaxParticipants {
@@ -294,9 +304,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "node_id" field.</summary>
     public const int NodeIdFieldNumber = 4;
     private string nodeId_ = "";
-    /// <summary>
-    /// override the node room is allocated to, for debugging
-    /// </summary>
+    /**
+     * <summary>
+     *  override the node room is allocated to, for debugging
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string NodeId {
@@ -309,9 +321,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "metadata" field.</summary>
     public const int MetadataFieldNumber = 5;
     private string metadata_ = "";
-    /// <summary>
-    /// metadata of room
-    /// </summary>
+    /**
+     * <summary>
+     *  metadata of room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Metadata {
@@ -326,9 +340,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_tags_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 122);
     private readonly pbc::MapField<string, string> tags_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// search tags
-    /// </summary>
+    /**
+     * <summary>
+     *  search tags
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> Tags {
@@ -338,9 +354,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "egress" field.</summary>
     public const int EgressFieldNumber = 6;
     private global::Livekit.Server.Sdk.Dotnet.RoomEgress egress_;
-    /// <summary>
-    /// auto-egress configurations
-    /// </summary>
+    /**
+     * <summary>
+     *  auto-egress configurations
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.RoomEgress Egress {
@@ -353,9 +371,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "min_playout_delay" field.</summary>
     public const int MinPlayoutDelayFieldNumber = 7;
     private uint minPlayoutDelay_;
-    /// <summary>
-    /// playout delay of subscriber
-    /// </summary>
+    /**
+     * <summary>
+     *  playout delay of subscriber
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MinPlayoutDelay {
@@ -380,10 +400,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sync_streams" field.</summary>
     public const int SyncStreamsFieldNumber = 9;
     private bool syncStreams_;
-    /// <summary>
-    /// improves A/V sync when playout_delay set to a value larger than 200ms. It will disables transceiver re-use
-    /// so not recommended for rooms with frequent subscription changes
-    /// </summary>
+    /**
+     * <summary>
+     *  improves A/V sync when playout_delay set to a value larger than 200ms. It will disables transceiver re-use
+     *  so not recommended for rooms with frequent subscription changes
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool SyncStreams {
@@ -396,9 +418,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "replay_enabled" field.</summary>
     public const int ReplayEnabledFieldNumber = 13;
     private bool replayEnabled_;
-    /// <summary>
-    /// replay
-    /// </summary>
+    /**
+     * <summary>
+     *  replay
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool ReplayEnabled {
@@ -413,9 +437,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch> _repeated_agents_codec
         = pb::FieldCodec.ForMessage(114, global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch> agents_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch>();
-    /// <summary>
-    /// Define agents that should be dispatched to this room
-    /// </summary>
+    /**
+     * <summary>
+     *  Define agents that should be dispatched to this room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch> Agents {
@@ -953,9 +979,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_egress" field.</summary>
     public const int RoomEgress_FieldNumber = 4;
     private global::Livekit.Server.Sdk.Dotnet.StartEgressRequest roomEgress_;
-    /// <summary>
-    /// room_name is replaced with the room's name
-    /// </summary>
+    /**
+     * <summary>
+     *  room_name is replaced with the room's name
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.StartEgressRequest RoomEgress_ {
@@ -1541,9 +1569,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_names_codec
         = pb::FieldCodec.ForString(10);
     private readonly pbc::RepeatedField<string> names_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// when set, will only return rooms with name match
-    /// </summary>
+    /**
+     * <summary>
+     *  when set, will only return rooms with name match
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> Names {
@@ -1916,9 +1946,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room" field.</summary>
     public const int RoomFieldNumber = 1;
     private string room_ = "";
-    /// <summary>
-    /// name of the room
-    /// </summary>
+    /**
+     * <summary>
+     *  name of the room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Room {
@@ -2278,9 +2310,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room" field.</summary>
     public const int RoomFieldNumber = 1;
     private string room_ = "";
-    /// <summary>
-    /// name of the room
-    /// </summary>
+    /**
+     * <summary>
+     *  name of the room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Room {
@@ -2668,9 +2702,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room" field.</summary>
     public const int RoomFieldNumber = 1;
     private string room_ = "";
-    /// <summary>
-    /// name of the room
-    /// </summary>
+    /**
+     * <summary>
+     *  name of the room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Room {
@@ -2683,9 +2719,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "identity" field.</summary>
     public const int IdentityFieldNumber = 2;
     private string identity_ = "";
-    /// <summary>
-    /// identity of the participant
-    /// </summary>
+    /**
+     * <summary>
+     *  identity of the participant
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Identity {
@@ -2698,10 +2736,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "revoke_token_ts" field.</summary>
     public const int RevokeTokenTsFieldNumber = 3;
     private long revokeTokenTs_;
-    /// <summary>
-    /// Unix timestamp used to invalidate token whose nbf is before this value.
-    /// Used only by RemoveParticipant; defaults to now(server)+leeway(1min) if left empty.
-    /// </summary>
+    /**
+     * <summary>
+     *  Unix timestamp used to invalidate token whose nbf is before this value.
+     *  Used only by RemoveParticipant; defaults to now(server)+leeway(1min) if left empty.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long RevokeTokenTs {
@@ -3112,9 +3152,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room" field.</summary>
     public const int RoomFieldNumber = 1;
     private string room_ = "";
-    /// <summary>
-    /// name of the room
-    /// </summary>
+    /**
+     * <summary>
+     *  name of the room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Room {
@@ -3139,9 +3181,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "track_sid" field.</summary>
     public const int TrackSidFieldNumber = 3;
     private string trackSid_ = "";
-    /// <summary>
-    /// sid of the track to mute
-    /// </summary>
+    /**
+     * <summary>
+     *  sid of the track to mute
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string TrackSid {
@@ -3154,9 +3198,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "muted" field.</summary>
     public const int MutedFieldNumber = 4;
     private bool muted_;
-    /// <summary>
-    /// set to true to mute, false to unmute
-    /// </summary>
+    /**
+     * <summary>
+     *  set to true to mute, false to unmute
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Muted {
@@ -3663,9 +3709,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "metadata" field.</summary>
     public const int MetadataFieldNumber = 3;
     private string metadata_ = "";
-    /// <summary>
-    /// metadata to update. skipping updates if left empty
-    /// </summary>
+    /**
+     * <summary>
+     *  metadata to update. skipping updates if left empty
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Metadata {
@@ -3678,9 +3726,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "permission" field.</summary>
     public const int PermissionFieldNumber = 4;
     private global::Livekit.Server.Sdk.Dotnet.ParticipantPermission permission_;
-    /// <summary>
-    /// set to update the participant's permissions
-    /// </summary>
+    /**
+     * <summary>
+     *  set to update the participant's permissions
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.ParticipantPermission Permission {
@@ -3693,9 +3743,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "name" field.</summary>
     public const int NameFieldNumber = 5;
     private string name_ = "";
-    /// <summary>
-    /// display name to update
-    /// </summary>
+    /**
+     * <summary>
+     *  display name to update
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Name {
@@ -3710,10 +3762,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_attributes_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 50);
     private readonly pbc::MapField<string, string> attributes_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// attributes to update. it only updates attributes that have been set
-    /// to delete attributes, set the value to an empty string
-    /// </summary>
+    /**
+     * <summary>
+     *  attributes to update. it only updates attributes that have been set
+     *  to delete attributes, set the value to an empty string
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> Attributes {
@@ -4058,9 +4112,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_trackSids_codec
         = pb::FieldCodec.ForString(26);
     private readonly pbc::RepeatedField<string> trackSids_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// list of sids of tracks
-    /// </summary>
+    /**
+     * <summary>
+     *  list of sids of tracks
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> TrackSids {
@@ -4070,9 +4126,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "subscribe" field.</summary>
     public const int SubscribeFieldNumber = 4;
     private bool subscribe_;
-    /// <summary>
-    /// set to true to subscribe, false to unsubscribe from tracks
-    /// </summary>
+    /**
+     * <summary>
+     *  set to true to subscribe, false to unsubscribe from tracks
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Subscribe {
@@ -4087,9 +4145,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.ParticipantTracks> _repeated_participantTracks_codec
         = pb::FieldCodec.ForMessage(42, global::Livekit.Server.Sdk.Dotnet.ParticipantTracks.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.ParticipantTracks> participantTracks_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.ParticipantTracks>();
-    /// <summary>
-    /// list of participants and their tracks
-    /// </summary>
+    /**
+     * <summary>
+     *  list of participants and their tracks
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.ParticipantTracks> ParticipantTracks {
@@ -4313,9 +4373,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// empty for now
-  /// </summary>
+  /**
+   * <summary>
+   *  empty for now
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class UpdateSubscriptionsResponse : pb::IMessage<UpdateSubscriptionsResponse>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -4569,9 +4631,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_destinationSids_codec
         = pb::FieldCodec.ForString(34);
     private readonly pbc::RepeatedField<string> destinationSids_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// mark deprecated
-    /// </summary>
+    /**
+     * <summary>
+     *  mark deprecated
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -4584,9 +4648,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_destinationIdentities_codec
         = pb::FieldCodec.ForString(50);
     private readonly pbc::RepeatedField<string> destinationIdentities_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// when set, only forward to these identities
-    /// </summary>
+    /**
+     * <summary>
+     *  when set, only forward to these identities
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> DestinationIdentities {
@@ -4622,9 +4688,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "nonce" field.</summary>
     public const int NonceFieldNumber = 7;
     private pb::ByteString nonce_ = pb::ByteString.Empty;
-    /// <summary>
-    /// added by SDK to enable de-duping of messages, for INTERNAL USE ONLY
-    /// </summary>
+    /**
+     * <summary>
+     *  added by SDK to enable de-duping of messages, for INTERNAL USE ONLY
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pb::ByteString Nonce {
@@ -4899,8 +4967,10 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// </summary>
+  /**
+   * <summary>
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SendDataResponse : pb::IMessage<SendDataResponse>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -5123,9 +5193,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "metadata" field.</summary>
     public const int MetadataFieldNumber = 2;
     private string metadata_ = "";
-    /// <summary>
-    /// metadata to update. skipping updates if left empty
-    /// </summary>
+    /**
+     * <summary>
+     *  metadata to update. skipping updates if left empty
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Metadata {
@@ -5358,9 +5430,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "name" field.</summary>
     public const int NameFieldNumber = 1;
     private string name_ = "";
-    /// <summary>
-    /// Used as ID, must be unique
-    /// </summary>
+    /**
+     * <summary>
+     *  Used as ID, must be unique
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Name {
@@ -5373,9 +5447,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "empty_timeout" field.</summary>
     public const int EmptyTimeoutFieldNumber = 2;
     private uint emptyTimeout_;
-    /// <summary>
-    /// number of seconds to keep the room open if no one joins
-    /// </summary>
+    /**
+     * <summary>
+     *  number of seconds to keep the room open if no one joins
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EmptyTimeout {
@@ -5388,9 +5464,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "departure_timeout" field.</summary>
     public const int DepartureTimeoutFieldNumber = 3;
     private uint departureTimeout_;
-    /// <summary>
-    /// number of seconds to keep the room open after everyone leaves
-    /// </summary>
+    /**
+     * <summary>
+     *  number of seconds to keep the room open after everyone leaves
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint DepartureTimeout {
@@ -5403,9 +5481,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "max_participants" field.</summary>
     public const int MaxParticipantsFieldNumber = 4;
     private uint maxParticipants_;
-    /// <summary>
-    /// limit number of participants that can be in a room, excluding Egress and Agent participants
-    /// </summary>
+    /**
+     * <summary>
+     *  limit number of participants that can be in a room, excluding Egress and Agent participants
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MaxParticipants {
@@ -5418,9 +5498,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "metadata" field.</summary>
     public const int MetadataFieldNumber = 11;
     private string metadata_ = "";
-    /// <summary>
-    /// metadata of room
-    /// </summary>
+    /**
+     * <summary>
+     *  metadata of room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Metadata {
@@ -5433,9 +5515,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "egress" field.</summary>
     public const int EgressFieldNumber = 5;
     private global::Livekit.Server.Sdk.Dotnet.RoomEgress egress_;
-    /// <summary>
-    /// egress
-    /// </summary>
+    /**
+     * <summary>
+     *  egress
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.RoomEgress Egress {
@@ -5448,9 +5532,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "min_playout_delay" field.</summary>
     public const int MinPlayoutDelayFieldNumber = 7;
     private uint minPlayoutDelay_;
-    /// <summary>
-    /// playout delay of subscriber
-    /// </summary>
+    /**
+     * <summary>
+     *  playout delay of subscriber
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MinPlayoutDelay {
@@ -5475,10 +5561,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sync_streams" field.</summary>
     public const int SyncStreamsFieldNumber = 9;
     private bool syncStreams_;
-    /// <summary>
-    /// improves A/V sync when playout_delay set to a value larger than 200ms. It will disables transceiver re-use
-    /// so not recommended for rooms with frequent subscription changes
-    /// </summary>
+    /**
+     * <summary>
+     *  improves A/V sync when playout_delay set to a value larger than 200ms. It will disables transceiver re-use
+     *  so not recommended for rooms with frequent subscription changes
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool SyncStreams {
@@ -5493,9 +5581,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch> _repeated_agents_codec
         = pb::FieldCodec.ForMessage(82, global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch> agents_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch>();
-    /// <summary>
-    /// Define agents that should be dispatched to this room
-    /// </summary>
+    /**
+     * <summary>
+     *  Define agents that should be dispatched to this room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch> Agents {
@@ -5507,9 +5597,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_tags_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 98);
     private readonly pbc::MapField<string, string> tags_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Tags to attach to the room
-    /// </summary>
+    /**
+     * <summary>
+     *  Tags to attach to the room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> Tags {
@@ -5936,9 +6028,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room" field.</summary>
     public const int RoomFieldNumber = 1;
     private string room_ = "";
-    /// <summary>
-    /// room to forward participant from
-    /// </summary>
+    /**
+     * <summary>
+     *  room to forward participant from
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Room {
@@ -5951,9 +6045,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "identity" field.</summary>
     public const int IdentityFieldNumber = 2;
     private string identity_ = "";
-    /// <summary>
-    /// identity of the participant to forward
-    /// </summary>
+    /**
+     * <summary>
+     *  identity of the participant to forward
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Identity {
@@ -5966,9 +6062,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "destination_room" field.</summary>
     public const int DestinationRoomFieldNumber = 3;
     private string destinationRoom_ = "";
-    /// <summary>
-    /// room to forward participant to
-    /// </summary>
+    /**
+     * <summary>
+     *  room to forward participant to
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string DestinationRoom {
@@ -6378,9 +6476,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room" field.</summary>
     public const int RoomFieldNumber = 1;
     private string room_ = "";
-    /// <summary>
-    /// room to move participant from
-    /// </summary>
+    /**
+     * <summary>
+     *  room to move participant from
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Room {
@@ -6393,9 +6493,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "identity" field.</summary>
     public const int IdentityFieldNumber = 2;
     private string identity_ = "";
-    /// <summary>
-    /// identity of the participant to move to
-    /// </summary>
+    /**
+     * <summary>
+     *  identity of the participant to move to
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Identity {
@@ -6408,9 +6510,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "destination_room" field.</summary>
     public const int DestinationRoomFieldNumber = 3;
     private string destinationRoom_ = "";
-    /// <summary>
-    /// room to move participant to
-    /// </summary>
+    /**
+     * <summary>
+     *  room to move participant to
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string DestinationRoom {
