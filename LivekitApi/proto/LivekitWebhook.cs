@@ -105,11 +105,13 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "event" field.</summary>
     public const int EventFieldNumber = 1;
     private string event_ = "";
-    /// <summary>
-    /// one of room_started, room_finished, participant_joined, participant_left, participant_connection_aborted,
-    /// track_published, track_unpublished, egress_started, egress_updated, egress_ended,
-    /// ingress_started, ingress_ended, agent_job_pending, agent_job_started, agent_job_ended
-    /// </summary>
+    /**
+     * <summary>
+     *  one of room_started, room_finished, participant_joined, participant_left, participant_connection_aborted,
+     *  track_published, track_unpublished, egress_started, egress_updated, egress_ended,
+     *  ingress_started, ingress_ended, agent_job_pending, agent_job_started, agent_job_ended
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Event {
@@ -134,9 +136,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant" field.</summary>
     public const int ParticipantFieldNumber = 3;
     private global::Livekit.Server.Sdk.Dotnet.ParticipantInfo participant_;
-    /// <summary>
-    /// set when event is participant_* or track_*
-    /// </summary>
+    /**
+     * <summary>
+     *  set when event is participant_* or track_*
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.ParticipantInfo Participant {
@@ -149,9 +153,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "egress_info" field.</summary>
     public const int EgressInfoFieldNumber = 9;
     private global::Livekit.Server.Sdk.Dotnet.EgressInfo egressInfo_;
-    /// <summary>
-    /// set when event is egress_*
-    /// </summary>
+    /**
+     * <summary>
+     *  set when event is egress_*
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.EgressInfo EgressInfo {
@@ -164,9 +170,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "ingress_info" field.</summary>
     public const int IngressInfoFieldNumber = 10;
     private global::Livekit.Server.Sdk.Dotnet.IngressInfo ingressInfo_;
-    /// <summary>
-    /// set when event is ingress_*
-    /// </summary>
+    /**
+     * <summary>
+     *  set when event is ingress_*
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.IngressInfo IngressInfo {
@@ -179,9 +187,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "track" field.</summary>
     public const int TrackFieldNumber = 8;
     private global::Livekit.Server.Sdk.Dotnet.TrackInfo track_;
-    /// <summary>
-    /// set when event is track_*
-    /// </summary>
+    /**
+     * <summary>
+     *  set when event is track_*
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.TrackInfo Track {
@@ -194,9 +204,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "job" field.</summary>
     public const int JobFieldNumber = 12;
     private global::Livekit.Server.Sdk.Dotnet.Job job_;
-    /// <summary>
-    /// set when event is agent_job_*
-    /// </summary>
+    /**
+     * <summary>
+     *  set when event is agent_job_*
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.Job Job {
@@ -209,9 +221,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "id" field.</summary>
     public const int IdFieldNumber = 6;
     private string id_ = "";
-    /// <summary>
-    /// unique event uuid
-    /// </summary>
+    /**
+     * <summary>
+     *  unique event uuid
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Id {
@@ -224,9 +238,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "created_at" field.</summary>
     public const int CreatedAtFieldNumber = 7;
     private long createdAt_;
-    /// <summary>
-    /// timestamp in seconds
-    /// </summary>
+    /**
+     * <summary>
+     *  timestamp in seconds
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long CreatedAt {
@@ -252,9 +268,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_end_reason" field.</summary>
     public const int RoomEndReasonFieldNumber = 13;
     private global::Livekit.Server.Sdk.Dotnet.RoomEndReason roomEndReason_ = global::Livekit.Server.Sdk.Dotnet.RoomEndReason.RoomEndUnknown;
-    /// <summary>
-    /// set when event is room_finished
-    /// </summary>
+    /**
+     * <summary>
+     *  set when event is room_finished
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.RoomEndReason RoomEndReason {

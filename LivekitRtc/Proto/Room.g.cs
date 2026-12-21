@@ -534,16 +534,20 @@ namespace LiveKit.Proto {
 
   }
   #region Enums
-  /// <summary>
-  /// Simulate a reconnection scenario for testing. Mirrors the variants of
-  /// `livekit::SimulateScenario`. The Resume / FullReconnect variants are
-  /// the relevant ones for verifying that resume preserves publications and
-  /// full reconnect republishes them exactly once.
-  /// </summary>
+  /**
+   * <summary>
+   *  Simulate a reconnection scenario for testing. Mirrors the variants of
+   *  `livekit::SimulateScenario`. The Resume / FullReconnect variants are
+   *  the relevant ones for verifying that resume preserves publications and
+   *  full reconnect republishes them exactly once.
+   * </summary>
+   */
   public enum SimulateScenarioKind {
-    /// <summary>
-    /// Closes the signal channel locally; engine attempts a Resume.
-    /// </summary>
+    /**
+     * <summary>
+     *  Closes the signal channel locally; engine attempts a Resume.
+     * </summary>
+     */
     [pbr::OriginalName("SIMULATE_SIGNAL_RECONNECT")] SimulateSignalReconnect = 0,
     [pbr::OriginalName("SIMULATE_SPEAKER")] SimulateSpeaker = 1,
     [pbr::OriginalName("SIMULATE_NODE_FAILURE")] SimulateNodeFailure = 2,
@@ -551,16 +555,20 @@ namespace LiveKit.Proto {
     [pbr::OriginalName("SIMULATE_MIGRATION")] SimulateMigration = 4,
     [pbr::OriginalName("SIMULATE_FORCE_TCP")] SimulateForceTcp = 5,
     [pbr::OriginalName("SIMULATE_FORCE_TLS")] SimulateForceTls = 6,
-    /// <summary>
-    /// Asks the server to send `LeaveRequest{Reconnect}`, forcing a full
-    /// reconnect (new RtcSession; SDK republishes existing local tracks).
-    /// </summary>
+    /**
+     * <summary>
+     *  Asks the server to send `LeaveRequest{Reconnect}`, forcing a full
+     *  reconnect (new RtcSession; SDK republishes existing local tracks).
+     * </summary>
+     */
     [pbr::OriginalName("SIMULATE_FULL_RECONNECT")] SimulateFullReconnect = 7,
-    /// <summary>
-    /// Asks the server to drop the signalling connection during the next resume,
-    /// then triggers a resume locally. The resume cannot complete, so the engine
-    /// escalates to a full reconnect — exercising the resume→full escalation path.
-    /// </summary>
+    /**
+     * <summary>
+     *  Asks the server to drop the signalling connection during the next resume,
+     *  then triggers a resume locally. The resume cannot complete, so the engine
+     *  escalates to a full reconnect — exercising the resume→full escalation path.
+     * </summary>
+     */
     [pbr::OriginalName("SIMULATE_DISCONNECT_SIGNAL_ON_RESUME")] SimulateDisconnectSignalOnResume = 8,
   }
 
@@ -571,79 +579,111 @@ namespace LiveKit.Proto {
     [pbr::OriginalName("ENCODER_BACKEND_NVENC")] EncoderBackendNvenc = 3,
     [pbr::OriginalName("ENCODER_BACKEND_VAAPI")] EncoderBackendVaapi = 4,
     [pbr::OriginalName("ENCODER_BACKEND_VIDEOTOOLBOX")] EncoderBackendVideotoolbox = 5,
-    /// <summary>
-    /// Pre-encoded passthrough: the application supplies encoded frames.
-    /// </summary>
+    /**
+     * <summary>
+     *  Pre-encoded passthrough: the application supplies encoded frames.
+     * </summary>
+     */
     [pbr::OriginalName("ENCODER_BACKEND_PRE_ENCODED")] EncoderBackendPreEncoded = 6,
   }
 
-  /// <summary>
-  /// Controls how the encoder degrades quality when bandwidth is constrained.
-  /// </summary>
+  /**
+   * <summary>
+   *  Controls how the encoder degrades quality when bandwidth is constrained.
+   * </summary>
+   */
   public enum DegradationPreference {
-    /// <summary>
-    /// Balance between framerate and resolution degradation.
-    /// </summary>
+    /**
+     * <summary>
+     *  Balance between framerate and resolution degradation.
+     * </summary>
+     */
     [pbr::OriginalName("DEGRADATION_PREFERENCE_BALANCED")] Balanced = 0,
-    /// <summary>
-    /// Degrade framerate to maintain resolution.
-    /// </summary>
+    /**
+     * <summary>
+     *  Degrade framerate to maintain resolution.
+     * </summary>
+     */
     [pbr::OriginalName("DEGRADATION_PREFERENCE_MAINTAIN_FRAMERATE")] MaintainFramerate = 1,
-    /// <summary>
-    /// Degrade resolution to maintain framerate (drop frames to keep clarity).
-    /// </summary>
+    /**
+     * <summary>
+     *  Degrade resolution to maintain framerate (drop frames to keep clarity).
+     * </summary>
+     */
     [pbr::OriginalName("DEGRADATION_PREFERENCE_MAINTAIN_RESOLUTION")] MaintainResolution = 2,
-    /// <summary>
-    /// Maintain both framerate and resolution. Frames may be dropped before encoding
-    /// if necessary to avoid overusing network and encoder resources.
-    /// </summary>
+    /**
+     * <summary>
+     *  Maintain both framerate and resolution. Frames may be dropped before encoding
+     *  if necessary to avoid overusing network and encoder resources.
+     * </summary>
+     */
     [pbr::OriginalName("DEGRADATION_PREFERENCE_MAINTAIN_FRAMERATE_AND_RESOLUTION")] MaintainFramerateAndResolution = 4,
   }
 
-  /// <summary>
-  /// How proactive FlexFEC protection is controlled for a published video track.
-  /// Values match livekit.FECProtectionMode in the LiveKit protocol.
-  /// </summary>
+  /**
+   * <summary>
+   *  How proactive FlexFEC protection is controlled for a published video track.
+   *  Values match livekit.FECProtectionMode in the LiveKit protocol.
+   * </summary>
+   */
   public enum FecProtectionMode {
-    /// <summary>
-    /// No proactive FEC.
-    /// </summary>
+    /**
+     * <summary>
+     *  No proactive FEC.
+     * </summary>
+     */
     [pbr::OriginalName("FEC_MODE_DISABLED")] FecModeDisabled = 0,
-    /// <summary>
-    /// Protection follows observed packet loss. Level is ignored.
-    /// </summary>
+    /**
+     * <summary>
+     *  Protection follows observed packet loss. Level is ignored.
+     * </summary>
+     */
     [pbr::OriginalName("FEC_MODE_ADAPTIVE")] FecModeAdaptive = 1,
-    /// <summary>
-    /// Constant protection at the given level, regardless of packet loss.
-    /// </summary>
+    /**
+     * <summary>
+     *  Constant protection at the given level, regardless of packet loss.
+     * </summary>
+     */
     [pbr::OriginalName("FEC_MODE_FIXED")] FecModeFixed = 2,
-    /// <summary>
-    /// Protection never drops below the given level; it rises adaptively under
-    /// higher packet loss and returns to that floor once loss subsides.
-    /// </summary>
+    /**
+     * <summary>
+     *  Protection never drops below the given level; it rises adaptively under
+     *  higher packet loss and returns to that floor once loss subsides.
+     * </summary>
+     */
     [pbr::OriginalName("FEC_MODE_MINIMUM")] FecModeMinimum = 3,
   }
 
-  /// <summary>
-  /// Proactive FlexFEC presets. Values match livekit.FECProtectionLevel in the
-  /// LiveKit protocol.
-  /// </summary>
+  /**
+   * <summary>
+   *  Proactive FlexFEC presets. Values match livekit.FECProtectionLevel in the
+   *  LiveKit protocol.
+   * </summary>
+   */
   public enum FecProtectionLevel {
-    /// <summary>
-    /// SDK default, currently FEC_LEVEL_LOW.
-    /// </summary>
+    /**
+     * <summary>
+     *  SDK default, currently FEC_LEVEL_LOW.
+     * </summary>
+     */
     [pbr::OriginalName("FEC_LEVEL_UNSPECIFIED")] FecLevelUnspecified = 0,
-    /// <summary>
-    /// approximately 15% repair packet overhead
-    /// </summary>
+    /**
+     * <summary>
+     *  approximately 15% repair packet overhead
+     * </summary>
+     */
     [pbr::OriginalName("FEC_LEVEL_LOW")] FecLevelLow = 1,
-    /// <summary>
-    /// approximately 25% repair packet overhead
-    /// </summary>
+    /**
+     * <summary>
+     *  approximately 25% repair packet overhead
+     * </summary>
+     */
     [pbr::OriginalName("FEC_LEVEL_MEDIUM")] FecLevelMedium = 2,
-    /// <summary>
-    /// approximately 35% repair packet overhead
-    /// </summary>
+    /**
+     * <summary>
+     *  approximately 35% repair packet overhead
+     * </summary>
+     */
     [pbr::OriginalName("FEC_LEVEL_HIGH")] FecLevelHigh = 3,
   }
 
@@ -679,9 +719,11 @@ namespace LiveKit.Proto {
   #endregion
 
   #region Messages
-  /// <summary>
-  /// Connect to a new LiveKit room
-  /// </summary>
+  /**
+   * <summary>
+   *  Connect to a new LiveKit room
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ConnectRequest : pb::IMessage<ConnectRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1675,10 +1717,12 @@ namespace LiveKit.Proto {
         private static readonly pb::FieldCodec<global::LiveKit.Proto.OwnedTrackPublication> _repeated_publications_codec
             = pb::FieldCodec.ForMessage(18, global::LiveKit.Proto.OwnedTrackPublication.Parser);
         private readonly pbc::RepeatedField<global::LiveKit.Proto.OwnedTrackPublication> publications_ = new pbc::RepeatedField<global::LiveKit.Proto.OwnedTrackPublication>();
-        /// <summary>
-        /// TrackInfo are not needed here, if we're subscribed to a track, the FfiServer will send
-        /// a TrackSubscribed event
-        /// </summary>
+        /**
+         * <summary>
+         *  TrackInfo are not needed here, if we're subscribed to a track, the FfiServer will send
+         *  a TrackSubscribed event
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public pbc::RepeatedField<global::LiveKit.Proto.OwnedTrackPublication> Publications {
@@ -2133,9 +2177,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Disconnect from the a room
-  /// </summary>
+  /**
+   * <summary>
+   *  Disconnect from the a room
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DisconnectRequest : pb::IMessage<DisconnectRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -2885,13 +2931,15 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Pick the best region of a LiveKit Cloud project before connecting, so that
-  /// the next ConnectRequest to the same URL dials that region directly. The
-  /// region list is refreshed in the background until that connect, until a
-  /// later PrepareConnectionRequest to the same URL, or until the token expires.
-  /// Best effort: the callback carries no error.
-  /// </summary>
+  /**
+   * <summary>
+   *  Pick the best region of a LiveKit Cloud project before connecting, so that
+   *  the next ConnectRequest to the same URL dials that region directly. The
+   *  region list is refreshed in the background until that connect, until a
+   *  later PrepareConnectionRequest to the same URL, or until the token expires.
+   *  Best effort: the callback carries no error.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class PrepareConnectionRequest : pb::IMessage<PrepareConnectionRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -4439,9 +4487,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Publish a track to the room
-  /// </summary>
+  /**
+   * <summary>
+   *  Publish a track to the room
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class PublishTrackRequest : pb::IMessage<PublishTrackRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -5747,9 +5797,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Unpublish a track from the room
-  /// </summary>
+  /**
+   * <summary>
+   *  Unpublish a track from the room
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class UnpublishTrackRequest : pb::IMessage<UnpublishTrackRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -6601,9 +6653,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Publish data to other participants
-  /// </summary>
+  /**
+   * <summary>
+   *  Publish data to other participants
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class PublishDataRequest : pb::IMessage<PublishDataRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -7612,9 +7666,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Publish transcription messages to room
-  /// </summary>
+  /**
+   * <summary>
+   *  Publish transcription messages to room
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class PublishTranscriptionRequest : pb::IMessage<PublishTranscriptionRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -8491,9 +8547,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Publish Sip DTMF messages to other participants
-  /// </summary>
+  /**
+   * <summary>
+   *  Publish Sip DTMF messages to other participants
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class PublishSipDtmfRequest : pb::IMessage<PublishSipDtmfRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -9371,9 +9429,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Change the local participant's metadata
-  /// </summary>
+  /**
+   * <summary>
+   *  Change the local participant's metadata
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SetLocalMetadataRequest : pb::IMessage<SetLocalMetadataRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -11573,9 +11633,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Change the local participant's attributes
-  /// </summary>
+  /**
+   * <summary>
+   *  Change the local participant's attributes
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SetLocalAttributesRequest : pb::IMessage<SetLocalAttributesRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -12613,9 +12675,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Change the local participant's name
-  /// </summary>
+  /**
+   * <summary>
+   *  Change the local participant's name
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SetLocalNameRequest : pb::IMessage<SetLocalNameRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -13415,9 +13479,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Change the "desire" to subs2ribe to a track
-  /// </summary>
+  /**
+   * <summary>
+   *  Change the "desire" to subs2ribe to a track
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SetSubscribedRequest : pb::IMessage<SetSubscribedRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -15443,9 +15509,11 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "video_encoding" field.</summary>
     public const int VideoEncodingFieldNumber = 1;
     private global::LiveKit.Proto.VideoEncoding videoEncoding_;
-    /// <summary>
-    /// encodings are optional
-    /// </summary>
+    /**
+     * <summary>
+     *  encodings are optional
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.VideoEncoding VideoEncoding {
@@ -15671,11 +15739,13 @@ namespace LiveKit.Proto {
     private readonly static string ScalabilityModeDefaultValue = "";
 
     private string scalabilityMode_;
-    /// <summary>
-    /// RTP scalability mode (e.g. "L3T3_KEY"). When set, a single RTP
-    /// encoding is produced with this mode, enabling true SVC for codecs
-    /// that support it (VP9, AV1). Has no effect for VP8/H264.
-    /// </summary>
+    /**
+     * <summary>
+     *  RTP scalability mode (e.g. "L3T3_KEY"). When set, a single RTP
+     *  encoding is produced with this mode, enabling true SVC for codecs
+     *  that support it (VP9, AV1). Has no effect for VP8/H264.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ScalabilityMode {
@@ -15702,9 +15772,11 @@ namespace LiveKit.Proto {
     private readonly static global::LiveKit.Proto.VideoEncoderBackend VideoEncoderDefaultValue = global::LiveKit.Proto.VideoEncoderBackend.EncoderBackendAuto;
 
     private global::LiveKit.Proto.VideoEncoderBackend videoEncoder_;
-    /// <summary>
-    /// Preferred encoder backend to use when publishing a video track.
-    /// </summary>
+    /**
+     * <summary>
+     *  Preferred encoder backend to use when publishing a video track.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.VideoEncoderBackend VideoEncoder {
@@ -15732,10 +15804,12 @@ namespace LiveKit.Proto {
     private readonly static global::LiveKit.Proto.DegradationPreference DegradationPreferenceDefaultValue = global::LiveKit.Proto.DegradationPreference.Balanced;
 
     private global::LiveKit.Proto.DegradationPreference degradationPreference_;
-    /// <summary>
-    /// Controls how the encoder trades off between resolution and framerate
-    /// when bandwidth is constrained. Default is MAINTAIN_RESOLUTION.
-    /// </summary>
+    /**
+     * <summary>
+     *  Controls how the encoder trades off between resolution and framerate
+     *  when bandwidth is constrained. Default is MAINTAIN_RESOLUTION.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.DegradationPreference DegradationPreference {
@@ -15761,9 +15835,11 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "fec" field.</summary>
     public const int FecFieldNumber = 14;
     private global::LiveKit.Proto.FecProtection fec_;
-    /// <summary>
-    /// Proactive FlexFEC protection for a video track. Defaults to disabled.
-    /// </summary>
+    /**
+     * <summary>
+     *  Proactive FlexFEC protection for a video track. Defaults to disabled.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.FecProtection Fec {
@@ -16298,9 +16374,11 @@ namespace LiveKit.Proto {
     private readonly static global::LiveKit.Proto.FecProtectionMode ModeDefaultValue = global::LiveKit.Proto.FecProtectionMode.FecModeDisabled;
 
     private global::LiveKit.Proto.FecProtectionMode mode_;
-    /// <summary>
-    /// Unset or unknown modes are treated as FEC_MODE_DISABLED.
-    /// </summary>
+    /**
+     * <summary>
+     *  Unset or unknown modes are treated as FEC_MODE_DISABLED.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.FecProtectionMode Mode {
@@ -16328,10 +16406,12 @@ namespace LiveKit.Proto {
     private readonly static global::LiveKit.Proto.FecProtectionLevel LevelDefaultValue = global::LiveKit.Proto.FecProtectionLevel.FecLevelUnspecified;
 
     private global::LiveKit.Proto.FecProtectionLevel level_;
-    /// <summary>
-    /// Used by FEC_MODE_FIXED and FEC_MODE_MINIMUM; ignored otherwise.
-    /// Unset or unknown levels are treated as FEC_LEVEL_UNSPECIFIED.
-    /// </summary>
+    /**
+     * <summary>
+     *  Used by FEC_MODE_FIXED and FEC_MODE_MINIMUM; ignored otherwise.
+     *  Unset or unknown levels are treated as FEC_LEVEL_UNSPECIFIED.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.FecProtectionLevel Level {
@@ -16916,9 +16996,11 @@ namespace LiveKit.Proto {
     private static readonly pb::FieldCodec<global::LiveKit.Proto.IceServer> _repeated_iceServers_codec
         = pb::FieldCodec.ForMessage(26, global::LiveKit.Proto.IceServer.Parser);
     private readonly pbc::RepeatedField<global::LiveKit.Proto.IceServer> iceServers_ = new pbc::RepeatedField<global::LiveKit.Proto.IceServer>();
-    /// <summary>
-    /// empty fallback to default
-    /// </summary>
+    /**
+     * <summary>
+     *  empty fallback to default
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::LiveKit.Proto.IceServer> IceServers {
@@ -17104,9 +17186,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Options controlling data stream behavior for the room.
-  /// </summary>
+  /**
+   * <summary>
+   *  Options controlling data stream behavior for the room.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class RoomDataStreamOptions : pb::IMessage<RoomDataStreamOptions>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -17160,11 +17244,13 @@ namespace LiveKit.Proto {
     private readonly static ulong MaxPayloadByteLengthDefaultValue = 0UL;
 
     private ulong maxPayloadByteLength_;
-    /// <summary>
-    /// Maximum decompressed payload size in bytes accepted for a single incoming
-    /// data stream. Streams exceeding this limit terminate with an error on the
-    /// receiving side. Unset falls back to the SDK default.
-    /// </summary>
+    /**
+     * <summary>
+     *  Maximum decompressed payload size in bytes accepted for a single incoming
+     *  data stream. Streams exceeding this limit terminate with an error on the
+     *  receiving side. Unset falls back to the SDK default.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong MaxPayloadByteLength {
@@ -17192,12 +17278,14 @@ namespace LiveKit.Proto {
     private readonly static bool UseLegacyClientImplementationDefaultValue = false;
 
     private bool useLegacyClientImplementation_;
-    /// <summary>
-    /// Deprecated: no client SDK uses this anymore, and it is ignored. It was a
-    /// temporary migration aid for SDKs that implemented data streams in their
-    /// own client-side code on top of the FFI; data streams v2 support is now
-    /// always advertised. Kept only so the field number is not reused.
-    /// </summary>
+    /**
+     * <summary>
+     *  Deprecated: no client SDK uses this anymore, and it is ignored. It was a
+     *  temporary migration aid for SDKs that implemented data streams in their
+     *  own client-side code on top of the FFI; data streams v2 support is now
+     *  always advertised. Kept only so the field number is not reused.
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -17542,9 +17630,11 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "rtc_config" field.</summary>
     public const int RtcConfigFieldNumber = 5;
     private global::LiveKit.Proto.RtcConfig rtcConfig_;
-    /// <summary>
-    /// allow to setup a custom RtcConfiguration
-    /// </summary>
+    /**
+     * <summary>
+     *  allow to setup a custom RtcConfiguration
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.RtcConfig RtcConfig {
@@ -17598,9 +17688,11 @@ namespace LiveKit.Proto {
     private readonly static bool SinglePeerConnectionDefaultValue = false;
 
     private bool singlePeerConnection_;
-    /// <summary>
-    /// use single peer connection for both publish/subscribe (default: false)
-    /// </summary>
+    /**
+     * <summary>
+     *  use single peer connection for both publish/subscribe (default: false)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool SinglePeerConnection {
@@ -17628,9 +17720,11 @@ namespace LiveKit.Proto {
     private readonly static ulong ConnectTimeoutMsDefaultValue = 0UL;
 
     private ulong connectTimeoutMs_;
-    /// <summary>
-    /// timeout in milliseconds for each signal connection attempt (default: 5000)
-    /// </summary>
+    /**
+     * <summary>
+     *  timeout in milliseconds for each signal connection attempt (default: 5000)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong ConnectTimeoutMs {
@@ -17656,9 +17750,11 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "data_stream" field.</summary>
     public const int DataStreamFieldNumber = 10;
     private global::LiveKit.Proto.RoomDataStreamOptions dataStream_;
-    /// <summary>
-    /// data stream behavior for this room
-    /// </summary>
+    /**
+     * <summary>
+     *  data stream behavior for this room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.RoomDataStreamOptions DataStream {
@@ -17673,10 +17769,12 @@ namespace LiveKit.Proto {
     private readonly static string OtherSdksDefaultValue = "";
 
     private string otherSdks_;
-    /// <summary>
-    /// Comma separated list of additional LiveKit SDKs layered on top of this one, with versions,
-    /// e.g. "components-js:1.2.3,track-processors-js:1.2.3". Forwarded to ClientInfo.other_sdks.
-    /// </summary>
+    /**
+     * <summary>
+     *  Comma separated list of additional LiveKit SDKs layered on top of this one, with versions,
+     *  e.g. "components-js:1.2.3,track-processors-js:1.2.3". Forwarded to ClientInfo.other_sdks.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string OtherSdks {
@@ -19558,9 +19656,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "disconnected" field.</summary>
     public const int DisconnectedFieldNumber = 22;
-    /// <summary>
-    /// Connected connected = 21;
-    /// </summary>
+    /**
+     * <summary>
+     *  Connected connected = 21;
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.Disconnected Disconnected {
@@ -19609,9 +19709,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "eos" field.</summary>
     public const int EosFieldNumber = 26;
-    /// <summary>
-    /// The stream of room events has ended
-    /// </summary>
+    /**
+     * <summary>
+     *  The stream of room events has ended
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.RoomEOS Eos {
@@ -19660,9 +19762,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "stream_header_received" field.</summary>
     public const int StreamHeaderReceivedFieldNumber = 30;
-    /// <summary>
-    /// Data stream (low level)
-    /// </summary>
+    /**
+     * <summary>
+     *  Data stream (low level)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.DataStreamHeaderReceived StreamHeaderReceived {
@@ -19711,9 +19815,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "byte_stream_opened" field.</summary>
     public const int ByteStreamOpenedFieldNumber = 34;
-    /// <summary>
-    /// Data stream (high level)
-    /// </summary>
+    /**
+     * <summary>
+     *  Data stream (high level)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.ByteStreamOpened ByteStreamOpened {
@@ -19738,9 +19844,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "room_updated" field.</summary>
     public const int RoomUpdatedFieldNumber = 36;
-    /// <summary>
-    /// Room info updated
-    /// </summary>
+    /**
+     * <summary>
+     *  Room info updated
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.RoomInfo RoomUpdated {
@@ -19753,9 +19861,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "moved" field.</summary>
     public const int MovedFieldNumber = 37;
-    /// <summary>
-    /// Participant moved to new room
-    /// </summary>
+    /**
+     * <summary>
+     *  Participant moved to new room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.RoomInfo Moved {
@@ -19768,9 +19878,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "participants_updated" field.</summary>
     public const int ParticipantsUpdatedFieldNumber = 38;
-    /// <summary>
-    /// carry over all participant info updates, including sid
-    /// </summary>
+    /**
+     * <summary>
+     *  carry over all participant info updates, including sid
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.ParticipantsUpdated ParticipantsUpdated {
@@ -23661,10 +23773,12 @@ namespace LiveKit.Proto {
     private readonly static string TrackSidDefaultValue = "";
 
     private string trackSid_;
-    /// <summary>
-    /// The TrackPublicationInfo comes from the PublishTrack response
-    /// and the FfiClient musts wait for it before firing this event
-    /// </summary>
+    /**
+     * <summary>
+     *  The TrackPublicationInfo comes from the PublishTrack response
+     *  and the FfiClient musts wait for it before firing this event
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string TrackSid {
@@ -24039,15 +24153,17 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Fired when the SDK auto-republishes a local track during a full
-  /// reconnect. The FfiPublication handle is preserved across the cycle —
-  /// language bindings should look up the existing publication object by
-  /// `previous_sid` (its old SID), update its TrackPublicationInfo in place
-  /// with `info`, and rekey it under the new SID. Apps holding a cached
-  /// reference to the publication continue to see a valid object whose
-  /// reads/writes hit current state.
-  /// </summary>
+  /**
+   * <summary>
+   *  Fired when the SDK auto-republishes a local track during a full
+   *  reconnect. The FfiPublication handle is preserved across the cycle —
+   *  language bindings should look up the existing publication object by
+   *  `previous_sid` (its old SID), update its TrackPublicationInfo in place
+   *  with `info`, and rekey it under the new SID. Apps holding a cached
+   *  reference to the publication continue to see a valid object whose
+   *  reads/writes hit current state.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class LocalTrackRepublished : pb::IMessage<LocalTrackRepublished>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -25093,10 +25209,12 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Publication isn't needed for subscription events on the FFI
-  /// The FFI will retrieve the publication using the Track sid
-  /// </summary>
+  /**
+   * <summary>
+   *  Publication isn't needed for subscription events on the FFI
+   *  The FFI will retrieve the publication using the Track sid
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class TrackSubscribed : pb::IMessage<TrackSubscribed>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -25406,9 +25524,11 @@ namespace LiveKit.Proto {
     private readonly static string ParticipantIdentityDefaultValue = "";
 
     private string participantIdentity_;
-    /// <summary>
-    /// The FFI language can dispose/remove the VideoSink here
-    /// </summary>
+    /**
+     * <summary>
+     *  The FFI language can dispose/remove the VideoSink here
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantIdentity {
@@ -26514,9 +26634,11 @@ namespace LiveKit.Proto {
     private readonly static string ParticipantIdentityDefaultValue = "";
 
     private string participantIdentity_;
-    /// <summary>
-    /// Using sid instead of identity for ffi communication
-    /// </summary>
+    /**
+     * <summary>
+     *  Using sid instead of identity for ffi communication
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantIdentity {
@@ -30265,9 +30387,11 @@ namespace LiveKit.Proto {
     private readonly static string ParticipantIdentityDefaultValue = "";
 
     private string participantIdentity_;
-    /// <summary>
-    /// Can be empty if the data is sent a server SDK
-    /// </summary>
+    /**
+     * <summary>
+     *  Can be empty if the data is sent a server SDK
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantIdentity {
@@ -32317,9 +32441,11 @@ namespace LiveKit.Proto {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static partial class Types {
-      /// <summary>
-      /// enum for operation types (specific to TextHeader)
-      /// </summary>
+      /**
+       * <summary>
+       *  enum for operation types (specific to TextHeader)
+       * </summary>
+       */
       public enum OperationType {
         [pbr::OriginalName("CREATE")] Create = 0,
         [pbr::OriginalName("UPDATE")] Update = 1,
@@ -32327,9 +32453,11 @@ namespace LiveKit.Proto {
         [pbr::OriginalName("REACTION")] Reaction = 3,
       }
 
-      /// <summary>
-      /// header properties specific to text streams
-      /// </summary>
+      /**
+       * <summary>
+       *  header properties specific to text streams
+       * </summary>
+       */
       [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
       public sealed partial class TextHeader : pb::IMessage<TextHeader>
       #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -32413,9 +32541,11 @@ namespace LiveKit.Proto {
         private readonly static int VersionDefaultValue = 0;
 
         private int version_;
-        /// <summary>
-        /// Optional: Version for updates/edits
-        /// </summary>
+        /**
+         * <summary>
+         *  Optional: Version for updates/edits
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public int Version {
@@ -32443,9 +32573,11 @@ namespace LiveKit.Proto {
         private readonly static string ReplyToStreamIdDefaultValue = "";
 
         private string replyToStreamId_;
-        /// <summary>
-        /// Optional: Reply to specific message
-        /// </summary>
+        /**
+         * <summary>
+         *  Optional: Reply to specific message
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public string ReplyToStreamId {
@@ -32472,9 +32604,11 @@ namespace LiveKit.Proto {
         private static readonly pb::FieldCodec<string> _repeated_attachedStreamIds_codec
             = pb::FieldCodec.ForString(34);
         private readonly pbc::RepeatedField<string> attachedStreamIds_ = new pbc::RepeatedField<string>();
-        /// <summary>
-        /// file attachments for text streams
-        /// </summary>
+        /**
+         * <summary>
+         *  file attachments for text streams
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public pbc::RepeatedField<string> AttachedStreamIds {
@@ -32486,9 +32620,11 @@ namespace LiveKit.Proto {
         private readonly static bool GeneratedDefaultValue = false;
 
         private bool generated_;
-        /// <summary>
-        /// true if the text has been generated by an agent from a participant's audio transcription
-        /// </summary>
+        /**
+         * <summary>
+         *  true if the text has been generated by an agent from a participant's audio transcription
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public bool Generated {
@@ -32738,9 +32874,11 @@ namespace LiveKit.Proto {
 
       }
 
-      /// <summary>
-      /// header properties specific to byte or file streams
-      /// </summary>
+      /**
+       * <summary>
+       *  header properties specific to byte or file streams
+       * </summary>
+       */
       [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
       public sealed partial class ByteHeader : pb::IMessage<ByteHeader>
       #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -32953,9 +33091,11 @@ namespace LiveKit.Proto {
 
       }
 
-      /// <summary>
-      /// main DataStream.Header that contains a oneof for specific headers
-      /// </summary>
+      /**
+       * <summary>
+       *  main DataStream.Header that contains a oneof for specific headers
+       * </summary>
+       */
       [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
       public sealed partial class Header : pb::IMessage<Header>
       #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -33022,9 +33162,11 @@ namespace LiveKit.Proto {
         private readonly static string StreamIdDefaultValue = "";
 
         private string streamId_;
-        /// <summary>
-        /// unique identifier for this data stream
-        /// </summary>
+        /**
+         * <summary>
+         *  unique identifier for this data stream
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public string StreamId {
@@ -33051,9 +33193,11 @@ namespace LiveKit.Proto {
         private readonly static long TimestampDefaultValue = 0L;
 
         private long timestamp_;
-        /// <summary>
-        /// using int64 for Unix timestamp
-        /// </summary>
+        /**
+         * <summary>
+         *  using int64 for Unix timestamp
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public long Timestamp {
@@ -33133,9 +33277,11 @@ namespace LiveKit.Proto {
         private readonly static ulong TotalLengthDefaultValue = 0UL;
 
         private ulong totalLength_;
-        /// <summary>
-        /// only populated for finite streams, if it's a stream of unknown size this stays empty
-        /// </summary>
+        /**
+         * <summary>
+         *  only populated for finite streams, if it's a stream of unknown size this stays empty
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public ulong TotalLength {
@@ -33163,9 +33309,11 @@ namespace LiveKit.Proto {
         private static readonly pbc::MapField<string, string>.Codec _map_attributes_codec
             = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 50);
         private readonly pbc::MapField<string, string> attributes_ = new pbc::MapField<string, string>();
-        /// <summary>
-        /// user defined attributes map that can carry additional info
-        /// </summary>
+        /**
+         * <summary>
+         *  user defined attributes map that can carry additional info
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public pbc::MapField<string, string> Attributes {
@@ -33603,9 +33751,11 @@ namespace LiveKit.Proto {
         private readonly static string StreamIdDefaultValue = "";
 
         private string streamId_;
-        /// <summary>
-        /// unique identifier for this data stream to map it to the correct header
-        /// </summary>
+        /**
+         * <summary>
+         *  unique identifier for this data stream to map it to the correct header
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public string StreamId {
@@ -33659,9 +33809,11 @@ namespace LiveKit.Proto {
         private readonly static pb::ByteString ContentDefaultValue = pb::ByteString.Empty;
 
         private pb::ByteString content_;
-        /// <summary>
-        /// content as binary (bytes)
-        /// </summary>
+        /**
+         * <summary>
+         *  content as binary (bytes)
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public pb::ByteString Content {
@@ -33688,9 +33840,11 @@ namespace LiveKit.Proto {
         private readonly static int VersionDefaultValue = 0;
 
         private int version_;
-        /// <summary>
-        /// a version indicating that this chunk_index has been retroactively modified and the original one needs to be replaced
-        /// </summary>
+        /**
+         * <summary>
+         *  a version indicating that this chunk_index has been retroactively modified and the original one needs to be replaced
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public int Version {
@@ -33718,9 +33872,11 @@ namespace LiveKit.Proto {
         private readonly static pb::ByteString IvDefaultValue = pb::ByteString.Empty;
 
         private pb::ByteString iv_;
-        /// <summary>
-        /// optional, initialization vector for AES-GCM encryption
-        /// </summary>
+        /**
+         * <summary>
+         *  optional, initialization vector for AES-GCM encryption
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public pb::ByteString Iv {
@@ -34031,9 +34187,11 @@ namespace LiveKit.Proto {
         private readonly static string StreamIdDefaultValue = "";
 
         private string streamId_;
-        /// <summary>
-        /// unique identifier for this data stream
-        /// </summary>
+        /**
+         * <summary>
+         *  unique identifier for this data stream
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public string StreamId {
@@ -34060,9 +34218,11 @@ namespace LiveKit.Proto {
         private readonly static string ReasonDefaultValue = "";
 
         private string reason_;
-        /// <summary>
-        /// reason why the stream was closed (could contain "error" / "interrupted" / empty for expected end)
-        /// </summary>
+        /**
+         * <summary>
+         *  reason why the stream was closed (could contain "error" / "interrupted" / empty for expected end)
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public string Reason {
@@ -34089,9 +34249,11 @@ namespace LiveKit.Proto {
         private static readonly pbc::MapField<string, string>.Codec _map_attributes_codec
             = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 26);
         private readonly pbc::MapField<string, string> attributes_ = new pbc::MapField<string, string>();
-        /// <summary>
-        /// finalizing updates for the stream, can also include additional insights for errors or endTime for transcription
-        /// </summary>
+        /**
+         * <summary>
+         *  finalizing updates for the stream, can also include additional insights for errors or endTime for transcription
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public pbc::MapField<string, string> Attributes {
@@ -38932,9 +39094,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// A remote participant published a data track.
-  /// </summary>
+  /**
+   * <summary>
+   *  A remote participant published a data track.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DataTrackPublished : pb::IMessage<DataTrackPublished>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -39142,9 +39306,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// A remote participant unpublished a data track.
-  /// </summary>
+  /**
+   * <summary>
+   *  A remote participant unpublished a data track.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DataTrackUnpublished : pb::IMessage<DataTrackUnpublished>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -39195,9 +39361,11 @@ namespace LiveKit.Proto {
     private readonly static string SidDefaultValue = "";
 
     private string sid_;
-    /// <summary>
-    /// SID of the track that was unpublished.
-    /// </summary>
+    /**
+     * <summary>
+     *  SID of the track that was unpublished.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Sid {

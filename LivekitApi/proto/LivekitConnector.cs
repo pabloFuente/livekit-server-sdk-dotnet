@@ -136,9 +136,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "whatsapp_call_id" field.</summary>
     public const int WhatsappCallIdFieldNumber = 1;
-    /// <summary>
-    /// DialWhatsAppCallResponse.whatsapp_call_id, or the ID passed to AcceptWhatsAppCall.
-    /// </summary>
+    /**
+     * <summary>
+     *  DialWhatsAppCallResponse.whatsapp_call_id, or the ID passed to AcceptWhatsAppCall.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string WhatsappCallId {
@@ -165,9 +167,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "twilio_call_id" field.</summary>
     public const int TwilioCallIdFieldNumber = 2;
-    /// <summary>
-    /// ConnectTwilioCallResponse.call_id, not Twilio's CallSid.
-    /// </summary>
+    /**
+     * <summary>
+     *  ConnectTwilioCallResponse.call_id, not Twilio's CallSid.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string TwilioCallId {
@@ -439,9 +443,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "whatsapp_call_id" field.</summary>
     public const int WhatsappCallIdFieldNumber = 1;
-    /// <summary>
-    /// DialWhatsAppCallResponse.whatsapp_call_id, or the ID passed to AcceptWhatsAppCall.
-    /// </summary>
+    /**
+     * <summary>
+     *  DialWhatsAppCallResponse.whatsapp_call_id, or the ID passed to AcceptWhatsAppCall.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string WhatsappCallId {
@@ -468,9 +474,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "twilio_call_id" field.</summary>
     public const int TwilioCallIdFieldNumber = 2;
-    /// <summary>
-    /// ConnectTwilioCallResponse.call_id, not Twilio's CallSid.
-    /// </summary>
+    /**
+     * <summary>
+     *  ConnectTwilioCallResponse.call_id, not Twilio's CallSid.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string TwilioCallId {
@@ -777,9 +785,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "whatsapp_call_id" field.</summary>
     public const int WhatsappCallIdFieldNumber = 1;
-    /// <summary>
-    /// DialWhatsAppCallResponse.whatsapp_call_id, or the ID passed to AcceptWhatsAppCall.
-    /// </summary>
+    /**
+     * <summary>
+     *  DialWhatsAppCallResponse.whatsapp_call_id, or the ID passed to AcceptWhatsAppCall.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string WhatsappCallId {
@@ -806,9 +816,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "twilio_call_id" field.</summary>
     public const int TwilioCallIdFieldNumber = 2;
-    /// <summary>
-    /// ConnectTwilioCallResponse.call_id, not Twilio's CallSid.
-    /// </summary>
+    /**
+     * <summary>
+     *  ConnectTwilioCallResponse.call_id, not Twilio's CallSid.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string TwilioCallId {

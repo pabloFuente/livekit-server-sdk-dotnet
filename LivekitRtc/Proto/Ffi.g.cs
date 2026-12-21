@@ -447,10 +447,12 @@ namespace LiveKit.Proto {
   #endregion
 
   #region Messages
-  /// <summary>
-  /// This is the input of livekit_ffi_request function
-  /// We always expect a response (FFIResponse, even if it's empty)
-  /// </summary>
+  /**
+   * <summary>
+   *  This is the input of livekit_ffi_request function
+   *  We always expect a response (FFIResponse, even if it's empty)
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class FfiRequest : pb::IMessage<FfiRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -794,9 +796,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "connect" field.</summary>
     public const int ConnectFieldNumber = 3;
-    /// <summary>
-    /// Room
-    /// </summary>
+    /**
+     * <summary>
+     *  Room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.ConnectRequest Connect {
@@ -941,9 +945,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "create_video_track" field.</summary>
     public const int CreateVideoTrackFieldNumber = 15;
-    /// <summary>
-    /// Track
-    /// </summary>
+    /**
+     * <summary>
+     *  Track
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.CreateVideoTrackRequest CreateVideoTrack {
@@ -1016,9 +1022,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "new_video_stream" field.</summary>
     public const int NewVideoStreamFieldNumber = 20;
-    /// <summary>
-    /// Video
-    /// </summary>
+    /**
+     * <summary>
+     *  Video
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.NewVideoStreamRequest NewVideoStream {
@@ -1079,9 +1087,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "new_audio_stream" field.</summary>
     public const int NewAudioStreamFieldNumber = 25;
-    /// <summary>
-    /// Audio
-    /// </summary>
+    /**
+     * <summary>
+     *  Audio
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.NewAudioStreamRequest NewAudioStream {
@@ -1238,9 +1248,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "perform_rpc" field.</summary>
     public const int PerformRpcFieldNumber = 38;
-    /// <summary>
-    /// RPC
-    /// </summary>
+    /**
+     * <summary>
+     *  RPC
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.PerformRpcRequest PerformRpc {
@@ -1289,9 +1301,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "enable_remote_track_publication" field.</summary>
     public const int EnableRemoteTrackPublicationFieldNumber = 42;
-    /// <summary>
-    /// Track Publication
-    /// </summary>
+    /**
+     * <summary>
+     *  Track Publication
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.EnableRemoteTrackPublicationRequest EnableRemoteTrackPublication {
@@ -1316,9 +1330,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "send_stream_header" field.</summary>
     public const int SendStreamHeaderFieldNumber = 44;
-    /// <summary>
-    /// Data Streams (low level)
-    /// </summary>
+    /**
+     * <summary>
+     *  Data Streams (low level)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.SendStreamHeaderRequest SendStreamHeader {
@@ -1355,9 +1371,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "set_data_channel_buffered_amount_low_threshold" field.</summary>
     public const int SetDataChannelBufferedAmountLowThresholdFieldNumber = 47;
-    /// <summary>
-    /// Data Channel
-    /// </summary>
+    /**
+     * <summary>
+     *  Data Channel
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.SetDataChannelBufferedAmountLowThresholdRequest SetDataChannelBufferedAmountLowThreshold {
@@ -1370,9 +1388,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "load_audio_filter_plugin" field.</summary>
     public const int LoadAudioFilterPluginFieldNumber = 49;
-    /// <summary>
-    /// Audio Filter Plugin
-    /// </summary>
+    /**
+     * <summary>
+     *  Audio Filter Plugin
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.LoadAudioFilterPluginRequest LoadAudioFilterPlugin {
@@ -1433,9 +1453,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "byte_read_incremental" field.</summary>
     public const int ByteReadIncrementalFieldNumber = 54;
-    /// <summary>
-    /// Data Streams (high level)
-    /// </summary>
+    /**
+     * <summary>
+     *  Data Streams (high level)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.ByteStreamReaderReadIncrementalRequest ByteReadIncremental {
@@ -1616,9 +1638,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "publish_data_track" field.</summary>
     public const int PublishDataTrackFieldNumber = 69;
-    /// <summary>
-    /// Data Track (local)
-    /// </summary>
+    /**
+     * <summary>
+     *  Data Track (local)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.PublishDataTrackRequest PublishDataTrack {
@@ -1679,9 +1703,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "subscribe_data_track" field.</summary>
     public const int SubscribeDataTrackFieldNumber = 73;
-    /// <summary>
-    /// Data Track (remote)
-    /// </summary>
+    /**
+     * <summary>
+     *  Data Track (remote)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.SubscribeDataTrackRequest SubscribeDataTrack {
@@ -1730,9 +1756,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "define_schema" field.</summary>
     public const int DefineSchemaFieldNumber = 85;
-    /// <summary>
-    /// Data Track (schemas)
-    /// </summary>
+    /**
+     * <summary>
+     *  Data Track (schemas)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.DefineSchemaRequest DefineSchema {
@@ -1757,9 +1785,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "capture_encoded_video_frame" field.</summary>
     public const int CaptureEncodedVideoFrameFieldNumber = 87;
-    /// <summary>
-    /// Pre-encoded video
-    /// </summary>
+    /**
+     * <summary>
+     *  Pre-encoded video
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.CaptureEncodedVideoFrameRequest CaptureEncodedVideoFrame {
@@ -1784,9 +1814,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "simulate_scenario" field.</summary>
     public const int SimulateScenarioFieldNumber = 76;
-    /// <summary>
-    /// Reconnection / chaos testing
-    /// </summary>
+    /**
+     * <summary>
+     *  Reconnection / chaos testing
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.SimulateScenarioRequest SimulateScenario {
@@ -1799,9 +1831,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "new_platform_audio" field.</summary>
     public const int NewPlatformAudioFieldNumber = 77;
-    /// <summary>
-    /// Platform Audio (ADM)
-    /// </summary>
+    /**
+     * <summary>
+     *  Platform Audio (ADM)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.NewPlatformAudioRequest NewPlatformAudio {
@@ -1874,9 +1908,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "ready_for_room_event" field.</summary>
     public const int ReadyForRoomEventFieldNumber = 83;
-    /// <summary>
-    /// Room event ready signal
-    /// </summary>
+    /**
+     * <summary>
+     *  Room event ready signal
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.ReadyForRoomEventRequest ReadyForRoomEvent {
@@ -1889,9 +1925,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "new_capture_source" field.</summary>
     public const int NewCaptureSourceFieldNumber = 91;
-    /// <summary>
-    /// Capture sources (livekit-capture; requires the `capture` feature)
-    /// </summary>
+    /**
+     * <summary>
+     *  Capture sources (livekit-capture; requires the `capture` feature)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.NewCaptureSourceRequest NewCaptureSource {
@@ -5675,9 +5713,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// This is the output of livekit_ffi_request function.
-  /// </summary>
+  /**
+   * <summary>
+   *  This is the output of livekit_ffi_request function.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class FfiResponse : pb::IMessage<FfiResponse>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -6018,9 +6058,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "connect" field.</summary>
     public const int ConnectFieldNumber = 3;
-    /// <summary>
-    /// Room
-    /// </summary>
+    /**
+     * <summary>
+     *  Room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.ConnectResponse Connect {
@@ -6165,9 +6207,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "create_video_track" field.</summary>
     public const int CreateVideoTrackFieldNumber = 15;
-    /// <summary>
-    /// Track
-    /// </summary>
+    /**
+     * <summary>
+     *  Track
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.CreateVideoTrackResponse CreateVideoTrack {
@@ -6240,9 +6284,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "new_video_stream" field.</summary>
     public const int NewVideoStreamFieldNumber = 20;
-    /// <summary>
-    /// Video
-    /// </summary>
+    /**
+     * <summary>
+     *  Video
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.NewVideoStreamResponse NewVideoStream {
@@ -6303,9 +6349,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "new_audio_stream" field.</summary>
     public const int NewAudioStreamFieldNumber = 25;
-    /// <summary>
-    /// Audio
-    /// </summary>
+    /**
+     * <summary>
+     *  Audio
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.NewAudioStreamResponse NewAudioStream {
@@ -6450,9 +6498,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "perform_rpc" field.</summary>
     public const int PerformRpcFieldNumber = 37;
-    /// <summary>
-    /// RPC
-    /// </summary>
+    /**
+     * <summary>
+     *  RPC
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.PerformRpcResponse PerformRpc {
@@ -6501,9 +6551,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "enable_remote_track_publication" field.</summary>
     public const int EnableRemoteTrackPublicationFieldNumber = 41;
-    /// <summary>
-    /// Track Publication
-    /// </summary>
+    /**
+     * <summary>
+     *  Track Publication
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.EnableRemoteTrackPublicationResponse EnableRemoteTrackPublication {
@@ -6528,9 +6580,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "send_stream_header" field.</summary>
     public const int SendStreamHeaderFieldNumber = 43;
-    /// <summary>
-    /// Data Streams
-    /// </summary>
+    /**
+     * <summary>
+     *  Data Streams
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.SendStreamHeaderResponse SendStreamHeader {
@@ -6567,9 +6621,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "set_data_channel_buffered_amount_low_threshold" field.</summary>
     public const int SetDataChannelBufferedAmountLowThresholdFieldNumber = 46;
-    /// <summary>
-    /// Data Channel
-    /// </summary>
+    /**
+     * <summary>
+     *  Data Channel
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.SetDataChannelBufferedAmountLowThresholdResponse SetDataChannelBufferedAmountLowThreshold {
@@ -6582,9 +6638,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "load_audio_filter_plugin" field.</summary>
     public const int LoadAudioFilterPluginFieldNumber = 48;
-    /// <summary>
-    /// Audio Filter Plugin
-    /// </summary>
+    /**
+     * <summary>
+     *  Audio Filter Plugin
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.LoadAudioFilterPluginResponse LoadAudioFilterPlugin {
@@ -6645,9 +6703,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "byte_read_incremental" field.</summary>
     public const int ByteReadIncrementalFieldNumber = 53;
-    /// <summary>
-    /// Data Streams (high level)
-    /// </summary>
+    /**
+     * <summary>
+     *  Data Streams (high level)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.ByteStreamReaderReadIncrementalResponse ByteReadIncremental {
@@ -6828,9 +6888,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "publish_data_track" field.</summary>
     public const int PublishDataTrackFieldNumber = 68;
-    /// <summary>
-    /// Data Track (local)
-    /// </summary>
+    /**
+     * <summary>
+     *  Data Track (local)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.PublishDataTrackResponse PublishDataTrack {
@@ -6891,9 +6953,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "subscribe_data_track" field.</summary>
     public const int SubscribeDataTrackFieldNumber = 72;
-    /// <summary>
-    /// Data Track (remote)
-    /// </summary>
+    /**
+     * <summary>
+     *  Data Track (remote)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.SubscribeDataTrackResponse SubscribeDataTrack {
@@ -6942,9 +7006,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "define_schema" field.</summary>
     public const int DefineSchemaFieldNumber = 85;
-    /// <summary>
-    /// Data Track (schemas)
-    /// </summary>
+    /**
+     * <summary>
+     *  Data Track (schemas)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.DefineSchemaResponse DefineSchema {
@@ -6969,9 +7035,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "capture_encoded_video_frame" field.</summary>
     public const int CaptureEncodedVideoFrameFieldNumber = 87;
-    /// <summary>
-    /// Pre-encoded video
-    /// </summary>
+    /**
+     * <summary>
+     *  Pre-encoded video
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.CaptureEncodedVideoFrameResponse CaptureEncodedVideoFrame {
@@ -6996,9 +7064,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "simulate_scenario" field.</summary>
     public const int SimulateScenarioFieldNumber = 75;
-    /// <summary>
-    /// Reconnection / chaos testing
-    /// </summary>
+    /**
+     * <summary>
+     *  Reconnection / chaos testing
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.SimulateScenarioResponse SimulateScenario {
@@ -7011,9 +7081,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "new_platform_audio" field.</summary>
     public const int NewPlatformAudioFieldNumber = 76;
-    /// <summary>
-    /// Platform Audio (ADM)
-    /// </summary>
+    /**
+     * <summary>
+     *  Platform Audio (ADM)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.NewPlatformAudioResponse NewPlatformAudio {
@@ -7086,9 +7158,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "ready_for_room_event" field.</summary>
     public const int ReadyForRoomEventFieldNumber = 82;
-    /// <summary>
-    /// Room event ready signal
-    /// </summary>
+    /**
+     * <summary>
+     *  Room event ready signal
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.ReadyForRoomEventResponse ReadyForRoomEvent {
@@ -7101,9 +7175,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "new_capture_source" field.</summary>
     public const int NewCaptureSourceFieldNumber = 91;
-    /// <summary>
-    /// Capture sources (livekit-capture; requires the `capture` feature)
-    /// </summary>
+    /**
+     * <summary>
+     *  Capture sources (livekit-capture; requires the `capture` feature)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.NewCaptureSourceResponse NewCaptureSource {
@@ -10849,11 +10925,13 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// To minimize complexity, participant events are not included in the protocol.
-  /// It is easily deducible from the room events and it turned out that is is easier to implement
-  /// on the ffi client side.
-  /// </summary>
+  /**
+   * <summary>
+   *  To minimize complexity, participant events are not included in the protocol.
+   *  It is easily deducible from the room events and it turned out that is is easier to implement
+   *  on the ffi client side.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class FfiEvent : pb::IMessage<FfiEvent>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -11323,9 +11401,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "send_stream_header" field.</summary>
     public const int SendStreamHeaderFieldNumber = 25;
-    /// <summary>
-    /// Data Streams (low level)
-    /// </summary>
+    /**
+     * <summary>
+     *  Data Streams (low level)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.SendStreamHeaderCallback SendStreamHeader {
@@ -11362,9 +11442,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "byte_stream_reader_event" field.</summary>
     public const int ByteStreamReaderEventFieldNumber = 28;
-    /// <summary>
-    /// Data Streams (high level)
-    /// </summary>
+    /**
+     * <summary>
+     *  Data Streams (high level)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.ByteStreamReaderEvent ByteStreamReaderEvent {
@@ -11533,9 +11615,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "publish_data_track" field.</summary>
     public const int PublishDataTrackFieldNumber = 42;
-    /// <summary>
-    /// Data Track (local)
-    /// </summary>
+    /**
+     * <summary>
+     *  Data Track (local)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.PublishDataTrackCallback PublishDataTrack {
@@ -11548,9 +11632,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "data_track_stream_event" field.</summary>
     public const int DataTrackStreamEventFieldNumber = 43;
-    /// <summary>
-    /// Data Track (remote)
-    /// </summary>
+    /**
+     * <summary>
+     *  Data Track (remote)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.DataTrackStreamEvent DataTrackStreamEvent {
@@ -11575,9 +11661,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "define_schema" field.</summary>
     public const int DefineSchemaFieldNumber = 45;
-    /// <summary>
-    /// Data Track (schemas)
-    /// </summary>
+    /**
+     * <summary>
+     *  Data Track (schemas)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.DefineSchemaCallback DefineSchema {
@@ -11602,9 +11690,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "new_capture_source" field.</summary>
     public const int NewCaptureSourceFieldNumber = 47;
-    /// <summary>
-    /// Capture sources (livekit-capture; requires the `capture` feature)
-    /// </summary>
+    /**
+     * <summary>
+     *  Capture sources (livekit-capture; requires the `capture` feature)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.NewCaptureSourceCallback NewCaptureSource {
@@ -13604,11 +13694,13 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Stop all rooms synchronously (Do we need async here?).
-  /// e.g: This is used for the Unity Editor after each assemblies reload.
-  /// TODO(theomonnom): Implement a debug mode where we can find all leaked handles?
-  /// </summary>
+  /**
+   * <summary>
+   *  Stop all rooms synchronously (Do we need async here?).
+   *  e.g: This is used for the Unity Editor after each assemblies reload.
+   *  TODO(theomonnom): Implement a debug mode where we can find all leaked handles?
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DisposeRequest : pb::IMessage<DisposeRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -13876,9 +13968,11 @@ namespace LiveKit.Proto {
     private readonly static ulong AsyncIdDefaultValue = 0UL;
 
     private ulong asyncId_;
-    /// <summary>
-    /// None if sync
-    /// </summary>
+    /**
+     * <summary>
+     *  None if sync
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AsyncId {
@@ -14341,9 +14435,11 @@ namespace LiveKit.Proto {
     private readonly static string TargetDefaultValue = "";
 
     private string target_;
-    /// <summary>
-    /// e.g "livekit", "libwebrtc", "tokio-tungstenite", etc...
-    /// </summary>
+    /**
+     * <summary>
+     *  e.g "livekit", "libwebrtc", "tokio-tungstenite", etc...
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Target {

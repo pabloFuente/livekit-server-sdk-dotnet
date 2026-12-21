@@ -140,63 +140,89 @@ namespace Livekit.Server.Sdk.Dotnet {
   public enum IngressInput {
     [pbr::OriginalName("RTMP_INPUT")] RtmpInput = 0,
     [pbr::OriginalName("WHIP_INPUT")] WhipInput = 1,
-    /// <summary>
-    /// Pull from the provided URL. Only HTTP url are supported, serving either a single media file or a HLS stream
-    /// </summary>
+    /**
+     * <summary>
+     *  Pull from the provided URL. Only HTTP url are supported, serving either a single media file or a HLS stream
+     * </summary>
+     */
     [pbr::OriginalName("URL_INPUT")] UrlInput = 2,
   }
 
   public enum IngressAudioEncodingPreset {
-    /// <summary>
-    /// OPUS, 2 channels, 96kbps
-    /// </summary>
+    /**
+     * <summary>
+     *  OPUS, 2 channels, 96kbps
+     * </summary>
+     */
     [pbr::OriginalName("OPUS_STEREO_96KBPS")] OpusStereo96Kbps = 0,
-    /// <summary>
-    /// OPUS, 1 channel, 64kbps
-    /// </summary>
+    /**
+     * <summary>
+     *  OPUS, 1 channel, 64kbps
+     * </summary>
+     */
     [pbr::OriginalName("OPUS_MONO_64KBS")] OpusMono64Kbs = 1,
   }
 
   public enum IngressVideoEncodingPreset {
-    /// <summary>
-    /// 1280x720,  30fps, 1900kbps main layer, 3 layers total
-    /// </summary>
+    /**
+     * <summary>
+     *  1280x720,  30fps, 1900kbps main layer, 3 layers total
+     * </summary>
+     */
     [pbr::OriginalName("H264_720P_30FPS_3_LAYERS")] H264720P30Fps3Layers = 0,
-    /// <summary>
-    /// 1980x1080, 30fps, 3500kbps main layer, 3 layers total
-    /// </summary>
+    /**
+     * <summary>
+     *  1980x1080, 30fps, 3500kbps main layer, 3 layers total
+     * </summary>
+     */
     [pbr::OriginalName("H264_1080P_30FPS_3_LAYERS")] H2641080P30Fps3Layers = 1,
-    /// <summary>
-    ///  960x540,  25fps, 1000kbps  main layer, 2 layers total
-    /// </summary>
+    /**
+     * <summary>
+     *   960x540,  25fps, 1000kbps  main layer, 2 layers total
+     * </summary>
+     */
     [pbr::OriginalName("H264_540P_25FPS_2_LAYERS")] H264540P25Fps2Layers = 2,
-    /// <summary>
-    /// 1280x720,  30fps, 1900kbps, no simulcast
-    /// </summary>
+    /**
+     * <summary>
+     *  1280x720,  30fps, 1900kbps, no simulcast
+     * </summary>
+     */
     [pbr::OriginalName("H264_720P_30FPS_1_LAYER")] H264720P30Fps1Layer = 3,
-    /// <summary>
-    /// 1980x1080, 30fps, 3500kbps, no simulcast
-    /// </summary>
+    /**
+     * <summary>
+     *  1980x1080, 30fps, 3500kbps, no simulcast
+     * </summary>
+     */
     [pbr::OriginalName("H264_1080P_30FPS_1_LAYER")] H2641080P30Fps1Layer = 4,
-    /// <summary>
-    /// 1280x720,  30fps, 2500kbps main layer, 3 layers total, higher bitrate for high motion, harder to encode content
-    /// </summary>
+    /**
+     * <summary>
+     *  1280x720,  30fps, 2500kbps main layer, 3 layers total, higher bitrate for high motion, harder to encode content
+     * </summary>
+     */
     [pbr::OriginalName("H264_720P_30FPS_3_LAYERS_HIGH_MOTION")] H264720P30Fps3LayersHighMotion = 5,
-    /// <summary>
-    /// 1980x1080, 30fps, 4500kbps main layer, 3 layers total, higher bitrate for high motion, harder to encode content
-    /// </summary>
+    /**
+     * <summary>
+     *  1980x1080, 30fps, 4500kbps main layer, 3 layers total, higher bitrate for high motion, harder to encode content
+     * </summary>
+     */
     [pbr::OriginalName("H264_1080P_30FPS_3_LAYERS_HIGH_MOTION")] H2641080P30Fps3LayersHighMotion = 6,
-    /// <summary>
-    ///  960x540,  25fps, 1300kbps  main layer, 2 layers total, higher bitrate for high motion, harder to encode content
-    /// </summary>
+    /**
+     * <summary>
+     *   960x540,  25fps, 1300kbps  main layer, 2 layers total, higher bitrate for high motion, harder to encode content
+     * </summary>
+     */
     [pbr::OriginalName("H264_540P_25FPS_2_LAYERS_HIGH_MOTION")] H264540P25Fps2LayersHighMotion = 7,
-    /// <summary>
-    /// 1280x720,  30fps, 2500kbps, no simulcast, higher bitrate for high motion, harder to encode content
-    /// </summary>
+    /**
+     * <summary>
+     *  1280x720,  30fps, 2500kbps, no simulcast, higher bitrate for high motion, harder to encode content
+     * </summary>
+     */
     [pbr::OriginalName("H264_720P_30FPS_1_LAYER_HIGH_MOTION")] H264720P30Fps1LayerHighMotion = 8,
-    /// <summary>
-    /// 1980x1080, 30fps, 4500kbps, no simulcast, higher bitrate for high motion, harder to encode content
-    /// </summary>
+    /**
+     * <summary>
+     *  1980x1080, 30fps, 4500kbps, no simulcast, higher bitrate for high motion, harder to encode content
+     * </summary>
+     */
     [pbr::OriginalName("H264_1080P_30FPS_1_LAYER_HIGH_MOTION")] H2641080P30Fps1LayerHighMotion = 9,
   }
 
@@ -276,9 +302,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "url" field.</summary>
     public const int UrlFieldNumber = 9;
     private string url_ = "";
-    /// <summary>
-    /// Where to pull media from, only for URL input type
-    /// </summary>
+    /**
+     * <summary>
+     *  Where to pull media from, only for URL input type
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Url {
@@ -291,9 +319,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "name" field.</summary>
     public const int NameFieldNumber = 2;
     private string name_ = "";
-    /// <summary>
-    /// User provided identifier for the ingress
-    /// </summary>
+    /**
+     * <summary>
+     *  User provided identifier for the ingress
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Name {
@@ -306,9 +336,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_name" field.</summary>
     public const int RoomNameFieldNumber = 3;
     private string roomName_ = "";
-    /// <summary>
-    /// room to publish to
-    /// </summary>
+    /**
+     * <summary>
+     *  room to publish to
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string RoomName {
@@ -321,9 +353,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_identity" field.</summary>
     public const int ParticipantIdentityFieldNumber = 4;
     private string participantIdentity_ = "";
-    /// <summary>
-    /// publish as participant
-    /// </summary>
+    /**
+     * <summary>
+     *  publish as participant
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantIdentity {
@@ -336,9 +370,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_name" field.</summary>
     public const int ParticipantNameFieldNumber = 5;
     private string participantName_ = "";
-    /// <summary>
-    /// name of publishing participant (used for display only)
-    /// </summary>
+    /**
+     * <summary>
+     *  name of publishing participant (used for display only)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantName {
@@ -351,9 +387,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_metadata" field.</summary>
     public const int ParticipantMetadataFieldNumber = 10;
     private string participantMetadata_ = "";
-    /// <summary>
-    /// metadata associated with the publishing participant
-    /// </summary>
+    /**
+     * <summary>
+     *  metadata associated with the publishing participant
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantMetadata {
@@ -366,9 +404,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "bypass_transcoding" field.</summary>
     public const int BypassTranscodingFieldNumber = 8;
     private bool bypassTranscoding_;
-    /// <summary>
-    /// [depreacted ] whether to pass through the incoming media without transcoding, only compatible with some input types. Use `enable_transcoding` instead.
-    /// </summary>
+    /**
+     * <summary>
+     *  [depreacted ] whether to pass through the incoming media without transcoding, only compatible with some input types. Use `enable_transcoding` instead.
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -384,9 +424,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static bool EnableTranscodingDefaultValue = false;
 
     private bool enableTranscoding_;
-    /// <summary>
-    /// Whether to transcode the ingested media. Only WHIP supports disabling transcoding currently. WHIP will default to transcoding disabled. Replaces `bypass_transcoding. 
-    /// </summary>
+    /**
+     * <summary>
+     *  Whether to transcode the ingested media. Only WHIP supports disabling transcoding currently. WHIP will default to transcoding disabled. Replaces `bypass_transcoding. 
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool EnableTranscoding {
@@ -438,9 +480,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static bool EnabledDefaultValue = false;
 
     private bool enabled_;
-    /// <summary>
-    /// The default value is true and when set to false, the new connection attempts will be rejected
-    /// </summary>
+    /**
+     * <summary>
+     *  The default value is true and when set to false, the new connection attempts will be rejected
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Enabled {
@@ -1679,9 +1723,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "audio_codec" field.</summary>
     public const int AudioCodecFieldNumber = 1;
     private global::Livekit.Server.Sdk.Dotnet.AudioCodec audioCodec_ = global::Livekit.Server.Sdk.Dotnet.AudioCodec.DefaultAc;
-    /// <summary>
-    /// desired audio codec to publish to room
-    /// </summary>
+    /**
+     * <summary>
+     *  desired audio codec to publish to room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.AudioCodec AudioCodec {
@@ -1990,9 +2036,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "video_codec" field.</summary>
     public const int VideoCodecFieldNumber = 1;
     private global::Livekit.Server.Sdk.Dotnet.VideoCodec videoCodec_ = global::Livekit.Server.Sdk.Dotnet.VideoCodec.DefaultVc;
-    /// <summary>
-    /// desired codec to publish to room
-    /// </summary>
+    /**
+     * <summary>
+     *  desired codec to publish to room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.VideoCodec VideoCodec {
@@ -2019,9 +2067,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.VideoLayer> _repeated_layers_codec
         = pb::FieldCodec.ForMessage(26, global::Livekit.Server.Sdk.Dotnet.VideoLayer.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.VideoLayer> layers_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.VideoLayer>();
-    /// <summary>
-    /// simulcast layers to publish, when empty, should usually be set to layers at 1/2 and 1/4 of the dimensions
-    /// </summary>
+    /**
+     * <summary>
+     *  simulcast layers to publish, when empty, should usually be set to layers at 1/2 and 1/4 of the dimensions
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.VideoLayer> Layers {
@@ -2308,9 +2358,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "url" field.</summary>
     public const int UrlFieldNumber = 4;
     private string url_ = "";
-    /// <summary>
-    /// URL to point the encoder to for push (RTMP, WHIP), or location to pull media from for pull (URL)
-    /// </summary>
+    /**
+     * <summary>
+     *  URL to point the encoder to for push (RTMP, WHIP), or location to pull media from for pull (URL)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Url {
@@ -2323,11 +2375,13 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "input_type" field.</summary>
     public const int InputTypeFieldNumber = 5;
     private global::Livekit.Server.Sdk.Dotnet.IngressInput inputType_ = global::Livekit.Server.Sdk.Dotnet.IngressInput.RtmpInput;
-    /// <summary>
-    /// for RTMP input, it'll be a rtmp:// URL
-    /// for FILE input, it'll be a http:// URL
-    /// for SRT input, it'll be a srt:// URL
-    /// </summary>
+    /**
+     * <summary>
+     *  for RTMP input, it'll be a rtmp:// URL
+     *  for FILE input, it'll be a http:// URL
+     *  for SRT input, it'll be a srt:// URL
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.IngressInput InputType {
@@ -2464,9 +2518,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "state" field.</summary>
     public const int StateFieldNumber = 12;
     private global::Livekit.Server.Sdk.Dotnet.IngressState state_;
-    /// <summary>
-    /// Description of error/stream non compliance and debug info for publisher otherwise (received bitrate, resolution, bandwidth)
-    /// </summary>
+    /**
+     * <summary>
+     *  Description of error/stream non compliance and debug info for publisher otherwise (received bitrate, resolution, bandwidth)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.IngressState State {
@@ -2481,9 +2537,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static bool EnabledDefaultValue = false;
 
     private bool enabled_;
-    /// <summary>
-    /// The default value is true and when set to false, the new connection attempts will be rejected
-    /// </summary>
+    /**
+     * <summary>
+     *  The default value is true and when set to false, the new connection attempts will be rejected
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Enabled {
@@ -3103,9 +3161,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "error" field.</summary>
     public const int ErrorFieldNumber = 2;
     private string error_ = "";
-    /// <summary>
-    /// Error/non compliance description if any
-    /// </summary>
+    /**
+     * <summary>
+     *  Error/non compliance description if any
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Error {
@@ -3142,9 +3202,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_id" field.</summary>
     public const int RoomIdFieldNumber = 5;
     private string roomId_ = "";
-    /// <summary>
-    /// ID of the current/previous room published to
-    /// </summary>
+    /**
+     * <summary>
+     *  ID of the current/previous room published to
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string RoomId {
@@ -4464,9 +4526,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static bool EnabledDefaultValue = false;
 
     private bool enabled_;
-    /// <summary>
-    /// The default value is true and when set to false, the new connection attempts will be rejected
-    /// </summary>
+    /**
+     * <summary>
+     *  The default value is true and when set to false, the new connection attempts will be rejected
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Enabled {
@@ -4950,9 +5014,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_name" field.</summary>
     public const int RoomNameFieldNumber = 1;
     private string roomName_ = "";
-    /// <summary>
-    /// when blank, lists all ingress endpoints
-    /// </summary>
+    /**
+     * <summary>
+     *  when blank, lists all ingress endpoints
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string RoomName {
@@ -4965,9 +5031,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "ingress_id" field.</summary>
     public const int IngressIdFieldNumber = 2;
     private string ingressId_ = "";
-    /// <summary>
-    /// (optional, filter by ingress ID)
-    /// </summary>
+    /**
+     * <summary>
+     *  (optional, filter by ingress ID)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string IngressId {
@@ -5238,9 +5306,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.IngressInfo> _repeated_items_codec
         = pb::FieldCodec.ForMessage(10, global::Livekit.Server.Sdk.Dotnet.IngressInfo.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.IngressInfo> items_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.IngressInfo>();
-    /// <summary>
-    /// next field id: 3
-    /// </summary>
+    /**
+     * <summary>
+     *  next field id: 3
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.IngressInfo> Items {

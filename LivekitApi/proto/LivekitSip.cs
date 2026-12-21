@@ -608,55 +608,77 @@ namespace Livekit.Server.Sdk.Dotnet {
   }
 
   public enum SIPHeaderOptions {
-    /// <summary>
-    /// do not map any headers, except ones mapped explicitly
-    /// </summary>
+    /**
+     * <summary>
+     *  do not map any headers, except ones mapped explicitly
+     * </summary>
+     */
     [pbr::OriginalName("SIP_NO_HEADERS")] SipNoHeaders = 0,
-    /// <summary>
-    /// map all X-* headers to sip.h.x-* attributes
-    /// </summary>
+    /**
+     * <summary>
+     *  map all X-* headers to sip.h.x-* attributes
+     * </summary>
+     */
     [pbr::OriginalName("SIP_X_HEADERS")] SipXHeaders = 1,
-    /// <summary>
-    /// map all headers to sip.h.* attributes
-    /// </summary>
+    /**
+     * <summary>
+     *  map all headers to sip.h.* attributes
+     * </summary>
+     */
     [pbr::OriginalName("SIP_ALL_HEADERS")] SipAllHeaders = 2,
   }
 
   public enum SIPMediaEncryption {
-    /// <summary>
-    /// do not enable encryption
-    /// </summary>
+    /**
+     * <summary>
+     *  do not enable encryption
+     * </summary>
+     */
     [pbr::OriginalName("SIP_MEDIA_ENCRYPT_DISABLE")] SipMediaEncryptDisable = 0,
-    /// <summary>
-    /// use encryption if available
-    /// </summary>
+    /**
+     * <summary>
+     *  use encryption if available
+     * </summary>
+     */
     [pbr::OriginalName("SIP_MEDIA_ENCRYPT_ALLOW")] SipMediaEncryptAllow = 1,
-    /// <summary>
-    /// require encryption
-    /// </summary>
+    /**
+     * <summary>
+     *  require encryption
+     * </summary>
+     */
     [pbr::OriginalName("SIP_MEDIA_ENCRYPT_REQUIRE")] SipMediaEncryptRequire = 2,
   }
 
-  /// <summary>
-  /// Dial tone (ringback) played while a call is being placed or transferred.
-  /// Receivers treat unknown values as SIP_DIALTONE_ETSI.
-  /// </summary>
+  /**
+   * <summary>
+   *  Dial tone (ringback) played while a call is being placed or transferred.
+   *  Receivers treat unknown values as SIP_DIALTONE_ETSI.
+   * </summary>
+   */
   public enum SIPDialtone {
-    /// <summary>
-    /// no tone
-    /// </summary>
+    /**
+     * <summary>
+     *  no tone
+     * </summary>
+     */
     [pbr::OriginalName("SIP_DIALTONE_DISABLED")] Disabled = 0,
-    /// <summary>
-    /// 425 Hz, 1s on / 4s off; the tone play_dialtone used
-    /// </summary>
+    /**
+     * <summary>
+     *  425 Hz, 1s on / 4s off; the tone play_dialtone used
+     * </summary>
+     */
     [pbr::OriginalName("SIP_DIALTONE_ETSI")] Etsi = 1,
-    /// <summary>
-    /// pick by the country of the called number, ETSI if unknown
-    /// </summary>
+    /**
+     * <summary>
+     *  pick by the country of the called number, ETSI if unknown
+     * </summary>
+     */
     [pbr::OriginalName("SIP_DIALTONE_AUTO")] Auto = 2,
-    /// <summary>
-    /// North America (NANP)
-    /// </summary>
+    /**
+     * <summary>
+     *  North America (NANP)
+     * </summary>
+     */
     [pbr::OriginalName("SIP_DIALTONE_US")] Us = 3,
     [pbr::OriginalName("SIP_DIALTONE_UK")] Uk = 4,
     [pbr::OriginalName("SIP_DIALTONE_JP")] Jp = 5,
@@ -665,36 +687,50 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   public enum ProviderType {
     [pbr::OriginalName("PROVIDER_TYPE_UNKNOWN")] Unknown = 0,
-    /// <summary>
-    /// Internally implemented
-    /// </summary>
+    /**
+     * <summary>
+     *  Internally implemented
+     * </summary>
+     */
     [pbr::OriginalName("PROVIDER_TYPE_INTERNAL")] Internal = 1,
-    /// <summary>
-    /// Vendor provided
-    /// </summary>
+    /**
+     * <summary>
+     *  Vendor provided
+     * </summary>
+     */
     [pbr::OriginalName("PROVIDER_TYPE_EXTERNAL")] External = 2,
   }
 
   public enum SIPCallStatus {
-    /// <summary>
-    /// Incoming call is being handled by the SIP service. The SIP participant hasn't joined a LiveKit room yet
-    /// </summary>
+    /**
+     * <summary>
+     *  Incoming call is being handled by the SIP service. The SIP participant hasn't joined a LiveKit room yet
+     * </summary>
+     */
     [pbr::OriginalName("SCS_CALL_INCOMING")] ScsCallIncoming = 0,
-    /// <summary>
-    /// SIP participant for outgoing call has been created. The SIP outgoing call is being established
-    /// </summary>
+    /**
+     * <summary>
+     *  SIP participant for outgoing call has been created. The SIP outgoing call is being established
+     * </summary>
+     */
     [pbr::OriginalName("SCS_PARTICIPANT_JOINED")] ScsParticipantJoined = 1,
-    /// <summary>
-    /// Call is ongoing. SIP participant is active in the LiveKit room
-    /// </summary>
+    /**
+     * <summary>
+     *  Call is ongoing. SIP participant is active in the LiveKit room
+     * </summary>
+     */
     [pbr::OriginalName("SCS_ACTIVE")] ScsActive = 2,
-    /// <summary>
-    /// Call has ended
-    /// </summary>
+    /**
+     * <summary>
+     *  Call has ended
+     * </summary>
+     */
     [pbr::OriginalName("SCS_DISCONNECTED")] ScsDisconnected = 3,
-    /// <summary>
-    /// Call has ended or never succeeded because of an error
-    /// </summary>
+    /**
+     * <summary>
+     *  Call has ended or never succeeded because of an error
+     * </summary>
+     */
     [pbr::OriginalName("SCS_ERROR")] ScsError = 4,
   }
 
@@ -705,33 +741,47 @@ namespace Livekit.Server.Sdk.Dotnet {
   }
 
   public enum SIPTransferReason {
-    /// <summary>
-    /// No reason reported
-    /// </summary>
+    /**
+     * <summary>
+     *  No reason reported
+     * </summary>
+     */
     [pbr::OriginalName("STR_UNSPECIFIED")] StrUnspecified = 0,
-    /// <summary>
-    /// The transferee answered and the transfer completed
-    /// </summary>
+    /**
+     * <summary>
+     *  The transferee answered and the transfer completed
+     * </summary>
+     */
     [pbr::OriginalName("STR_COMPLETED")] StrCompleted = 1,
-    /// <summary>
-    /// The call ended before the transfer completed: remote BYE, room deleted or local hangup
-    /// </summary>
+    /**
+     * <summary>
+     *  The call ended before the transfer completed: remote BYE, room deleted or local hangup
+     * </summary>
+     */
     [pbr::OriginalName("STR_CALL_ENDED")] StrCallEnded = 2,
-    /// <summary>
-    /// The transferee, or its provider, rejected the transfer
-    /// </summary>
+    /**
+     * <summary>
+     *  The transferee, or its provider, rejected the transfer
+     * </summary>
+     */
     [pbr::OriginalName("STR_REJECTED")] StrRejected = 3,
-    /// <summary>
-    /// The transferee did not answer in time
-    /// </summary>
+    /**
+     * <summary>
+     *  The transferee did not answer in time
+     * </summary>
+     */
     [pbr::OriginalName("STR_RINGING_TIMEOUT")] StrRingingTimeout = 4,
-    /// <summary>
-    /// The provider stopped reporting the transfer status without a final response
-    /// </summary>
+    /**
+     * <summary>
+     *  The provider stopped reporting the transfer status without a final response
+     * </summary>
+     */
     [pbr::OriginalName("STR_SUBSCRIPTION_TERMINATED")] StrSubscriptionTerminated = 5,
-    /// <summary>
-    /// Canceled through the API
-    /// </summary>
+    /**
+     * <summary>
+     *  Canceled through the API
+     * </summary>
+     */
     [pbr::OriginalName("STR_CANCELED")] StrCanceled = 6,
   }
 
@@ -749,9 +799,11 @@ namespace Livekit.Server.Sdk.Dotnet {
   #endregion
 
   #region Messages
-  /// <summary>
-  /// SIPStatus is returned as an error detail in CreateSIPParticipant.
-  /// </summary>
+  /**
+   * <summary>
+   *  SIPStatus is returned as an error detail in CreateSIPParticipant.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SIPStatus : pb::IMessage<SIPStatus>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1048,10 +1100,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_inboundAddresses_codec
         = pb::FieldCodec.ForString(10);
     private readonly pbc::RepeatedField<string> inboundAddresses_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// CIDR or IPs that traffic is accepted from
-    /// An empty list means all inbound traffic is accepted.
-    /// </summary>
+    /**
+     * <summary>
+     *  CIDR or IPs that traffic is accepted from
+     *  An empty list means all inbound traffic is accepted.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> InboundAddresses {
@@ -1061,9 +1115,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "outbound_address" field.</summary>
     public const int OutboundAddressFieldNumber = 2;
     private string outboundAddress_ = "";
-    /// <summary>
-    /// IP that SIP INVITE is sent too
-    /// </summary>
+    /**
+     * <summary>
+     *  IP that SIP INVITE is sent too
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string OutboundAddress {
@@ -1076,9 +1132,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "outbound_number" field.</summary>
     public const int OutboundNumberFieldNumber = 3;
     private string outboundNumber_ = "";
-    /// <summary>
-    /// Number used to make outbound calls
-    /// </summary>
+    /**
+     * <summary>
+     *  Number used to make outbound calls
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string OutboundNumber {
@@ -1105,11 +1163,13 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_inboundNumbers_codec
         = pb::FieldCodec.ForString(74);
     private readonly pbc::RepeatedField<string> inboundNumbers_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Accepted `To` values. This Trunk will only accept a call made to
-    /// these numbers. This allows you to have distinct Trunks for different phone
-    /// numbers at the same provider.
-    /// </summary>
+    /**
+     * <summary>
+     *  Accepted `To` values. This Trunk will only accept a call made to
+     *  these numbers. This allows you to have distinct Trunks for different phone
+     *  numbers at the same provider.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> InboundNumbers {
@@ -1119,10 +1179,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "inbound_username" field.</summary>
     public const int InboundUsernameFieldNumber = 5;
     private string inboundUsername_ = "";
-    /// <summary>
-    /// Username and password used to authenticate inbound and outbound SIP invites
-    /// May be empty to have no Authentication
-    /// </summary>
+    /**
+     * <summary>
+     *  Username and password used to authenticate inbound and outbound SIP invites
+     *  May be empty to have no Authentication
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string InboundUsername {
@@ -1171,9 +1233,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "name" field.</summary>
     public const int NameFieldNumber = 10;
     private string name_ = "";
-    /// <summary>
-    /// Optional human-readable name for the Trunk.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional human-readable name for the Trunk.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Name {
@@ -1186,9 +1250,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "metadata" field.</summary>
     public const int MetadataFieldNumber = 11;
     private string metadata_ = "";
-    /// <summary>
-    /// Optional user-defined metadata for the Trunk.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional user-defined metadata for the Trunk.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Metadata {
@@ -1838,9 +1904,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "only_listed_codecs" field.</summary>
     public const int OnlyListedCodecsFieldNumber = 1;
     private bool onlyListedCodecs_;
-    /// <summary>
-    /// if set, ignore the default codecs and use the list below.
-    /// </summary>
+    /**
+     * <summary>
+     *  if set, ignore the default codecs and use the list below.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool OnlyListedCodecs {
@@ -1855,9 +1923,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.SIPCodec> _repeated_codecs_codec
         = pb::FieldCodec.ForMessage(18, global::Livekit.Server.Sdk.Dotnet.SIPCodec.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.SIPCodec> codecs_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.SIPCodec>();
-    /// <summary>
-    /// List of allowed codecs. If only_listed_codecs is not set, this list is added to default codecs.
-    /// </summary>
+    /**
+     * <summary>
+     *  List of allowed codecs. If only_listed_codecs is not set, this list is added to default codecs.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.SIPCodec> Codecs {
@@ -1894,9 +1964,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "media_timeout" field.</summary>
     public const int MediaTimeoutFieldNumber = 4;
     private global::Google.Protobuf.WellKnownTypes.Duration mediaTimeout_;
-    /// <summary>
-    /// Use specific media timeout. If zero or not specified, will use default timeout.
-    /// </summary>
+    /**
+     * <summary>
+     *  Use specific media timeout. If zero or not specified, will use default timeout.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Google.Protobuf.WellKnownTypes.Duration MediaTimeout {
@@ -1909,10 +1981,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "drop_audio_during_dtmf" field.</summary>
     public const int DropAudioDuringDtmfFieldNumber = 5;
     private bool dropAudioDuringDtmf_;
-    /// <summary>
-    /// Stop sending audio RTP while outbound DTMF digits are sent.
-    /// Always on when the telephone-event clock rate differs from the audio codec's.
-    /// </summary>
+    /**
+     * <summary>
+     *  Stop sending audio RTP while outbound DTMF digits are sent.
+     *  Always on when the telephone-event clock rate differs from the audio codec's.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool DropAudioDuringDtmf {
@@ -2555,10 +2629,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_inboundAddresses_codec
         = pb::FieldCodec.ForString(18);
     private readonly pbc::RepeatedField<string> inboundAddresses_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// CIDR or IPs that traffic is accepted from
-    /// An empty list means all inbound traffic is accepted.
-    /// </summary>
+    /**
+     * <summary>
+     *  CIDR or IPs that traffic is accepted from
+     *  An empty list means all inbound traffic is accepted.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> InboundAddresses {
@@ -2568,9 +2644,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "outbound_address" field.</summary>
     public const int OutboundAddressFieldNumber = 3;
     private string outboundAddress_ = "";
-    /// <summary>
-    /// IP that SIP INVITE is sent too
-    /// </summary>
+    /**
+     * <summary>
+     *  IP that SIP INVITE is sent too
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string OutboundAddress {
@@ -2583,9 +2661,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "outbound_number" field.</summary>
     public const int OutboundNumberFieldNumber = 4;
     private string outboundNumber_ = "";
-    /// <summary>
-    /// Number used to make outbound calls
-    /// </summary>
+    /**
+     * <summary>
+     *  Number used to make outbound calls
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string OutboundNumber {
@@ -2598,9 +2678,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "transport" field.</summary>
     public const int TransportFieldNumber = 13;
     private global::Livekit.Server.Sdk.Dotnet.SIPTransport transport_ = global::Livekit.Server.Sdk.Dotnet.SIPTransport.Auto;
-    /// <summary>
-    /// Transport used for inbound and outbound calls.
-    /// </summary>
+    /**
+     * <summary>
+     *  Transport used for inbound and outbound calls.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPTransport Transport {
@@ -2627,11 +2709,13 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_inboundNumbers_codec
         = pb::FieldCodec.ForString(82);
     private readonly pbc::RepeatedField<string> inboundNumbers_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Accepted `To` values. This Trunk will only accept a call made to
-    /// these numbers. This allows you to have distinct Trunks for different phone
-    /// numbers at the same provider.
-    /// </summary>
+    /**
+     * <summary>
+     *  Accepted `To` values. This Trunk will only accept a call made to
+     *  these numbers. This allows you to have distinct Trunks for different phone
+     *  numbers at the same provider.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> InboundNumbers {
@@ -2641,10 +2725,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "inbound_username" field.</summary>
     public const int InboundUsernameFieldNumber = 6;
     private string inboundUsername_ = "";
-    /// <summary>
-    /// Username and password used to authenticate inbound and outbound SIP invites
-    /// May be empty to have no Authentication
-    /// </summary>
+    /**
+     * <summary>
+     *  Username and password used to authenticate inbound and outbound SIP invites
+     *  May be empty to have no Authentication
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string InboundUsername {
@@ -2693,9 +2779,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "name" field.</summary>
     public const int NameFieldNumber = 11;
     private string name_ = "";
-    /// <summary>
-    /// Human-readable name for the Trunk.
-    /// </summary>
+    /**
+     * <summary>
+     *  Human-readable name for the Trunk.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Name {
@@ -2708,9 +2796,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "metadata" field.</summary>
     public const int MetadataFieldNumber = 12;
     private string metadata_ = "";
-    /// <summary>
-    /// User-defined metadata for the Trunk.
-    /// </summary>
+    /**
+     * <summary>
+     *  User-defined metadata for the Trunk.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Metadata {
@@ -3205,9 +3295,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "trunk" field.</summary>
     public const int TrunkFieldNumber = 1;
     private global::Livekit.Server.Sdk.Dotnet.SIPInboundTrunkInfo trunk_;
-    /// <summary>
-    /// Trunk ID is ignored
-    /// </summary>
+    /**
+     * <summary>
+     *  Trunk ID is ignored
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPInboundTrunkInfo Trunk {
@@ -3778,9 +3870,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "name" field.</summary>
     public const int NameFieldNumber = 2;
     private string name_ = "";
-    /// <summary>
-    /// Human-readable name for the Trunk.
-    /// </summary>
+    /**
+     * <summary>
+     *  Human-readable name for the Trunk.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Name {
@@ -3793,9 +3887,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "metadata" field.</summary>
     public const int MetadataFieldNumber = 3;
     private string metadata_ = "";
-    /// <summary>
-    /// User-defined metadata for the Trunk.
-    /// </summary>
+    /**
+     * <summary>
+     *  User-defined metadata for the Trunk.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Metadata {
@@ -3810,10 +3906,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_numbers_codec
         = pb::FieldCodec.ForString(34);
     private readonly pbc::RepeatedField<string> numbers_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Numbers associated with LiveKit SIP. The Trunk will only accept calls made to these numbers.
-    /// Creating multiple Trunks with different phone numbers allows having different rules for a single provider.
-    /// </summary>
+    /**
+     * <summary>
+     *  Numbers associated with LiveKit SIP. The Trunk will only accept calls made to these numbers.
+     *  Creating multiple Trunks with different phone numbers allows having different rules for a single provider.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> Numbers {
@@ -3825,10 +3923,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_allowedAddresses_codec
         = pb::FieldCodec.ForString(42);
     private readonly pbc::RepeatedField<string> allowedAddresses_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// CIDR or IPs that traffic is accepted from.
-    /// An empty list means all inbound traffic is accepted.
-    /// </summary>
+    /**
+     * <summary>
+     *  CIDR or IPs that traffic is accepted from.
+     *  An empty list means all inbound traffic is accepted.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> AllowedAddresses {
@@ -3840,10 +3940,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_allowedNumbers_codec
         = pb::FieldCodec.ForString(50);
     private readonly pbc::RepeatedField<string> allowedNumbers_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Numbers that are allowed to make calls to this Trunk.
-    /// An empty list means calls from any phone number is accepted.
-    /// </summary>
+    /**
+     * <summary>
+     *  Numbers that are allowed to make calls to this Trunk.
+     *  An empty list means calls from any phone number is accepted.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> AllowedNumbers {
@@ -3853,10 +3955,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "auth_username" field.</summary>
     public const int AuthUsernameFieldNumber = 7;
     private string authUsername_ = "";
-    /// <summary>
-    /// Username and password used to authenticate inbound SIP invites.
-    /// May be empty to have no authentication.
-    /// </summary>
+    /**
+     * <summary>
+     *  Username and password used to authenticate inbound SIP invites.
+     *  May be empty to have no authentication.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string AuthUsername {
@@ -3895,9 +3999,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_headers_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 74);
     private readonly pbc::MapField<string, string> headers_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Include these SIP X-* headers in 200 OK responses.
-    /// </summary>
+    /**
+     * <summary>
+     *  Include these SIP X-* headers in 200 OK responses.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> Headers {
@@ -3909,9 +4015,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_headersToAttributes_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 82);
     private readonly pbc::MapField<string, string> headersToAttributes_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Map SIP X-* headers from INVITE to SIP participant attributes.
-    /// </summary>
+    /**
+     * <summary>
+     *  Map SIP X-* headers from INVITE to SIP participant attributes.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> HeadersToAttributes {
@@ -3923,10 +4031,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_attributesToHeaders_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 114);
     private readonly pbc::MapField<string, string> attributesToHeaders_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Map LiveKit attributes to SIP X-* headers when sending BYE or REFER requests.
-    /// Keys are the names of attributes and values are the names of X-* headers they will be mapped to.
-    /// </summary>
+    /**
+     * <summary>
+     *  Map LiveKit attributes to SIP X-* headers when sending BYE or REFER requests.
+     *  Keys are the names of attributes and values are the names of X-* headers they will be mapped to.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> AttributesToHeaders {
@@ -3936,14 +4046,16 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "include_headers" field.</summary>
     public const int IncludeHeadersFieldNumber = 15;
     private global::Livekit.Server.Sdk.Dotnet.SIPHeaderOptions includeHeaders_ = global::Livekit.Server.Sdk.Dotnet.SIPHeaderOptions.SipNoHeaders;
-    /// <summary>
-    /// Map SIP headers from INVITE to sip.h.* participant attributes automatically.
-    ///
-    /// When the names of required headers is known, using headers_to_attributes is strongly recommended.
-    ///
-    /// When mapping INVITE headers to response headers with attributes_to_headers map,
-    /// lowercase header names should be used, for example: sip.h.x-custom-header.
-    /// </summary>
+    /**
+     * <summary>
+     *  Map SIP headers from INVITE to sip.h.* participant attributes automatically.
+     * 
+     *  When the names of required headers is known, using headers_to_attributes is strongly recommended.
+     * 
+     *  When mapping INVITE headers to response headers with attributes_to_headers map,
+     *  lowercase header names should be used, for example: sip.h.x-custom-header.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPHeaderOptions IncludeHeaders {
@@ -3956,9 +4068,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "ringing_timeout" field.</summary>
     public const int RingingTimeoutFieldNumber = 11;
     private global::Google.Protobuf.WellKnownTypes.Duration ringingTimeout_;
-    /// <summary>
-    /// Max time for the caller to wait for track subscription.
-    /// </summary>
+    /**
+     * <summary>
+     *  Max time for the caller to wait for track subscription.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Google.Protobuf.WellKnownTypes.Duration RingingTimeout {
@@ -3971,9 +4085,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "ringing_timeout_status" field.</summary>
     public const int RingingTimeoutStatusFieldNumber = 21;
     private global::Livekit.Server.Sdk.Dotnet.SIPStatusCode ringingTimeoutStatus_ = global::Livekit.Server.Sdk.Dotnet.SIPStatusCode.SipStatusUnknown;
-    /// <summary>
-    /// SIP status code if ringing_timeout elapses. Unset means using system default.
-    /// </summary>
+    /**
+     * <summary>
+     *  SIP status code if ringing_timeout elapses. Unset means using system default.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPStatusCode RingingTimeoutStatus {
@@ -3986,9 +4102,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "max_call_duration" field.</summary>
     public const int MaxCallDurationFieldNumber = 12;
     private global::Google.Protobuf.WellKnownTypes.Duration maxCallDuration_;
-    /// <summary>
-    /// Max call duration.
-    /// </summary>
+    /**
+     * <summary>
+     *  Max call duration.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Google.Protobuf.WellKnownTypes.Duration MaxCallDuration {
@@ -5370,9 +5488,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "trunk" field.</summary>
     public const int TrunkFieldNumber = 1;
     private global::Livekit.Server.Sdk.Dotnet.SIPOutboundTrunkInfo trunk_;
-    /// <summary>
-    /// Trunk ID is ignored
-    /// </summary>
+    /**
+     * <summary>
+     *  Trunk ID is ignored
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPOutboundTrunkInfo Trunk {
@@ -5940,9 +6060,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "name" field.</summary>
     public const int NameFieldNumber = 2;
     private string name_ = "";
-    /// <summary>
-    /// Human-readable name for the Trunk.
-    /// </summary>
+    /**
+     * <summary>
+     *  Human-readable name for the Trunk.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Name {
@@ -5955,9 +6077,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "metadata" field.</summary>
     public const int MetadataFieldNumber = 3;
     private string metadata_ = "";
-    /// <summary>
-    /// User-defined metadata for the Trunk.
-    /// </summary>
+    /**
+     * <summary>
+     *  User-defined metadata for the Trunk.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Metadata {
@@ -5970,10 +6094,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "address" field.</summary>
     public const int AddressFieldNumber = 4;
     private string address_ = "";
-    /// <summary>
-    /// Hostname or IP that SIP INVITE is sent too.
-    /// Note that this is not a SIP URI and should not contain the 'sip:' protocol prefix.
-    /// </summary>
+    /**
+     * <summary>
+     *  Hostname or IP that SIP INVITE is sent too.
+     *  Note that this is not a SIP URI and should not contain the 'sip:' protocol prefix.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Address {
@@ -5986,9 +6112,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "destination_country" field.</summary>
     public const int DestinationCountryFieldNumber = 14;
     private string destinationCountry_ = "";
-    /// <summary>
-    /// country where the call terminates as ISO 3166-1 alpha-2 (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). This will be used by the livekit infrastructure to route calls.
-    /// </summary>
+    /**
+     * <summary>
+     *  country where the call terminates as ISO 3166-1 alpha-2 (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). This will be used by the livekit infrastructure to route calls.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string DestinationCountry {
@@ -6001,9 +6129,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "transport" field.</summary>
     public const int TransportFieldNumber = 5;
     private global::Livekit.Server.Sdk.Dotnet.SIPTransport transport_ = global::Livekit.Server.Sdk.Dotnet.SIPTransport.Auto;
-    /// <summary>
-    /// SIP Transport used for outbound call.
-    /// </summary>
+    /**
+     * <summary>
+     *  SIP Transport used for outbound call.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPTransport Transport {
@@ -6018,9 +6148,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_numbers_codec
         = pb::FieldCodec.ForString(50);
     private readonly pbc::RepeatedField<string> numbers_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Numbers used to make the calls. Random one from this list will be selected.
-    /// </summary>
+    /**
+     * <summary>
+     *  Numbers used to make the calls. Random one from this list will be selected.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> Numbers {
@@ -6030,10 +6162,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "auth_username" field.</summary>
     public const int AuthUsernameFieldNumber = 7;
     private string authUsername_ = "";
-    /// <summary>
-    /// Username and password used to authenticate with SIP server.
-    /// May be empty to have no authentication.
-    /// </summary>
+    /**
+     * <summary>
+     *  Username and password used to authenticate with SIP server.
+     *  May be empty to have no authentication.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string AuthUsername {
@@ -6060,10 +6194,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_headers_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 74);
     private readonly pbc::MapField<string, string> headers_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Include these SIP X-* headers in INVITE request.
-    /// These headers are sent as-is and may help identify this call as coming from LiveKit for the other SIP endpoint.
-    /// </summary>
+    /**
+     * <summary>
+     *  Include these SIP X-* headers in INVITE request.
+     *  These headers are sent as-is and may help identify this call as coming from LiveKit for the other SIP endpoint.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> Headers {
@@ -6075,10 +6211,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_headersToAttributes_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 82);
     private readonly pbc::MapField<string, string> headersToAttributes_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Map SIP X-* headers from 200 OK to SIP participant attributes.
-    /// Keys are the names of X-* headers and values are the names of attributes they will be mapped to.
-    /// </summary>
+    /**
+     * <summary>
+     *  Map SIP X-* headers from 200 OK to SIP participant attributes.
+     *  Keys are the names of X-* headers and values are the names of attributes they will be mapped to.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> HeadersToAttributes {
@@ -6090,10 +6228,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_attributesToHeaders_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 90);
     private readonly pbc::MapField<string, string> attributesToHeaders_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Map LiveKit attributes to SIP X-* headers when sending BYE or REFER requests.
-    /// Keys are the names of attributes and values are the names of X-* headers they will be mapped to.
-    /// </summary>
+    /**
+     * <summary>
+     *  Map LiveKit attributes to SIP X-* headers when sending BYE or REFER requests.
+     *  Keys are the names of attributes and values are the names of X-* headers they will be mapped to.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> AttributesToHeaders {
@@ -6103,14 +6243,16 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "include_headers" field.</summary>
     public const int IncludeHeadersFieldNumber = 12;
     private global::Livekit.Server.Sdk.Dotnet.SIPHeaderOptions includeHeaders_ = global::Livekit.Server.Sdk.Dotnet.SIPHeaderOptions.SipNoHeaders;
-    /// <summary>
-    /// Map SIP headers from 200 OK to sip.h.* participant attributes automatically.
-    ///
-    /// When the names of required headers is known, using headers_to_attributes is strongly recommended.
-    ///
-    /// When mapping 200 OK headers to follow-up request headers with attributes_to_headers map,
-    /// lowercase header names should be used, for example: sip.h.x-custom-header.
-    /// </summary>
+    /**
+     * <summary>
+     *  Map SIP headers from 200 OK to sip.h.* participant attributes automatically.
+     * 
+     *  When the names of required headers is known, using headers_to_attributes is strongly recommended.
+     * 
+     *  When mapping 200 OK headers to follow-up request headers with attributes_to_headers map,
+     *  lowercase header names should be used, for example: sip.h.x-custom-header.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPHeaderOptions IncludeHeaders {
@@ -6148,11 +6290,13 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "from_host" field.</summary>
     public const int FromHostFieldNumber = 15;
     private string fromHost_ = "";
-    /// <summary>
-    /// Optional custom hostname for the 'From' SIP header in outbound INVITEs.
-    /// When set, outbound calls from this trunk will use this host instead of the default project SIP domain.
-    /// Enables originating calls from custom domains.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional custom hostname for the 'From' SIP header in outbound INVITEs.
+     *  When set, outbound calls from this trunk will use this host instead of the default project SIP domain.
+     *  Enables originating calls from custom domains.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string FromHost {
@@ -8648,9 +8792,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// ListSIPInboundTrunkRequest lists inbound trunks for given filters. If no filters are set, all trunks are listed.
-  /// </summary>
+  /**
+   * <summary>
+   *  ListSIPInboundTrunkRequest lists inbound trunks for given filters. If no filters are set, all trunks are listed.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ListSIPInboundTrunkRequest : pb::IMessage<ListSIPInboundTrunkRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -8715,10 +8861,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_trunkIds_codec
         = pb::FieldCodec.ForString(10);
     private readonly pbc::RepeatedField<string> trunkIds_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Trunk IDs to list. If this option is set, the response will contains trunks in the same order.
-    /// If any of the trunks is missing, a nil item in that position will be sent in the response.
-    /// </summary>
+    /**
+     * <summary>
+     *  Trunk IDs to list. If this option is set, the response will contains trunks in the same order.
+     *  If any of the trunks is missing, a nil item in that position will be sent in the response.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> TrunkIds {
@@ -8730,9 +8878,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_numbers_codec
         = pb::FieldCodec.ForString(18);
     private readonly pbc::RepeatedField<string> numbers_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Only list trunks that contain one of the numbers, including wildcard trunks.
-    /// </summary>
+    /**
+     * <summary>
+     *  Only list trunks that contain one of the numbers, including wildcard trunks.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> Numbers {
@@ -9104,9 +9254,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// ListSIPOutboundTrunkRequest lists outbound trunks for given filters. If no filters are set, all trunks are listed.
-  /// </summary>
+  /**
+   * <summary>
+   *  ListSIPOutboundTrunkRequest lists outbound trunks for given filters. If no filters are set, all trunks are listed.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ListSIPOutboundTrunkRequest : pb::IMessage<ListSIPOutboundTrunkRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -9171,10 +9323,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_trunkIds_codec
         = pb::FieldCodec.ForString(10);
     private readonly pbc::RepeatedField<string> trunkIds_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Trunk IDs to list. If this option is set, the response will contains trunks in the same order.
-    /// If any of the trunks is missing, a nil item in that position will be sent in the response.
-    /// </summary>
+    /**
+     * <summary>
+     *  Trunk IDs to list. If this option is set, the response will contains trunks in the same order.
+     *  If any of the trunks is missing, a nil item in that position will be sent in the response.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> TrunkIds {
@@ -9186,9 +9340,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_numbers_codec
         = pb::FieldCodec.ForString(18);
     private readonly pbc::RepeatedField<string> numbers_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Only list trunks that contain one of the numbers, including wildcard trunks.
-    /// </summary>
+    /**
+     * <summary>
+     *  Only list trunks that contain one of the numbers, including wildcard trunks.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> Numbers {
@@ -9807,9 +9963,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_name" field.</summary>
     public const int RoomNameFieldNumber = 1;
     private string roomName_ = "";
-    /// <summary>
-    /// What room should call be directed into
-    /// </summary>
+    /**
+     * <summary>
+     *  What room should call be directed into
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string RoomName {
@@ -9822,9 +9980,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "pin" field.</summary>
     public const int PinFieldNumber = 2;
     private string pin_ = "";
-    /// <summary>
-    /// Optional pin required to enter room
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional pin required to enter room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Pin {
@@ -10049,9 +10209,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_prefix" field.</summary>
     public const int RoomPrefixFieldNumber = 1;
     private string roomPrefix_ = "";
-    /// <summary>
-    /// Prefix used on new room name
-    /// </summary>
+    /**
+     * <summary>
+     *  Prefix used on new room name
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string RoomPrefix {
@@ -10064,9 +10226,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "pin" field.</summary>
     public const int PinFieldNumber = 2;
     private string pin_ = "";
-    /// <summary>
-    /// Optional pin required to enter room
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional pin required to enter room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Pin {
@@ -10079,9 +10243,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "no_randomness" field.</summary>
     public const int NoRandomnessFieldNumber = 3;
     private bool noRandomness_;
-    /// <summary>
-    /// Optionally append random suffix
-    /// </summary>
+    /**
+     * <summary>
+     *  Optionally append random suffix
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool NoRandomness {
@@ -10330,9 +10496,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_prefix" field.</summary>
     public const int RoomPrefixFieldNumber = 1;
     private string roomPrefix_ = "";
-    /// <summary>
-    /// Prefix used on new room name
-    /// </summary>
+    /**
+     * <summary>
+     *  Prefix used on new room name
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string RoomPrefix {
@@ -10345,9 +10513,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "pin" field.</summary>
     public const int PinFieldNumber = 2;
     private string pin_ = "";
-    /// <summary>
-    /// Optional pin required to enter room
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional pin required to enter room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Pin {
@@ -10360,9 +10530,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "randomize" field.</summary>
     public const int RandomizeFieldNumber = 3;
     private bool randomize_;
-    /// <summary>
-    /// Optionally append random suffix
-    /// </summary>
+    /**
+     * <summary>
+     *  Optionally append random suffix
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Randomize {
@@ -10619,11 +10791,13 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "dispatch_rule_direct" field.</summary>
     public const int DispatchRuleDirectFieldNumber = 1;
-    /// <summary>
-    /// SIPDispatchRuleDirect is a `SIP Dispatch Rule` that puts a user directly into a room
-    /// This places users into an existing room. Optionally you can require a pin before a user can
-    /// enter the room
-    /// </summary>
+    /**
+     * <summary>
+     *  SIPDispatchRuleDirect is a `SIP Dispatch Rule` that puts a user directly into a room
+     *  This places users into an existing room. Optionally you can require a pin before a user can
+     *  enter the room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPDispatchRuleDirect DispatchRuleDirect {
@@ -10636,9 +10810,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "dispatch_rule_individual" field.</summary>
     public const int DispatchRuleIndividualFieldNumber = 2;
-    /// <summary>
-    /// SIPDispatchRuleIndividual is a `SIP Dispatch Rule` that creates a new room for each caller.
-    /// </summary>
+    /**
+     * <summary>
+     *  SIPDispatchRuleIndividual is a `SIP Dispatch Rule` that creates a new room for each caller.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPDispatchRuleIndividual DispatchRuleIndividual {
@@ -10651,9 +10827,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "dispatch_rule_callee" field.</summary>
     public const int DispatchRuleCalleeFieldNumber = 3;
-    /// <summary>
-    /// SIPDispatchRuleCallee is a `SIP Dispatch Rule` that creates a new room for each callee.
-    /// </summary>
+    /**
+     * <summary>
+     *  SIPDispatchRuleCallee is a `SIP Dispatch Rule` that creates a new room for each callee.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPDispatchRuleCallee DispatchRuleCallee {
@@ -10976,9 +11154,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "dispatch_rule" field.</summary>
     public const int DispatchRuleFieldNumber = 10;
     private global::Livekit.Server.Sdk.Dotnet.SIPDispatchRuleInfo dispatchRule_;
-    /// <summary>
-    /// Rule ID is ignored
-    /// </summary>
+    /**
+     * <summary>
+     *  Rule ID is ignored
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPDispatchRuleInfo DispatchRule {
@@ -11006,10 +11186,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_trunkIds_codec
         = pb::FieldCodec.ForString(18);
     private readonly pbc::RepeatedField<string> trunkIds_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// What trunks are accepted for this dispatch rule
-    /// If empty all trunks will match this dispatch rule
-    /// </summary>
+    /**
+     * <summary>
+     *  What trunks are accepted for this dispatch rule
+     *  If empty all trunks will match this dispatch rule
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -11020,10 +11202,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "hide_phone_number" field.</summary>
     public const int HidePhoneNumberFieldNumber = 3;
     private bool hidePhoneNumber_;
-    /// <summary>
-    /// By default the From value (Phone number) is used for participant name/identity and added to attributes.
-    /// If true, a random value for identity will be used and numbers will be omitted from attributes.
-    /// </summary>
+    /**
+     * <summary>
+     *  By default the From value (Phone number) is used for participant name/identity and added to attributes.
+     *  If true, a random value for identity will be used and numbers will be omitted from attributes.
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -11039,9 +11223,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_inboundNumbers_codec
         = pb::FieldCodec.ForString(50);
     private readonly pbc::RepeatedField<string> inboundNumbers_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Dispatch Rule will only accept a call made to these numbers (if set).
-    /// </summary>
+    /**
+     * <summary>
+     *  Dispatch Rule will only accept a call made to these numbers (if set).
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -11052,9 +11238,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "name" field.</summary>
     public const int NameFieldNumber = 4;
     private string name_ = "";
-    /// <summary>
-    /// Optional human-readable name for the Dispatch Rule.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional human-readable name for the Dispatch Rule.
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -11068,10 +11256,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "metadata" field.</summary>
     public const int MetadataFieldNumber = 5;
     private string metadata_ = "";
-    /// <summary>
-    /// User-defined metadata for the Dispatch Rule.
-    /// Participants created by this rule will inherit this metadata.
-    /// </summary>
+    /**
+     * <summary>
+     *  User-defined metadata for the Dispatch Rule.
+     *  Participants created by this rule will inherit this metadata.
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -11087,10 +11277,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_attributes_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 58);
     private readonly pbc::MapField<string, string> attributes_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// User-defined attributes for the Dispatch Rule.
-    /// Participants created by this rule will inherit these attributes.
-    /// </summary>
+    /**
+     * <summary>
+     *  User-defined attributes for the Dispatch Rule.
+     *  Participants created by this rule will inherit these attributes.
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -11101,9 +11293,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_preset" field.</summary>
     public const int RoomPresetFieldNumber = 8;
     private string roomPreset_ = "";
-    /// <summary>
-    /// Cloud-only, config preset to use
-    /// </summary>
+    /**
+     * <summary>
+     *  Cloud-only, config preset to use
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -11117,9 +11311,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_config" field.</summary>
     public const int RoomConfigFieldNumber = 9;
     private global::Livekit.Server.Sdk.Dotnet.RoomConfiguration roomConfig_;
-    /// <summary>
-    /// RoomConfiguration to use if the participant initiates the room
-    /// </summary>
+    /**
+     * <summary>
+     *  RoomConfiguration to use if the participant initiates the room
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -11815,10 +12011,12 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// SIPAgentSplit divides calls between agents.
-  /// Each call gets exactly one of the targets, selected at random by weight.
-  /// </summary>
+  /**
+   * <summary>
+   *  SIPAgentSplit divides calls between agents.
+   *  Each call gets exactly one of the targets, selected at random by weight.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SIPAgentSplit : pb::IMessage<SIPAgentSplit>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -12055,9 +12253,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "agent" field.</summary>
     public const int AgentFieldNumber = 1;
     private global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch agent_;
-    /// <summary>
-    /// Agent to dispatch when this target is selected.
-    /// </summary>
+    /**
+     * <summary>
+     *  Agent to dispatch when this target is selected.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch Agent {
@@ -12070,11 +12270,13 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "weight" field.</summary>
     public const int WeightFieldNumber = 2;
     private uint weight_;
-    /// <summary>
-    /// Share of calls for this target, relative to the sum of all weights.
-    /// For example, weights 90 and 10 send 10% of calls to the second target.
-    /// A target with weight 0 gets no calls. At least one weight must be positive.
-    /// </summary>
+    /**
+     * <summary>
+     *  Share of calls for this target, relative to the sum of all weights.
+     *  For example, weights 90 and 10 send 10% of calls to the second target.
+     *  A target with weight 0 gets no calls. At least one weight must be positive.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Weight {
@@ -12371,9 +12573,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_inboundNumbers_codec
         = pb::FieldCodec.ForString(58);
     private readonly pbc::RepeatedField<string> inboundNumbers_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Dispatch Rule will only accept a call made from these numbers (if set).
-    /// </summary>
+    /**
+     * <summary>
+     *  Dispatch Rule will only accept a call made from these numbers (if set).
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> InboundNumbers {
@@ -12385,9 +12589,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_numbers_codec
         = pb::FieldCodec.ForString(106);
     private readonly pbc::RepeatedField<string> numbers_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Dispatch Rule will only accept a call made to these numbers (if set).
-    /// </summary>
+    /**
+     * <summary>
+     *  Dispatch Rule will only accept a call made to these numbers (if set).
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> Numbers {
@@ -12397,9 +12603,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "name" field.</summary>
     public const int NameFieldNumber = 5;
     private string name_ = "";
-    /// <summary>
-    /// Human-readable name for the Dispatch Rule.
-    /// </summary>
+    /**
+     * <summary>
+     *  Human-readable name for the Dispatch Rule.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Name {
@@ -12412,10 +12620,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "metadata" field.</summary>
     public const int MetadataFieldNumber = 6;
     private string metadata_ = "";
-    /// <summary>
-    /// User-defined metadata for the Dispatch Rule.
-    /// Participants created by this rule will inherit this metadata.
-    /// </summary>
+    /**
+     * <summary>
+     *  User-defined metadata for the Dispatch Rule.
+     *  Participants created by this rule will inherit this metadata.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Metadata {
@@ -12430,10 +12640,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_attributes_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 66);
     private readonly pbc::MapField<string, string> attributes_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// User-defined attributes for the Dispatch Rule.
-    /// Participants created by this rule will inherit these attributes.
-    /// </summary>
+    /**
+     * <summary>
+     *  User-defined attributes for the Dispatch Rule.
+     *  Participants created by this rule will inherit these attributes.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> Attributes {
@@ -12443,9 +12655,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_preset" field.</summary>
     public const int RoomPresetFieldNumber = 9;
     private string roomPreset_ = "";
-    /// <summary>
-    /// Cloud-only, config preset to use
-    /// </summary>
+    /**
+     * <summary>
+     *  Cloud-only, config preset to use
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string RoomPreset {
@@ -12458,9 +12672,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_config" field.</summary>
     public const int RoomConfigFieldNumber = 10;
     private global::Livekit.Server.Sdk.Dotnet.RoomConfiguration roomConfig_;
-    /// <summary>
-    /// RoomConfiguration to use if the participant initiates the room
-    /// </summary>
+    /**
+     * <summary>
+     *  RoomConfiguration to use if the participant initiates the room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.RoomConfiguration RoomConfig {
@@ -12473,11 +12689,13 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "agent_split" field.</summary>
     public const int AgentSplitFieldNumber = 17;
     private global::Livekit.Server.Sdk.Dotnet.SIPAgentSplit agentSplit_;
-    /// <summary>
-    /// Sends each call to one agent, selected at random by weight.
-    /// Cannot be set together with agents in room_config.
-    /// Like room_config, it only applies if the participant initiates the room.
-    /// </summary>
+    /**
+     * <summary>
+     *  Sends each call to one agent, selected at random by weight.
+     *  Cannot be set together with agents in room_config.
+     *  Like room_config, it only applies if the participant initiates the room.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPAgentSplit AgentSplit {
@@ -13571,9 +13789,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// ListSIPDispatchRuleRequest lists dispatch rules for given filters. If no filters are set, all rules are listed.
-  /// </summary>
+  /**
+   * <summary>
+   *  ListSIPDispatchRuleRequest lists dispatch rules for given filters. If no filters are set, all rules are listed.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ListSIPDispatchRuleRequest : pb::IMessage<ListSIPDispatchRuleRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -13638,10 +13858,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_dispatchRuleIds_codec
         = pb::FieldCodec.ForString(10);
     private readonly pbc::RepeatedField<string> dispatchRuleIds_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Rule IDs to list. If this option is set, the response will contains rules in the same order.
-    /// If any of the rules is missing, a nil item in that position will be sent in the response.
-    /// </summary>
+    /**
+     * <summary>
+     *  Rule IDs to list. If this option is set, the response will contains rules in the same order.
+     *  If any of the rules is missing, a nil item in that position will be sent in the response.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> DispatchRuleIds {
@@ -13653,9 +13875,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_trunkIds_codec
         = pb::FieldCodec.ForString(18);
     private readonly pbc::RepeatedField<string> trunkIds_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Only list rules that contain one of the Trunk IDs, including wildcard rules.
-    /// </summary>
+    /**
+     * <summary>
+     *  Only list rules that contain one of the Trunk IDs, including wildcard rules.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> TrunkIds {
@@ -14280,9 +14504,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "hostname" field.</summary>
     public const int HostnameFieldNumber = 1;
     private string hostname_ = "";
-    /// <summary>
-    /// SIP server address
-    /// </summary>
+    /**
+     * <summary>
+     *  SIP server address
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Hostname {
@@ -14295,9 +14521,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "destination_country" field.</summary>
     public const int DestinationCountryFieldNumber = 7;
     private string destinationCountry_ = "";
-    /// <summary>
-    /// country where the call terminates as ISO 3166-1 alpha-2 (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). This will be used by the livekit infrastructure to route calls.
-    /// </summary>
+    /**
+     * <summary>
+     *  country where the call terminates as ISO 3166-1 alpha-2 (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). This will be used by the livekit infrastructure to route calls.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string DestinationCountry {
@@ -14310,9 +14538,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "transport" field.</summary>
     public const int TransportFieldNumber = 2;
     private global::Livekit.Server.Sdk.Dotnet.SIPTransport transport_ = global::Livekit.Server.Sdk.Dotnet.SIPTransport.Auto;
-    /// <summary>
-    /// SIP Transport used for outbound call.
-    /// </summary>
+    /**
+     * <summary>
+     *  SIP Transport used for outbound call.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPTransport Transport {
@@ -14325,10 +14555,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "auth_username" field.</summary>
     public const int AuthUsernameFieldNumber = 3;
     private string authUsername_ = "";
-    /// <summary>
-    /// Username and password used to authenticate with SIP server.
-    /// May be empty to have no authentication.
-    /// </summary>
+    /**
+     * <summary>
+     *  Username and password used to authenticate with SIP server.
+     *  May be empty to have no authentication.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string AuthUsername {
@@ -14355,10 +14587,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_headersToAttributes_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 42);
     private readonly pbc::MapField<string, string> headersToAttributes_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Map SIP X-* headers from 200 OK to SIP participant attributes.
-    /// Keys are the names of X-* headers and values are the names of attributes they will be mapped to.
-    /// </summary>
+    /**
+     * <summary>
+     *  Map SIP X-* headers from 200 OK to SIP participant attributes.
+     *  Keys are the names of X-* headers and values are the names of attributes they will be mapped to.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> HeadersToAttributes {
@@ -14370,10 +14604,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_attributesToHeaders_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 50);
     private readonly pbc::MapField<string, string> attributesToHeaders_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Map LiveKit attributes to SIP X-* headers when sending BYE or REFER requests.
-    /// Keys are the names of attributes and values are the names of X-* headers they will be mapped to.
-    /// </summary>
+    /**
+     * <summary>
+     *  Map LiveKit attributes to SIP X-* headers when sending BYE or REFER requests.
+     *  Keys are the names of attributes and values are the names of X-* headers they will be mapped to.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> AttributesToHeaders {
@@ -14383,9 +14619,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "from_host" field.</summary>
     public const int FromHostFieldNumber = 8;
     private string fromHost_ = "";
-    /// <summary>
-    /// Optional custom hostname for the 'From' SIP header. When set, outbound calls use this host instead of the default project SIP domain.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional custom hostname for the 'From' SIP header. When set, outbound calls use this host instead of the default project SIP domain.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string FromHost {
@@ -14684,10 +14922,12 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// A SIP Participant is a singular SIP session connected to a LiveKit room via
-  /// a SIP Trunk into a SIP DispatchRule
-  /// </summary>
+  /**
+   * <summary>
+   *  A SIP Participant is a singular SIP session connected to a LiveKit room via
+   *  a SIP Trunk into a SIP DispatchRule
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class CreateSIPParticipantRequest : pb::IMessage<CreateSIPParticipantRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -14764,9 +15004,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sip_trunk_id" field.</summary>
     public const int SipTrunkIdFieldNumber = 1;
     private string sipTrunkId_ = "";
-    /// <summary>
-    /// What SIP Trunk should be used to dial the user
-    /// </summary>
+    /**
+     * <summary>
+     *  What SIP Trunk should be used to dial the user
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string SipTrunkId {
@@ -14791,9 +15033,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sip_request_uri" field.</summary>
     public const int SipRequestUriFieldNumber = 24;
     private global::Livekit.Server.Sdk.Dotnet.SIPRequestDest sipRequestUri_;
-    /// <summary>
-    /// INVITE &lt;uri>
-    /// </summary>
+    /**
+     * <summary>
+     *  INVITE &lt;uri>
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPRequestDest SipRequestUri {
@@ -14806,10 +15050,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sip_to_header" field.</summary>
     public const int SipToHeaderFieldNumber = 25;
     private global::Livekit.Server.Sdk.Dotnet.SIPNamedDest sipToHeader_;
-    /// <summary>
-    /// Currently not usable with CreateSIPParticipant: sip_call_to is required, and
-    /// the two cannot be combined. Use to_user_override to change the To header user.
-    /// </summary>
+    /**
+     * <summary>
+     *  Currently not usable with CreateSIPParticipant: sip_call_to is required, and
+     *  the two cannot be combined. Use to_user_override to change the To header user.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPNamedDest SipToHeader {
@@ -14822,9 +15068,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sip_from_header" field.</summary>
     public const int SipFromHeaderFieldNumber = 26;
     private global::Livekit.Server.Sdk.Dotnet.SIPNamedDest sipFromHeader_;
-    /// <summary>
-    /// From: "Name" &lt;uri>
-    /// </summary>
+    /**
+     * <summary>
+     *  From: "Name" &lt;uri>
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPNamedDest SipFromHeader {
@@ -14837,9 +15085,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sip_call_to" field.</summary>
     public const int SipCallToFieldNumber = 2;
     private string sipCallTo_ = "";
-    /// <summary>
-    /// What number should be dialed via SIP
-    /// </summary>
+    /**
+     * <summary>
+     *  What number should be dialed via SIP
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string SipCallTo {
@@ -14852,16 +15102,18 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "to_user_override" field.</summary>
     public const int ToUserOverrideFieldNumber = 27;
     private string toUserOverride_ = "";
-    /// <summary>
-    /// Replaces the user part of the To header, leaving its host, port and transport
-    /// as they would otherwise be. The request URI is not affected, so the call is
-    /// still placed to sip_call_to. Empty means no override.
-    ///
-    /// Use this when the callee expects a To header that differs from the number
-    /// being dialed. Setting "To" in the headers map is not a valid alternative:
-    /// it adds a second To header rather than replacing the existing one, which
-    /// makes the INVITE malformed.
-    /// </summary>
+    /**
+     * <summary>
+     *  Replaces the user part of the To header, leaving its host, port and transport
+     *  as they would otherwise be. The request URI is not affected, so the call is
+     *  still placed to sip_call_to. Empty means no override.
+     * 
+     *  Use this when the callee expects a To header that differs from the number
+     *  being dialed. Setting "To" in the headers map is not a valid alternative:
+     *  it adds a second To header rather than replacing the existing one, which
+     *  makes the INVITE malformed.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ToUserOverride {
@@ -14874,9 +15126,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sip_number" field.</summary>
     public const int SipNumberFieldNumber = 15;
     private string sipNumber_ = "";
-    /// <summary>
-    /// Optional SIP From number to use. If empty, trunk number is used.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional SIP From number to use. If empty, trunk number is used.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string SipNumber {
@@ -14889,9 +15143,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_name" field.</summary>
     public const int RoomNameFieldNumber = 3;
     private string roomName_ = "";
-    /// <summary>
-    /// What LiveKit room should this participant be connected too
-    /// </summary>
+    /**
+     * <summary>
+     *  What LiveKit room should this participant be connected too
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string RoomName {
@@ -14904,9 +15160,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_identity" field.</summary>
     public const int ParticipantIdentityFieldNumber = 4;
     private string participantIdentity_ = "";
-    /// <summary>
-    /// Optional identity of the participant in LiveKit room
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional identity of the participant in LiveKit room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantIdentity {
@@ -14919,9 +15177,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_name" field.</summary>
     public const int ParticipantNameFieldNumber = 7;
     private string participantName_ = "";
-    /// <summary>
-    /// Optional name of the participant in LiveKit room
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional name of the participant in LiveKit room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantName {
@@ -14934,9 +15194,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_metadata" field.</summary>
     public const int ParticipantMetadataFieldNumber = 8;
     private string participantMetadata_ = "";
-    /// <summary>
-    /// Optional user-defined metadata. Will be attached to a created Participant in the room.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional user-defined metadata. Will be attached to a created Participant in the room.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantMetadata {
@@ -14951,9 +15213,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_participantAttributes_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 74);
     private readonly pbc::MapField<string, string> participantAttributes_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Optional user-defined attributes. Will be attached to a created Participant in the room.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional user-defined attributes. Will be attached to a created Participant in the room.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> ParticipantAttributes {
@@ -14963,10 +15227,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "dtmf" field.</summary>
     public const int DtmfFieldNumber = 5;
     private string dtmf_ = "";
-    /// <summary>
-    /// Optionally send following DTMF digits (extension codes) when making a call.
-    /// Character 'w' can be used to add a 0.5 sec delay.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optionally send following DTMF digits (extension codes) when making a call.
+     *  Character 'w' can be used to add a 0.5 sec delay.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Dtmf {
@@ -14979,9 +15245,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "play_ringtone" field.</summary>
     public const int PlayRingtoneFieldNumber = 6;
     private bool playRingtone_;
-    /// <summary>
-    /// Deprecated: use dialtone. Setting play_dialtone (or play_ringtone) is equivalent to SIP_DIALTONE_ETSI when dialtone is unset.
-    /// </summary>
+    /**
+     * <summary>
+     *  Deprecated: use dialtone. Setting play_dialtone (or play_ringtone) is equivalent to SIP_DIALTONE_ETSI when dialtone is unset.
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -15008,9 +15276,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "dialtone" field.</summary>
     public const int DialtoneFieldNumber = 28;
     private global::Livekit.Server.Sdk.Dotnet.SIPDialtone dialtone_ = global::Livekit.Server.Sdk.Dotnet.SIPDialtone.Disabled;
-    /// <summary>
-    /// Optionally play dialtone in the room as an audible indicator for existing participants.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optionally play dialtone in the room as an audible indicator for existing participants.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPDialtone Dialtone {
@@ -15023,10 +15293,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "hide_phone_number" field.</summary>
     public const int HidePhoneNumberFieldNumber = 10;
     private bool hidePhoneNumber_;
-    /// <summary>
-    /// By default the From value (Phone number) is used for participant name/identity (if not set) and added to attributes.
-    /// If true, a random value for identity will be used and numbers will be omitted from attributes.
-    /// </summary>
+    /**
+     * <summary>
+     *  By default the From value (Phone number) is used for participant name/identity (if not set) and added to attributes.
+     *  If true, a random value for identity will be used and numbers will be omitted from attributes.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool HidePhoneNumber {
@@ -15041,9 +15313,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_headers_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 130);
     private readonly pbc::MapField<string, string> headers_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// These headers are sent as-is and may help identify this call as coming from LiveKit for the other SIP endpoint.
-    /// </summary>
+    /**
+     * <summary>
+     *  These headers are sent as-is and may help identify this call as coming from LiveKit for the other SIP endpoint.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> Headers {
@@ -15053,14 +15327,16 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "include_headers" field.</summary>
     public const int IncludeHeadersFieldNumber = 17;
     private global::Livekit.Server.Sdk.Dotnet.SIPHeaderOptions includeHeaders_ = global::Livekit.Server.Sdk.Dotnet.SIPHeaderOptions.SipNoHeaders;
-    /// <summary>
-    /// Map SIP headers from 200 OK to sip.h.* participant attributes automatically.
-    ///
-    /// When the names of required headers is known, using headers_to_attributes is strongly recommended.
-    ///
-    /// When mapping 200 OK headers to follow-up request headers with attributes_to_headers map,
-    /// lowercase header names should be used, for example: sip.h.x-custom-header.
-    /// </summary>
+    /**
+     * <summary>
+     *  Map SIP headers from 200 OK to sip.h.* participant attributes automatically.
+     * 
+     *  When the names of required headers is known, using headers_to_attributes is strongly recommended.
+     * 
+     *  When mapping 200 OK headers to follow-up request headers with attributes_to_headers map,
+     *  lowercase header names should be used, for example: sip.h.x-custom-header.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPHeaderOptions IncludeHeaders {
@@ -15073,9 +15349,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "ringing_timeout" field.</summary>
     public const int RingingTimeoutFieldNumber = 11;
     private global::Google.Protobuf.WellKnownTypes.Duration ringingTimeout_;
-    /// <summary>
-    /// Max time for the callee to answer the call.
-    /// </summary>
+    /**
+     * <summary>
+     *  Max time for the callee to answer the call.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Google.Protobuf.WellKnownTypes.Duration RingingTimeout {
@@ -15088,9 +15366,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "max_call_duration" field.</summary>
     public const int MaxCallDurationFieldNumber = 12;
     private global::Google.Protobuf.WellKnownTypes.Duration maxCallDuration_;
-    /// <summary>
-    /// Max call duration.
-    /// </summary>
+    /**
+     * <summary>
+     *  Max call duration.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Google.Protobuf.WellKnownTypes.Duration MaxCallDuration {
@@ -15103,9 +15383,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "krisp_enabled" field.</summary>
     public const int KrispEnabledFieldNumber = 14;
     private bool krispEnabled_;
-    /// <summary>
-    /// Enable voice isolation for the callee.
-    /// </summary>
+    /**
+     * <summary>
+     *  Enable voice isolation for the callee.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool KrispEnabled {
@@ -15143,9 +15425,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "wait_until_answered" field.</summary>
     public const int WaitUntilAnsweredFieldNumber = 19;
     private bool waitUntilAnswered_;
-    /// <summary>
-    /// Wait for the answer for the call before returning.
-    /// </summary>
+    /**
+     * <summary>
+     *  Wait for the answer for the call before returning.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool WaitUntilAnswered {
@@ -15160,14 +15444,16 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static string DisplayNameDefaultValue = "";
 
     private string displayName_;
-    /// <summary>
-    /// Optional display name for the 'From' SIP header.
-    ///
-    /// Cases:
-    /// 1) Unspecified: Use legacy behavior - display name will be set to be the caller's number.
-    /// 2) Empty string: Do not send a display name, which will result in a CNAM lookup downstream.
-    /// 3) Non-empty: Use the specified value as the display name.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional display name for the 'From' SIP header.
+     * 
+     *  Cases:
+     *  1) Unspecified: Use legacy behavior - display name will be set to be the caller's number.
+     *  2) Empty string: Do not send a display name, which will result in a CNAM lookup downstream.
+     *  3) Non-empty: Use the specified value as the display name.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string DisplayName {
@@ -15204,16 +15490,18 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sip_source_call_id" field.</summary>
     public const int SipSourceCallIdFieldNumber = 29;
     private string sipSourceCallId_ = "";
-    /// <summary>
-    /// cloud only
-    /// LiveKit SIP call ID (SCL_[...]) of a live inbound call in the same project.
-    /// This is the ID that LiveKit assigns to the call (sip_call_id on
-    /// SIPParticipantInfo), not the SIP Call-ID header from the provider. It is
-    /// used for forwarding an inbound call, while keeping the original caller's ID
-    /// as the caller ID of this new call.
-    /// If sip_from_header is set, its user must match the caller's number. If not,
-    /// the caller's number is used.
-    /// </summary>
+    /**
+     * <summary>
+     *  cloud only
+     *  LiveKit SIP call ID (SCL_[...]) of a live inbound call in the same project.
+     *  This is the ID that LiveKit assigns to the call (sip_call_id on
+     *  SIPParticipantInfo), not the SIP Call-ID header from the provider. It is
+     *  used for forwarding an inbound call, while keeping the original caller's ID
+     *  as the caller ID of this new call.
+     *  If sip_from_header is set, its user must match the caller's number. If not,
+     *  the caller's number is used.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string SipSourceCallId {
@@ -16487,9 +16775,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "play_dialtone" field.</summary>
     public const int PlayDialtoneFieldNumber = 4;
     private bool playDialtone_;
-    /// <summary>
-    /// Deprecated: use dialtone. Setting play_dialtone is equivalent to SIP_DIALTONE_ETSI when dialtone is unset.
-    /// </summary>
+    /**
+     * <summary>
+     *  Deprecated: use dialtone. Setting play_dialtone is equivalent to SIP_DIALTONE_ETSI when dialtone is unset.
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -16503,9 +16793,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "dialtone" field.</summary>
     public const int DialtoneFieldNumber = 7;
     private global::Livekit.Server.Sdk.Dotnet.SIPDialtone dialtone_ = global::Livekit.Server.Sdk.Dotnet.SIPDialtone.Disabled;
-    /// <summary>
-    /// Optionally play dialtone to the SIP participant as an audible indicator of being transferred.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optionally play dialtone to the SIP participant as an audible indicator of being transferred.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPDialtone Dialtone {
@@ -16520,9 +16812,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_headers_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 42);
     private readonly pbc::MapField<string, string> headers_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Add the following headers to the REFER SIP request.
-    /// </summary>
+    /**
+     * <summary>
+     *  Add the following headers to the REFER SIP request.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> Headers {
@@ -16532,9 +16826,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "ringing_timeout" field.</summary>
     public const int RingingTimeoutFieldNumber = 6;
     private global::Google.Protobuf.WellKnownTypes.Duration ringingTimeout_;
-    /// <summary>
-    /// Max time for the transfer destination to answer the call.
-    /// </summary>
+    /**
+     * <summary>
+     *  Max time for the transfer destination to answer the call.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Google.Protobuf.WellKnownTypes.Duration RingingTimeout {
@@ -16828,11 +17124,13 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// Added in https://github.com/livekit/protocol/pull/1730. Not needed after all:
-  /// will be rolled back to an empty message once STR_CALL_ENDED is reported as an
-  /// error like every other failed transfer.
-  /// </summary>
+  /**
+   * <summary>
+   *  Added in https://github.com/livekit/protocol/pull/1730. Not needed after all:
+   *  will be rolled back to an empty message once STR_CALL_ENDED is reported as an
+   *  error like every other failed transfer.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class TransferSIPParticipantResponse : pb::IMessage<TransferSIPParticipantResponse>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -16920,9 +17218,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sip_status" field.</summary>
     public const int SipStatusFieldNumber = 4;
     private global::Livekit.Server.Sdk.Dotnet.SIPStatus sipStatus_;
-    /// <summary>
-    /// Set when the outcome was reported by a SIP response.
-    /// </summary>
+    /**
+     * <summary>
+     *  Set when the outcome was reported by a SIP response.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPStatus SipStatus {
@@ -17202,9 +17502,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sip_call_id" field.</summary>
     public const int SipCallIdFieldNumber = 1;
     private string sipCallId_ = "";
-    /// <summary>
-    /// SIPParticipantInfo.sip_call_id or the sip.callID participant attribute.
-    /// </summary>
+    /**
+     * <summary>
+     *  SIPParticipantInfo.sip_call_id or the sip.callID participant attribute.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string SipCallId {
@@ -17404,9 +17706,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sip_call_id" field.</summary>
     public const int SipCallIdFieldNumber = 1;
     private string sipCallId_ = "";
-    /// <summary>
-    /// SIPParticipantInfo.sip_call_id or the sip.callID participant attribute.
-    /// </summary>
+    /**
+     * <summary>
+     *  SIPParticipantInfo.sip_call_id or the sip.callID participant attribute.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string SipCallId {
@@ -17641,9 +17945,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sip_call_id" field.</summary>
     public const int SipCallIdFieldNumber = 1;
     private string sipCallId_ = "";
-    /// <summary>
-    /// SIPParticipantInfo.sip_call_id or the sip.callID participant attribute.
-    /// </summary>
+    /**
+     * <summary>
+     *  SIPParticipantInfo.sip_call_id or the sip.callID participant attribute.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string SipCallId {
@@ -17794,9 +18100,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// Details of a failed SIP transfer, attached to the error.
-  /// </summary>
+  /**
+   * <summary>
+   *  Details of a failed SIP transfer, attached to the error.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SIPTransferError : pb::IMessage<SIPTransferError>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -17871,9 +18179,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sip_status" field.</summary>
     public const int SipStatusFieldNumber = 3;
     private global::Livekit.Server.Sdk.Dotnet.SIPStatus sipStatus_;
-    /// <summary>
-    /// Set when the outcome was reported by a SIP response.
-    /// </summary>
+    /**
+     * <summary>
+     *  Set when the outcome was reported by a SIP response.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SIPStatus SipStatus {
@@ -18216,9 +18526,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_id" field.</summary>
     public const int RoomIdFieldNumber = 4;
     private string roomId_ = "";
-    /// <summary>
-    /// ID of the current/previous room published to
-    /// </summary>
+    /**
+     * <summary>
+     *  ID of the current/previous room published to
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string RoomId {
@@ -20193,9 +20505,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "raw" field.</summary>
     public const int RawFieldNumber = 1;
-    /// <summary>
-    /// &lt;sip:user@sip.example.com:5060;transport=tcp>
-    /// </summary>
+    /**
+     * <summary>
+     *  &lt;sip:user@sip.example.com:5060;transport=tcp>
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Raw {
@@ -20504,9 +20818,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "raw" field.</summary>
     public const int RawFieldNumber = 1;
-    /// <summary>
-    /// &lt;sip:user@sip.example.com:5060;transport=tcp>
-    /// </summary>
+    /**
+     * <summary>
+     *  &lt;sip:user@sip.example.com:5060;transport=tcp>
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Raw {

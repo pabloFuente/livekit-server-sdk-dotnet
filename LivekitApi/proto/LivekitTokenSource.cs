@@ -106,9 +106,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static string RoomNameDefaultValue = "";
 
     private string roomName_;
-    /// <summary>
-    /// The name of the room being requested when generating credentials
-    /// </summary>
+    /**
+     * <summary>
+     *  The name of the room being requested when generating credentials
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string RoomName {
@@ -135,9 +137,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static string ParticipantNameDefaultValue = "";
 
     private string participantName_;
-    /// <summary>
-    /// The name of the participant being requested for this client when generating credentials
-    /// </summary>
+    /**
+     * <summary>
+     *  The name of the participant being requested for this client when generating credentials
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantName {
@@ -164,9 +168,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static string ParticipantIdentityDefaultValue = "";
 
     private string participantIdentity_;
-    /// <summary>
-    /// The identity of the participant being requested for this client when generating credentials
-    /// </summary>
+    /**
+     * <summary>
+     *  The identity of the participant being requested for this client when generating credentials
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantIdentity {
@@ -193,9 +199,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static string ParticipantMetadataDefaultValue = "";
 
     private string participantMetadata_;
-    /// <summary>
-    /// Any participant metadata being included along with the credentials generation operation
-    /// </summary>
+    /**
+     * <summary>
+     *  Any participant metadata being included along with the credentials generation operation
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantMetadata {
@@ -222,9 +230,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_participantAttributes_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 42);
     private readonly pbc::MapField<string, string> participantAttributes_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Any participant attributes being included along with the credentials generation operation
-    /// </summary>
+    /**
+     * <summary>
+     *  Any participant attributes being included along with the credentials generation operation
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> ParticipantAttributes {
@@ -234,11 +244,13 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_config" field.</summary>
     public const int RoomConfigFieldNumber = 6;
     private global::Livekit.Server.Sdk.Dotnet.RoomConfiguration roomConfig_;
-    /// <summary>
-    /// A RoomConfiguration object can be passed to request extra parameters should be included when
-    /// generating connection credentials - dispatching agents, defining egress settings, etc
-    /// More info: https://docs.livekit.io/home/get-started/authentication/#room-configuration
-    /// </summary>
+    /**
+     * <summary>
+     *  A RoomConfiguration object can be passed to request extra parameters should be included when
+     *  generating connection credentials - dispatching agents, defining egress settings, etc
+     *  More info: https://docs.livekit.io/home/get-started/authentication/#room-configuration
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.RoomConfiguration RoomConfig {

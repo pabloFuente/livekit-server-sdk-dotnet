@@ -378,62 +378,86 @@ namespace Livekit.Server.Sdk.Dotnet {
   }
 
   public enum EncodingOptionsPreset {
-    /// <summary>
-    ///  1280x720, 30fps, 3000kpbs, H.264_MAIN / OPUS
-    /// </summary>
+    /**
+     * <summary>
+     *   1280x720, 30fps, 3000kpbs, H.264_MAIN / OPUS
+     * </summary>
+     */
     [pbr::OriginalName("H264_720P_30")] H264720P30 = 0,
-    /// <summary>
-    ///  1280x720, 60fps, 4500kbps, H.264_MAIN / OPUS
-    /// </summary>
+    /**
+     * <summary>
+     *   1280x720, 60fps, 4500kbps, H.264_MAIN / OPUS
+     * </summary>
+     */
     [pbr::OriginalName("H264_720P_60")] H264720P60 = 1,
-    /// <summary>
-    /// 1920x1080, 30fps, 4500kbps, H.264_MAIN / OPUS
-    /// </summary>
+    /**
+     * <summary>
+     *  1920x1080, 30fps, 4500kbps, H.264_MAIN / OPUS
+     * </summary>
+     */
     [pbr::OriginalName("H264_1080P_30")] H2641080P30 = 2,
-    /// <summary>
-    /// 1920x1080, 60fps, 6000kbps, H.264_MAIN / OPUS
-    /// </summary>
+    /**
+     * <summary>
+     *  1920x1080, 60fps, 6000kbps, H.264_MAIN / OPUS
+     * </summary>
+     */
     [pbr::OriginalName("H264_1080P_60")] H2641080P60 = 3,
-    /// <summary>
-    ///  720x1280, 30fps, 3000kpbs, H.264_MAIN / OPUS
-    /// </summary>
+    /**
+     * <summary>
+     *   720x1280, 30fps, 3000kpbs, H.264_MAIN / OPUS
+     * </summary>
+     */
     [pbr::OriginalName("PORTRAIT_H264_720P_30")] PortraitH264720P30 = 4,
-    /// <summary>
-    ///  720x1280, 60fps, 4500kbps, H.264_MAIN / OPUS
-    /// </summary>
+    /**
+     * <summary>
+     *   720x1280, 60fps, 4500kbps, H.264_MAIN / OPUS
+     * </summary>
+     */
     [pbr::OriginalName("PORTRAIT_H264_720P_60")] PortraitH264720P60 = 5,
-    /// <summary>
-    /// 1080x1920, 30fps, 4500kbps, H.264_MAIN / OPUS
-    /// </summary>
+    /**
+     * <summary>
+     *  1080x1920, 30fps, 4500kbps, H.264_MAIN / OPUS
+     * </summary>
+     */
     [pbr::OriginalName("PORTRAIT_H264_1080P_30")] PortraitH2641080P30 = 6,
-    /// <summary>
-    /// 1080x1920, 60fps, 6000kbps, H.264_MAIN / OPUS
-    /// </summary>
+    /**
+     * <summary>
+     *  1080x1920, 60fps, 6000kbps, H.264_MAIN / OPUS
+     * </summary>
+     */
     [pbr::OriginalName("PORTRAIT_H264_1080P_60")] PortraitH2641080P60 = 7,
-    /// <summary>
-    /// Skip transcoding. Valid only when specifying a single track with MediaSource
-    /// </summary>
+    /**
+     * <summary>
+     *  Skip transcoding. Valid only when specifying a single track with MediaSource
+     * </summary>
+     */
     [pbr::OriginalName("PASSTHROUGH")] Passthrough = 8,
   }
 
   public enum EncodedFileType {
-    /// <summary>
-    /// file type chosen based on codecs
-    /// </summary>
+    /**
+     * <summary>
+     *  file type chosen based on codecs
+     * </summary>
+     */
     [pbr::OriginalName("DEFAULT_FILETYPE")] DefaultFiletype = 0,
     [pbr::OriginalName("MP4")] Mp4 = 1,
     [pbr::OriginalName("OGG")] Ogg = 2,
     [pbr::OriginalName("MP3")] Mp3 = 3,
-    /// <summary>
-    /// One channel per captured track
-    /// </summary>
+    /**
+     * <summary>
+     *  One channel per captured track
+     * </summary>
+     */
     [pbr::OriginalName("MCAP")] Mcap = 4,
   }
 
   public enum StreamProtocol {
-    /// <summary>
-    /// protocol chosen based on urls
-    /// </summary>
+    /**
+     * <summary>
+     *  protocol chosen based on urls
+     * </summary>
+     */
     [pbr::OriginalName("DEFAULT_PROTOCOL")] DefaultProtocol = 0,
     [pbr::OriginalName("RTMP")] Rtmp = 1,
     [pbr::OriginalName("SRT")] Srt = 2,
@@ -442,13 +466,17 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   public enum SegmentedFileProtocol {
     [pbr::OriginalName("DEFAULT_SEGMENTED_FILE_PROTOCOL")] DefaultSegmentedFileProtocol = 0,
-    /// <summary>
-    /// MPEG-TS segments
-    /// </summary>
+    /**
+     * <summary>
+     *  MPEG-TS segments
+     * </summary>
+     */
     [pbr::OriginalName("HLS_PROTOCOL")] HlsProtocol = 1,
-    /// <summary>
-    /// fragmented MP4 segments
-    /// </summary>
+    /**
+     * <summary>
+     *  fragmented MP4 segments
+     * </summary>
+     */
     [pbr::OriginalName("HLS_FMP4_PROTOCOL")] HlsFmp4Protocol = 2,
   }
 
@@ -460,9 +488,11 @@ namespace Livekit.Server.Sdk.Dotnet {
   public enum ImageFileSuffix {
     [pbr::OriginalName("IMAGE_SUFFIX_INDEX")] ImageSuffixIndex = 0,
     [pbr::OriginalName("IMAGE_SUFFIX_TIMESTAMP")] ImageSuffixTimestamp = 1,
-    /// <summary>
-    /// Do not append any suffix and overwrite the existing image with the latest
-    /// </summary>
+    /**
+     * <summary>
+     *  Do not append any suffix and overwrite the existing image with the latest
+     * </summary>
+     */
     [pbr::OriginalName("IMAGE_SUFFIX_NONE_OVERWRITE")] ImageSuffixNoneOverwrite = 2,
   }
 
@@ -650,9 +680,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.Output> _repeated_outputs_codec
         = pb::FieldCodec.ForMessage(58, global::Livekit.Server.Sdk.Dotnet.Output.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.Output> outputs_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.Output>();
-    /// <summary>
-    /// At least one required
-    /// </summary>
+    /**
+     * <summary>
+     *  At least one required
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.Output> Outputs {
@@ -662,9 +694,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "storage" field.</summary>
     public const int StorageFieldNumber = 8;
     private global::Livekit.Server.Sdk.Dotnet.StorageConfig storage_;
-    /// <summary>
-    /// Request-level storage default
-    /// </summary>
+    /**
+     * <summary>
+     *  Request-level storage default
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.StorageConfig Storage {
@@ -679,9 +713,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.WebhookConfig> _repeated_webhooks_codec
         = pb::FieldCodec.ForMessage(74, global::Livekit.Server.Sdk.Dotnet.WebhookConfig.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.WebhookConfig> webhooks_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.WebhookConfig>();
-    /// <summary>
-    /// Optional additional webhook config
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional additional webhook config
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.WebhookConfig> Webhooks {
@@ -1117,10 +1153,12 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// Room composite recording via layout template.
-  /// Service generates token, constructs recorder URL, awaits start signal.
-  /// </summary>
+  /**
+   * <summary>
+   *  Room composite recording via layout template.
+   *  Service generates token, constructs recorder URL, awaits start signal.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class TemplateSource : pb::IMessage<TemplateSource>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1430,9 +1468,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// Record a custom URL via headless browser.
-  /// </summary>
+  /**
+   * <summary>
+   *  Record a custom URL via headless browser.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class WebSource : pb::IMessage<WebSource>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1742,10 +1782,12 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// Capture tracks directly from a room via SDK.
-  /// Unifies deprecated Participant, TrackComposite, and Track egress.
-  /// </summary>
+  /**
+   * <summary>
+   *  Capture tracks directly from a room via SDK.
+   *  Unifies deprecated Participant, TrackComposite, and Track egress.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class MediaSource : pb::IMessage<MediaSource>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1844,9 +1886,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "videos" field.</summary>
     public const int VideosFieldNumber = 5;
-    /// <summary>
-    /// Multiple independent video tracks; requires an MCAP file output
-    /// </summary>
+    /**
+     * <summary>
+     *  Multiple independent video tracks; requires an MCAP file output
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.VideoConfig Videos {
@@ -2758,9 +2802,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "track_name" field.</summary>
     public const int TrackNameFieldNumber = 3;
     private string trackName_ = "";
-    /// <summary>
-    /// Narrows the match to tracks with this name; alone, matches it from any participant
-    /// </summary>
+    /**
+     * <summary>
+     *  Narrows the match to tracks with this name; alone, matches it from any participant
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string TrackName {
@@ -2773,9 +2819,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "exclude" field.</summary>
     public const int ExcludeFieldNumber = 4;
     private bool exclude_;
-    /// <summary>
-    /// Drop matching tracks, overriding capture_all and other matches
-    /// </summary>
+    /**
+     * <summary>
+     *  Drop matching tracks, overriding capture_all and other matches
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Exclude {
@@ -3024,10 +3072,12 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// Unified audio selection and channel routing.
-  /// Each route specifies both which audio to capture and which channel to output to.
-  /// </summary>
+  /**
+   * <summary>
+   *  Unified audio selection and channel routing.
+   *  Each route specifies both which audio to capture and which channel to output to.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class AudioConfig : pb::IMessage<AudioConfig>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3077,9 +3127,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "capture_all" field.</summary>
     public const int CaptureAllFieldNumber = 1;
     private bool captureAll_;
-    /// <summary>
-    /// If true, all unmatched audio is recorded to both channels
-    /// </summary>
+    /**
+     * <summary>
+     *  If true, all unmatched audio is recorded to both channels
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool CaptureAll {
@@ -3395,9 +3447,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "track_name" field.</summary>
     public const int TrackNameFieldNumber = 5;
     private string trackName_ = "";
-    /// <summary>
-    /// Narrows the match to tracks with this name; alone, matches it from any participant
-    /// </summary>
+    /**
+     * <summary>
+     *  Narrows the match to tracks with this name; alone, matches it from any participant
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string TrackName {
@@ -3410,9 +3464,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "exclude" field.</summary>
     public const int ExcludeFieldNumber = 6;
     private bool exclude_;
-    /// <summary>
-    /// Drop matching tracks, overriding capture_all and other routes
-    /// </summary>
+    /**
+     * <summary>
+     *  Drop matching tracks, overriding capture_all and other routes
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Exclude {
@@ -4058,9 +4114,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "track_name" field.</summary>
     public const int TrackNameFieldNumber = 3;
     private string trackName_ = "";
-    /// <summary>
-    /// Narrows the match to tracks with this name; alone, matches it from any participant
-    /// </summary>
+    /**
+     * <summary>
+     *  Narrows the match to tracks with this name; alone, matches it from any participant
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string TrackName {
@@ -4073,9 +4131,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "exclude" field.</summary>
     public const int ExcludeFieldNumber = 4;
     private bool exclude_;
-    /// <summary>
-    /// Drop matching tracks, overriding capture_all and other matches
-    /// </summary>
+    /**
+     * <summary>
+     *  Drop matching tracks, overriding capture_all and other matches
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Exclude {
@@ -4383,9 +4443,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "width" field.</summary>
     public const int WidthFieldNumber = 1;
     private int width_;
-    /// <summary>
-    /// (default 1920)
-    /// </summary>
+    /**
+     * <summary>
+     *  (default 1920)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int Width {
@@ -4398,9 +4460,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "height" field.</summary>
     public const int HeightFieldNumber = 2;
     private int height_;
-    /// <summary>
-    /// (default 1080)
-    /// </summary>
+    /**
+     * <summary>
+     *  (default 1080)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int Height {
@@ -4413,9 +4477,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "depth" field.</summary>
     public const int DepthFieldNumber = 3;
     private int depth_;
-    /// <summary>
-    /// (default 24)
-    /// </summary>
+    /**
+     * <summary>
+     *  (default 24)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int Depth {
@@ -4428,9 +4494,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "framerate" field.</summary>
     public const int FramerateFieldNumber = 4;
     private int framerate_;
-    /// <summary>
-    /// (default 30)
-    /// </summary>
+    /**
+     * <summary>
+     *  (default 30)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int Framerate {
@@ -4443,9 +4511,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "audio_codec" field.</summary>
     public const int AudioCodecFieldNumber = 5;
     private global::Livekit.Server.Sdk.Dotnet.AudioCodec audioCodec_ = global::Livekit.Server.Sdk.Dotnet.AudioCodec.DefaultAc;
-    /// <summary>
-    /// (default OPUS)
-    /// </summary>
+    /**
+     * <summary>
+     *  (default OPUS)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.AudioCodec AudioCodec {
@@ -4458,9 +4528,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "audio_bitrate" field.</summary>
     public const int AudioBitrateFieldNumber = 6;
     private int audioBitrate_;
-    /// <summary>
-    /// (default 128)
-    /// </summary>
+    /**
+     * <summary>
+     *  (default 128)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int AudioBitrate {
@@ -4473,9 +4545,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "audio_frequency" field.</summary>
     public const int AudioFrequencyFieldNumber = 7;
     private int audioFrequency_;
-    /// <summary>
-    /// (default 44100)
-    /// </summary>
+    /**
+     * <summary>
+     *  (default 44100)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int AudioFrequency {
@@ -4488,9 +4562,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "video_codec" field.</summary>
     public const int VideoCodecFieldNumber = 8;
     private global::Livekit.Server.Sdk.Dotnet.VideoCodec videoCodec_ = global::Livekit.Server.Sdk.Dotnet.VideoCodec.DefaultVc;
-    /// <summary>
-    /// (default H264_MAIN)
-    /// </summary>
+    /**
+     * <summary>
+     *  (default H264_MAIN)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.VideoCodec VideoCodec {
@@ -4503,9 +4579,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "video_bitrate" field.</summary>
     public const int VideoBitrateFieldNumber = 9;
     private int videoBitrate_;
-    /// <summary>
-    /// (default 4500)
-    /// </summary>
+    /**
+     * <summary>
+     *  (default 4500)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int VideoBitrate {
@@ -4518,9 +4596,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "key_frame_interval" field.</summary>
     public const int KeyFrameIntervalFieldNumber = 10;
     private double keyFrameInterval_;
-    /// <summary>
-    /// in seconds (default 4s for streaming, segment duration for segmented output, encoder default for files)
-    /// </summary>
+    /**
+     * <summary>
+     *  in seconds (default 4s for streaming, segment duration for segmented output, encoder default for files)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public double KeyFrameInterval {
@@ -4533,9 +4613,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "audio_quality" field.</summary>
     public const int AudioQualityFieldNumber = 11;
     private int audioQuality_;
-    /// <summary>
-    /// --- Deprecated ---
-    /// </summary>
+    /**
+     * <summary>
+     *  --- Deprecated ---
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -4549,9 +4631,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "video_quality" field.</summary>
     public const int VideoQualityFieldNumber = 12;
     private int videoQuality_;
-    /// <summary>
-    /// quality setting on video encoder
-    /// </summary>
+    /**
+     * <summary>
+     *  quality setting on video encoder
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -5065,9 +5149,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "images" field.</summary>
     public const int ImagesFieldNumber = 4;
-    /// <summary>
-    /// TODO: DataOutput data = 5;
-    /// </summary>
+    /**
+     * <summary>
+     *  TODO: DataOutput data = 5;
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.ImageOutput Images {
@@ -5081,9 +5167,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "storage" field.</summary>
     public const int StorageFieldNumber = 6;
     private global::Livekit.Server.Sdk.Dotnet.StorageConfig storage_;
-    /// <summary>
-    /// Per-output storage override (falls back to request, then server)
-    /// </summary>
+    /**
+     * <summary>
+     *  Per-output storage override (falls back to request, then server)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.StorageConfig Storage {
@@ -5419,10 +5507,12 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// Unified file output — replaces v1 EncodedFileOutput and DirectFileOutput.
-  /// Whether transcoded depends on encoding options on the request.
-  /// </summary>
+  /**
+   * <summary>
+   *  Unified file output — replaces v1 EncodedFileOutput and DirectFileOutput.
+   *  Whether transcoded depends on encoding options on the request.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class FileOutput : pb::IMessage<FileOutput>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -5745,9 +5835,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "protocol" field.</summary>
     public const int ProtocolFieldNumber = 1;
     private global::Livekit.Server.Sdk.Dotnet.StreamProtocol protocol_ = global::Livekit.Server.Sdk.Dotnet.StreamProtocol.DefaultProtocol;
-    /// <summary>
-    /// required
-    /// </summary>
+    /**
+     * <summary>
+     *  required
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.StreamProtocol Protocol {
@@ -5762,9 +5854,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_urls_codec
         = pb::FieldCodec.ForString(18);
     private readonly pbc::RepeatedField<string> urls_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// urls or destinations required
-    /// </summary>
+    /**
+     * <summary>
+     *  urls or destinations required
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> Urls {
@@ -5776,9 +5870,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.StreamDestination> _repeated_destinations_codec
         = pb::FieldCodec.ForMessage(26, global::Livekit.Server.Sdk.Dotnet.StreamDestination.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.StreamDestination> destinations_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.StreamDestination>();
-    /// <summary>
-    /// urls or destinations required
-    /// </summary>
+    /**
+     * <summary>
+     *  urls or destinations required
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.StreamDestination> Destinations {
@@ -6003,9 +6099,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "id" field.</summary>
     public const int IdFieldNumber = 1;
     private string id_ = "";
-    /// <summary>
-    /// required
-    /// </summary>
+    /**
+     * <summary>
+     *  required
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Id {
@@ -6018,9 +6116,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "url" field.</summary>
     public const int UrlFieldNumber = 2;
     private string url_ = "";
-    /// <summary>
-    /// required
-    /// </summary>
+    /**
+     * <summary>
+     *  required
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Url {
@@ -6195,9 +6295,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// Used to generate HLS segments or other kind of segmented output
-  /// </summary>
+  /**
+   * <summary>
+   *  Used to generate HLS segments or other kind of segmented output
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SegmentedFileOutput : pb::IMessage<SegmentedFileOutput>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -6267,9 +6369,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "protocol" field.</summary>
     public const int ProtocolFieldNumber = 1;
     private global::Livekit.Server.Sdk.Dotnet.SegmentedFileProtocol protocol_ = global::Livekit.Server.Sdk.Dotnet.SegmentedFileProtocol.DefaultSegmentedFileProtocol;
-    /// <summary>
-    /// (optional)
-    /// </summary>
+    /**
+     * <summary>
+     *  (optional)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SegmentedFileProtocol Protocol {
@@ -6282,9 +6386,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "filename_prefix" field.</summary>
     public const int FilenamePrefixFieldNumber = 2;
     private string filenamePrefix_ = "";
-    /// <summary>
-    /// (optional)
-    /// </summary>
+    /**
+     * <summary>
+     *  (optional)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string FilenamePrefix {
@@ -6297,9 +6403,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "playlist_name" field.</summary>
     public const int PlaylistNameFieldNumber = 3;
     private string playlistName_ = "";
-    /// <summary>
-    /// (optional)
-    /// </summary>
+    /**
+     * <summary>
+     *  (optional)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string PlaylistName {
@@ -6312,9 +6420,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "live_playlist_name" field.</summary>
     public const int LivePlaylistNameFieldNumber = 11;
     private string livePlaylistName_ = "";
-    /// <summary>
-    /// (optional, disabled if not provided). Path of a live playlist
-    /// </summary>
+    /**
+     * <summary>
+     *  (optional, disabled if not provided). Path of a live playlist
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string LivePlaylistName {
@@ -6327,9 +6437,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "segment_duration" field.</summary>
     public const int SegmentDurationFieldNumber = 4;
     private uint segmentDuration_;
-    /// <summary>
-    /// in seconds (optional)
-    /// </summary>
+    /**
+     * <summary>
+     *  in seconds (optional)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SegmentDuration {
@@ -6342,9 +6454,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "filename_suffix" field.</summary>
     public const int FilenameSuffixFieldNumber = 10;
     private global::Livekit.Server.Sdk.Dotnet.SegmentedFileSuffix filenameSuffix_ = global::Livekit.Server.Sdk.Dotnet.SegmentedFileSuffix.Index;
-    /// <summary>
-    /// (optional, default INDEX)
-    /// </summary>
+    /**
+     * <summary>
+     *  (optional, default INDEX)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SegmentedFileSuffix FilenameSuffix {
@@ -6357,9 +6471,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "disable_manifest" field.</summary>
     public const int DisableManifestFieldNumber = 8;
     private bool disableManifest_;
-    /// <summary>
-    /// disable upload of manifest file (default false)
-    /// </summary>
+    /**
+     * <summary>
+     *  disable upload of manifest file (default false)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool DisableManifest {
@@ -6878,9 +6994,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// Capture images at a specified interval
-  /// </summary>
+  /**
+   * <summary>
+   *  Capture images at a specified interval
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ImageOutput : pb::IMessage<ImageOutput>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -6950,9 +7068,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "capture_interval" field.</summary>
     public const int CaptureIntervalFieldNumber = 1;
     private uint captureInterval_;
-    /// <summary>
-    /// in seconds (required)
-    /// </summary>
+    /**
+     * <summary>
+     *  in seconds (required)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CaptureInterval {
@@ -6965,9 +7085,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "width" field.</summary>
     public const int WidthFieldNumber = 2;
     private int width_;
-    /// <summary>
-    /// (optional, defaults to track width)
-    /// </summary>
+    /**
+     * <summary>
+     *  (optional, defaults to track width)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int Width {
@@ -6980,9 +7102,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "height" field.</summary>
     public const int HeightFieldNumber = 3;
     private int height_;
-    /// <summary>
-    /// (optional, defaults to track height)
-    /// </summary>
+    /**
+     * <summary>
+     *  (optional, defaults to track height)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int Height {
@@ -6995,9 +7119,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "filename_prefix" field.</summary>
     public const int FilenamePrefixFieldNumber = 4;
     private string filenamePrefix_ = "";
-    /// <summary>
-    /// (optional)
-    /// </summary>
+    /**
+     * <summary>
+     *  (optional)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string FilenamePrefix {
@@ -7010,9 +7136,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "filename_suffix" field.</summary>
     public const int FilenameSuffixFieldNumber = 5;
     private global::Livekit.Server.Sdk.Dotnet.ImageFileSuffix filenameSuffix_ = global::Livekit.Server.Sdk.Dotnet.ImageFileSuffix.ImageSuffixIndex;
-    /// <summary>
-    /// (optional, default INDEX)
-    /// </summary>
+    /**
+     * <summary>
+     *  (optional, default INDEX)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.ImageFileSuffix FilenameSuffix {
@@ -7025,9 +7153,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "image_codec" field.</summary>
     public const int ImageCodecFieldNumber = 6;
     private global::Livekit.Server.Sdk.Dotnet.ImageCodec imageCodec_ = global::Livekit.Server.Sdk.Dotnet.ImageCodec.IcDefault;
-    /// <summary>
-    /// (optional)
-    /// </summary>
+    /**
+     * <summary>
+     *  (optional)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.ImageCodec ImageCodec {
@@ -7040,9 +7170,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "disable_manifest" field.</summary>
     public const int DisableManifestFieldNumber = 7;
     private bool disableManifest_;
-    /// <summary>
-    /// disable upload of manifest file (default false)
-    /// </summary>
+    /**
+     * <summary>
+     *  disable upload of manifest file (default false)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool DisableManifest {
@@ -8057,9 +8189,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "assume_role_arn" field.</summary>
     public const int AssumeRoleArnFieldNumber = 12;
     private string assumeRoleArn_ = "";
-    /// <summary>
-    /// ARN of the role to assume for file upload. Egress will make an AssumeRole API call using the provided access_key and secret to assume that role. On LiveKit cloud, this is only available on accounts that have the feature enabled
-    /// </summary>
+    /**
+     * <summary>
+     *  ARN of the role to assume for file upload. Egress will make an AssumeRole API call using the provided access_key and secret to assume that role. On LiveKit cloud, this is only available on accounts that have the feature enabled
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string AssumeRoleArn {
@@ -8072,9 +8206,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "assume_role_external_id" field.</summary>
     public const int AssumeRoleExternalIdFieldNumber = 13;
     private string assumeRoleExternalId_ = "";
-    /// <summary>
-    /// ExternalID to use when assuming role for upload
-    /// </summary>
+    /**
+     * <summary>
+     *  ExternalID to use when assuming role for upload
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string AssumeRoleExternalId {
@@ -8158,9 +8294,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "content_disposition" field.</summary>
     public const int ContentDispositionFieldNumber = 9;
     private string contentDisposition_ = "";
-    /// <summary>
-    /// Content-Disposition header
-    /// </summary>
+    /**
+     * <summary>
+     *  Content-Disposition header
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ContentDisposition {
@@ -8660,9 +8798,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "credentials" field.</summary>
     public const int CredentialsFieldNumber = 1;
     private string credentials_ = "";
-    /// <summary>
-    /// service account credentials serialized in JSON "credentials.json"
-    /// </summary>
+    /**
+     * <summary>
+     *  service account credentials serialized in JSON "credentials.json"
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Credentials {
@@ -9835,9 +9975,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_name" field.</summary>
     public const int RoomNameFieldNumber = 1;
     private string roomName_ = "";
-    /// <summary>
-    /// (optional, filter by room name)
-    /// </summary>
+    /**
+     * <summary>
+     *  (optional, filter by room name)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string RoomName {
@@ -9850,9 +9992,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "egress_id" field.</summary>
     public const int EgressIdFieldNumber = 2;
     private string egressId_ = "";
-    /// <summary>
-    /// (optional, filter by egress ID)
-    /// </summary>
+    /**
+     * <summary>
+     *  (optional, filter by egress ID)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string EgressId {
@@ -9865,9 +10009,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "active" field.</summary>
     public const int ActiveFieldNumber = 3;
     private bool active_;
-    /// <summary>
-    /// (optional, list active egress only)
-    /// </summary>
+    /**
+     * <summary>
+     *  (optional, list active egress only)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Active {
@@ -9880,9 +10026,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "page_token" field.</summary>
     public const int PageTokenFieldNumber = 4;
     private global::Livekit.Server.Sdk.Dotnet.TokenPagination pageToken_;
-    /// <summary>
-    /// next field id: 5
-    /// </summary>
+    /**
+     * <summary>
+     *  next field id: 5
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.TokenPagination PageToken {
@@ -10174,9 +10322,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "next_page_token" field.</summary>
     public const int NextPageTokenFieldNumber = 2;
     private global::Livekit.Server.Sdk.Dotnet.TokenPagination nextPageToken_;
-    /// <summary>
-    /// next field id: 3
-    /// </summary>
+    /**
+     * <summary>
+     *  next field id: 3
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.TokenPagination NextPageToken {
@@ -10768,9 +10918,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "room_composite" field.</summary>
     public const int RoomCompositeFieldNumber = 4;
-    /// <summary>
-    /// TODO: deprecate
-    /// </summary>
+    /**
+     * <summary>
+     *  TODO: deprecate
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.RoomCompositeEgressRequest RoomComposite {
@@ -12073,9 +12225,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "id" field.</summary>
     public const int IdFieldNumber = 9;
     private string id_ = "";
-    /// <summary>
-    /// StreamDestination.id this stream was started from; empty for plain urls
-    /// </summary>
+    /**
+     * <summary>
+     *  StreamDestination.id this stream was started from; empty for plain urls
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Id {
@@ -13675,9 +13829,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "preset" field.</summary>
     public const int PresetFieldNumber = 1;
-    /// <summary>
-    /// (default H264_720P_30)
-    /// </summary>
+    /**
+     * <summary>
+     *  (default H264_720P_30)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.EncodingOptionsPreset Preset {
@@ -13704,9 +13860,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "advanced" field.</summary>
     public const int AdvancedFieldNumber = 2;
-    /// <summary>
-    /// (optional)
-    /// </summary>
+    /**
+     * <summary>
+     *  (optional)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.EncodingOptions Advanced {
@@ -14037,9 +14195,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "filepath" field.</summary>
     public const int FilepathFieldNumber = 1;
     private string filepath_ = "";
-    /// <summary>
-    /// see docs for templating (default {track_id}-{time})
-    /// </summary>
+    /**
+     * <summary>
+     *  see docs for templating (default {track_id}-{time})
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Filepath {
@@ -14052,9 +14212,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "disable_manifest" field.</summary>
     public const int DisableManifestFieldNumber = 5;
     private bool disableManifest_;
-    /// <summary>
-    /// disables upload of json manifest file (default false)
-    /// </summary>
+    /**
+     * <summary>
+     *  disables upload of json manifest file (default false)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool DisableManifest {
@@ -14526,9 +14688,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "capture_data" field.</summary>
     public const int CaptureDataFieldNumber = 2;
     private bool captureData_;
-    /// <summary>
-    /// also record the participant's data tracks
-    /// </summary>
+    /**
+     * <summary>
+     *  also record the participant's data tracks
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool CaptureData {

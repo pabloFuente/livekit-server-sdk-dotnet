@@ -182,29 +182,39 @@ namespace Livekit.Server.Sdk.Dotnet {
     [pbr::OriginalName("JS_RUNNING")] JsRunning = 1,
     [pbr::OriginalName("JS_SUCCESS")] JsSuccess = 2,
     [pbr::OriginalName("JS_FAILED")] JsFailed = 3,
-    /// <summary>
-    /// the job ended before it was assigned to an agent
-    /// </summary>
+    /**
+     * <summary>
+     *  the job ended before it was assigned to an agent
+     * </summary>
+     */
     [pbr::OriginalName("JS_CANCELLED")] JsCancelled = 4,
   }
 
   public enum JobStateReason {
     [pbr::OriginalName("JSR_UNSPECIFIED")] JsrUnspecified = 0,
-    /// <summary>
-    /// no agent was available to accept the job
-    /// </summary>
+    /**
+     * <summary>
+     *  no agent was available to accept the job
+     * </summary>
+     */
     [pbr::OriginalName("JSR_NO_CAPACITY")] JsrNoCapacity = 1,
-    /// <summary>
-    /// the room closed before an agent was assigned
-    /// </summary>
+    /**
+     * <summary>
+     *  the room closed before an agent was assigned
+     * </summary>
+     */
     [pbr::OriginalName("JSR_ROOM_CLOSED")] JsrRoomClosed = 2,
-    /// <summary>
-    /// the dispatch was deleted before an agent was assigned
-    /// </summary>
+    /**
+     * <summary>
+     *  the dispatch was deleted before an agent was assigned
+     * </summary>
+     */
     [pbr::OriginalName("JSR_DISPATCH_DELETED")] JsrDispatchDeleted = 3,
-    /// <summary>
-    /// the job failed and is being dispatched again
-    /// </summary>
+    /**
+     * <summary>
+     *  the job failed and is being dispatched again
+     * </summary>
+     */
     [pbr::OriginalName("JSR_RETRYING")] JsrRetrying = 4,
   }
 
@@ -429,9 +439,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "created_at" field.</summary>
     public const int CreatedAtFieldNumber = 14;
     private long createdAt_;
-    /// <summary>
-    /// when the server created the job, in Unix nanoseconds
-    /// </summary>
+    /**
+     * <summary>
+     *  when the server created the job, in Unix nanoseconds
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long CreatedAt {
@@ -444,10 +456,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "thread_id" field.</summary>
     public const int ThreadIdFieldNumber = 15;
     private string threadId_ = "";
-    /// <summary>
-    /// The agent thread (an AT_ id, see agent/livekit_agent_thread.proto) the dispatched job's
-    /// call reads and writes. Empty means the call keeps no durable thread.
-    /// </summary>
+    /**
+     * <summary>
+     *  The agent thread (an AT_ id, see agent/livekit_agent_thread.proto) the dispatched job's
+     *  call reads and writes. Empty means the call keeps no durable thread.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ThreadId {
@@ -1111,9 +1125,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "reason" field.</summary>
     public const int ReasonFieldNumber = 9;
     private global::Livekit.Server.Sdk.Dotnet.JobStateReason reason_ = global::Livekit.Server.Sdk.Dotnet.JobStateReason.JsrUnspecified;
-    /// <summary>
-    /// why the job has no agent, for JS_PENDING and JS_CANCELLED jobs
-    /// </summary>
+    /**
+     * <summary>
+     *  why the job has no agent, for JS_PENDING and JS_CANCELLED jobs
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.JobStateReason Reason {
@@ -1126,9 +1142,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "accepted_at" field.</summary>
     public const int AcceptedAtFieldNumber = 10;
     private long acceptedAt_;
-    /// <summary>
-    /// when the server received the worker's accept for this attempt, in Unix nanoseconds
-    /// </summary>
+    /**
+     * <summary>
+     *  when the server received the worker's accept for this attempt, in Unix nanoseconds
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long AcceptedAt {
@@ -1141,9 +1159,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "assigned_at" field.</summary>
     public const int AssignedAtFieldNumber = 11;
     private long assignedAt_;
-    /// <summary>
-    /// when the server sent the assignment for this attempt, in Unix nanoseconds
-    /// </summary>
+    /**
+     * <summary>
+     *  when the server sent the assignment for this attempt, in Unix nanoseconds
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long AssignedAt {
@@ -1156,9 +1176,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "attempts" field.</summary>
     public const int AttemptsFieldNumber = 12;
     private uint attempts_;
-    /// <summary>
-    /// attempts assigned to a worker so far, the current one included
-    /// </summary>
+    /**
+     * <summary>
+     *  attempts assigned to a worker so far, the current one included
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Attempts {
@@ -1171,9 +1193,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "first_started_at" field.</summary>
     public const int FirstStartedAtFieldNumber = 13;
     private long firstStartedAt_;
-    /// <summary>
-    /// started_at of the first attempt assigned to a worker, in Unix nanoseconds
-    /// </summary>
+    /**
+     * <summary>
+     *  started_at of the first attempt assigned to a worker, in Unix nanoseconds
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long FirstStartedAt {
@@ -1186,11 +1210,13 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "agent_failed_attempts_ns" field.</summary>
     public const int AgentFailedAttemptsNsFieldNumber = 14;
     private long agentFailedAttemptsNs_;
-    /// <summary>
-    /// time spent in attempts the agent's own code failed before the agent
-    /// joined, as an entrypoint that fails before it connects: from each such
-    /// attempt's start to the next attempt's start, in nanoseconds
-    /// </summary>
+    /**
+     * <summary>
+     *  time spent in attempts the agent's own code failed before the agent
+     *  joined, as an entrypoint that fails before it connects: from each such
+     *  attempt's start to the next attempt's start, in nanoseconds
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long AgentFailedAttemptsNs {
@@ -1203,9 +1229,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "workers_asked" field.</summary>
     public const int WorkersAskedFieldNumber = 15;
     private uint workersAsked_;
-    /// <summary>
-    /// workers asked to take this attempt, the one that took it included
-    /// </summary>
+    /**
+     * <summary>
+     *  workers asked to take this attempt, the one that took it included
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint WorkersAsked {
@@ -1218,10 +1246,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "join_reported_at" field.</summary>
     public const int JoinReportedAtFieldNumber = 16;
     private long joinReportedAt_;
-    /// <summary>
-    /// when a room node wrote the job's join report as connected, cancelled or
-    /// failed, in Unix nanoseconds. Another room node does not write it again.
-    /// </summary>
+    /**
+     * <summary>
+     *  when a room node wrote the job's join report as connected, cancelled or
+     *  failed, in Unix nanoseconds. Another room node does not write it again.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long JoinReportedAt {
@@ -1234,11 +1264,13 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "join_abandoned_at" field.</summary>
     public const int JoinAbandonedAtFieldNumber = 17;
     private long joinAbandonedAt_;
-    /// <summary>
-    /// when a room node wrote the job's join report as an abandoned join that
-    /// counts, in Unix nanoseconds. Another room node does not write a second
-    /// abandoned join, but still writes a connected one.
-    /// </summary>
+    /**
+     * <summary>
+     *  when a room node wrote the job's join report as an abandoned join that
+     *  counts, in Unix nanoseconds. Another room node does not write a second
+     *  abandoned join, but still writes a connected one.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long JoinAbandonedAt {
@@ -1773,9 +1805,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// from Worker to Server
-  /// </summary>
+  /**
+   * <summary>
+   *  from Worker to Server
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class WorkerMessage : pb::IMessage<WorkerMessage>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1849,9 +1883,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "register" field.</summary>
     public const int RegisterFieldNumber = 1;
-    /// <summary>
-    /// agent workers need to register themselves with the server first
-    /// </summary>
+    /**
+     * <summary>
+     *  agent workers need to register themselves with the server first
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.RegisterWorkerRequest Register {
@@ -1864,9 +1900,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "availability" field.</summary>
     public const int AvailabilityFieldNumber = 2;
-    /// <summary>
-    /// worker confirms to server that it's available for a job, or declines it
-    /// </summary>
+    /**
+     * <summary>
+     *  worker confirms to server that it's available for a job, or declines it
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.AvailabilityResponse Availability {
@@ -1879,9 +1917,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "update_worker" field.</summary>
     public const int UpdateWorkerFieldNumber = 3;
-    /// <summary>
-    /// worker can update its status to the server, including taking itself out of the pool
-    /// </summary>
+    /**
+     * <summary>
+     *  worker can update its status to the server, including taking itself out of the pool
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.UpdateWorkerStatus UpdateWorker {
@@ -1894,9 +1934,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "update_job" field.</summary>
     public const int UpdateJobFieldNumber = 4;
-    /// <summary>
-    /// job can send status updates to the server, useful for tracking progress
-    /// </summary>
+    /**
+     * <summary>
+     *  job can send status updates to the server, useful for tracking progress
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.UpdateJobStatus UpdateJob {
@@ -1945,9 +1987,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "create_job_token" field.</summary>
     public const int CreateJobTokenFieldNumber = 8;
-    /// <summary>
-    /// a running job asks the server to sign an access token for it
-    /// </summary>
+    /**
+     * <summary>
+     *  a running job asks the server to sign an access token for it
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.CreateJobTokenRequest CreateJobToken {
@@ -2403,9 +2447,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// from Server to Worker
-  /// </summary>
+  /**
+   * <summary>
+   *  from Server to Worker
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ServerMessage : pb::IMessage<ServerMessage>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -2476,9 +2522,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "register" field.</summary>
     public const int RegisterFieldNumber = 1;
-    /// <summary>
-    /// server confirms the registration, from this moment on, the worker is considered active
-    /// </summary>
+    /**
+     * <summary>
+     *  server confirms the registration, from this moment on, the worker is considered active
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.RegisterWorkerResponse Register {
@@ -2491,9 +2539,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "availability" field.</summary>
     public const int AvailabilityFieldNumber = 2;
-    /// <summary>
-    /// server asks worker to confirm availability for a job
-    /// </summary>
+    /**
+     * <summary>
+     *  server asks worker to confirm availability for a job
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.AvailabilityRequest Availability {
@@ -2542,10 +2592,12 @@ namespace Livekit.Server.Sdk.Dotnet {
 
     /// <summary>Field number for the "go_away" field.</summary>
     public const int GoAwayFieldNumber = 6;
-    /// <summary>
-    /// the server is draining this control connection: re-register elsewhere,
-    /// in-flight agent HTTP streams run to completion
-    /// </summary>
+    /**
+     * <summary>
+     *  the server is draining this control connection: re-register elsewhere,
+     *  in-flight agent HTTP streams run to completion
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.AgentHttp.Types.GoAway GoAway {
@@ -3855,10 +3907,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.AgentHttp.Types.AgentEndpoint> _repeated_endpoints_codec
         = pb::FieldCodec.ForMessage(82, global::Livekit.Server.Sdk.Dotnet.AgentHttp.Types.AgentEndpoint.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.AgentHttp.Types.AgentEndpoint> endpoints_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.AgentHttp.Types.AgentEndpoint>();
-    /// <summary>
-    /// HTTP endpoints this worker serves through the data plane, in route order.
-    /// Empty means the worker exposes no endpoints and needs no data connections.
-    /// </summary>
+    /**
+     * <summary>
+     *  HTTP endpoints this worker serves through the data plane, in route order.
+     *  Empty means the worker exposes no endpoints and needs no data connections.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.AgentHttp.Types.AgentEndpoint> Endpoints {
@@ -3868,10 +3922,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "instance_id" field.</summary>
     public const int InstanceIdFieldNumber = 11;
     private string instanceId_ = "";
-    /// <summary>
-    /// random per process; a re-registration with a new instance_id supersedes the
-    /// previous epoch and closes its remaining connections
-    /// </summary>
+    /**
+     * <summary>
+     *  random per process; a re-registration with a new instance_id supersedes the
+     *  previous epoch and closes its remaining connections
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string InstanceId {
@@ -3884,9 +3940,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "endpoint_protocol" field.</summary>
     public const int EndpointProtocolFieldNumber = 12;
     private uint endpointProtocol_;
-    /// <summary>
-    /// highest data-plane protocol version the worker supports; 0 = unsupported
-    /// </summary>
+    /**
+     * <summary>
+     *  highest data-plane protocol version the worker supports; 0 = unsupported
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EndpointProtocol {
@@ -4326,9 +4384,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "endpoint_settings" field.</summary>
     public const int EndpointSettingsFieldNumber = 4;
     private global::Livekit.Server.Sdk.Dotnet.AgentHttp.Types.AgentEndpointSettings endpointSettings_;
-    /// <summary>
-    /// present iff the registration carried endpoints and the server supports the data plane
-    /// </summary>
+    /**
+     * <summary>
+     *  present iff the registration carried endpoints and the server supports the data plane
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.AgentHttp.Types.AgentEndpointSettings EndpointSettings {
@@ -4596,9 +4656,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_jobIds_codec
         = pb::FieldCodec.ForString(18);
     private readonly pbc::RepeatedField<string> jobIds_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// string job_id = 1 [deprecated = true];
-    /// </summary>
+    /**
+     * <summary>
+     *  string job_id = 1 [deprecated = true];
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> JobIds {
@@ -4610,10 +4672,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.Job> _repeated_jobs_codec
         = pb::FieldCodec.ForMessage(26, global::Livekit.Server.Sdk.Dotnet.Job.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.Job> jobs_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.Job>();
-    /// <summary>
-    /// the jobs in job_ids as they were assigned, with state.participant_identity
-    /// set to the identity the worker accepted them with
-    /// </summary>
+    /**
+     * <summary>
+     *  the jobs in job_ids as they were assigned, with state.participant_identity
+     *  set to the identity the worker accepted them with
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.Job> Jobs {
@@ -4826,10 +4890,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "resuming" field.</summary>
     public const int ResumingFieldNumber = 2;
     private bool resuming_;
-    /// <summary>
-    /// True when the job was previously assigned to another worker but has been
-    /// migrated due to different reasons (e.g. worker failure, job migration)
-    /// </summary>
+    /**
+     * <summary>
+     *  True when the job was previously assigned to another worker but has been
+     *  migrated due to different reasons (e.g. worker failure, job migration)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Resuming {
@@ -5154,9 +5220,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_participantAttributes_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 58);
     private readonly pbc::MapField<string, string> participantAttributes_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// NEXT_ID: 9
-    /// </summary>
+    /**
+     * <summary>
+     *  NEXT_ID: 9
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> ParticipantAttributes {
@@ -5525,9 +5593,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "status" field.</summary>
     public const int StatusFieldNumber = 2;
     private global::Livekit.Server.Sdk.Dotnet.JobStatus status_ = global::Livekit.Server.Sdk.Dotnet.JobStatus.JsPending;
-    /// <summary>
-    /// The worker can indicate the job end by either specifying SUCCESS or FAILED
-    /// </summary>
+    /**
+     * <summary>
+     *  The worker can indicate the job end by either specifying SUCCESS or FAILED
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.JobStatus Status {
@@ -5540,9 +5610,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "error" field.</summary>
     public const int ErrorFieldNumber = 3;
     private string error_ = "";
-    /// <summary>
-    /// metadata shown on the dashboard, useful for debugging
-    /// </summary>
+    /**
+     * <summary>
+     *  metadata shown on the dashboard, useful for debugging
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Error {
@@ -5555,9 +5627,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "join_timing" field.</summary>
     public const int JoinTimingFieldNumber = 4;
     private global::Livekit.Server.Sdk.Dotnet.JobJoinTiming joinTiming_;
-    /// <summary>
-    /// set once the agent has connected to the room
-    /// </summary>
+    /**
+     * <summary>
+     *  set once the agent has connected to the room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.JobJoinTiming JoinTiming {
@@ -5789,11 +5863,13 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// Instants of one agent join on the worker host's monotonic clock, in microseconds. The
-  /// clock origin is arbitrary, so only differences between these values carry meaning on
-  /// their own. The worker and its job processes share this clock.
-  /// </summary>
+  /**
+   * <summary>
+   *  Instants of one agent join on the worker host's monotonic clock, in microseconds. The
+   *  clock origin is arbitrary, so only differences between these values carry meaning on
+   *  their own. The worker and its job processes share this clock.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class JobJoinTiming : pb::IMessage<JobJoinTiming>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -5849,9 +5925,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "offer_received_us" field.</summary>
     public const int OfferReceivedUsFieldNumber = 1;
     private long offerReceivedUs_;
-    /// <summary>
-    /// availability request received
-    /// </summary>
+    /**
+     * <summary>
+     *  availability request received
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long OfferReceivedUs {
@@ -5864,9 +5942,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "accepted_us" field.</summary>
     public const int AcceptedUsFieldNumber = 2;
     private long acceptedUs_;
-    /// <summary>
-    /// request handler accepted the job
-    /// </summary>
+    /**
+     * <summary>
+     *  request handler accepted the job
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long AcceptedUs {
@@ -5879,9 +5959,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "assignment_received_us" field.</summary>
     public const int AssignmentReceivedUsFieldNumber = 3;
     private long assignmentReceivedUs_;
-    /// <summary>
-    /// job assignment received
-    /// </summary>
+    /**
+     * <summary>
+     *  job assignment received
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long AssignmentReceivedUs {
@@ -5894,9 +5976,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "launched_us" field.</summary>
     public const int LaunchedUsFieldNumber = 4;
     private long launchedUs_;
-    /// <summary>
-    /// a job process was handed the job
-    /// </summary>
+    /**
+     * <summary>
+     *  a job process was handed the job
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long LaunchedUs {
@@ -5909,9 +5993,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "launch_warm" field.</summary>
     public const int LaunchWarmFieldNumber = 5;
     private bool launchWarm_;
-    /// <summary>
-    /// an idle process took the job; false means one was spawned
-    /// </summary>
+    /**
+     * <summary>
+     *  an idle process took the job; false means one was spawned
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool LaunchWarm {
@@ -5924,9 +6010,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "entrypoint_started_us" field.</summary>
     public const int EntrypointStartedUsFieldNumber = 6;
     private long entrypointStartedUs_;
-    /// <summary>
-    /// the agent's entrypoint started
-    /// </summary>
+    /**
+     * <summary>
+     *  the agent's entrypoint started
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long EntrypointStartedUs {
@@ -5939,9 +6027,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "connect_called_us" field.</summary>
     public const int ConnectCalledUsFieldNumber = 7;
     private long connectCalledUs_;
-    /// <summary>
-    /// the agent called room connect
-    /// </summary>
+    /**
+     * <summary>
+     *  the agent called room connect
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long ConnectCalledUs {
@@ -5954,9 +6044,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "connected_us" field.</summary>
     public const int ConnectedUsFieldNumber = 8;
     private long connectedUs_;
-    /// <summary>
-    /// the agent's primary transport connected
-    /// </summary>
+    /**
+     * <summary>
+     *  the agent's primary transport connected
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long ConnectedUs {
@@ -6380,9 +6472,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "draining" field.</summary>
     public const int DrainingFieldNumber = 5;
     private bool draining_;
-    /// <summary>
-    /// worker wants no new streams; existing streams run to completion
-    /// </summary>
+    /**
+     * <summary>
+     *  worker wants no new streams; existing streams run to completion
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Draining {
@@ -6395,10 +6489,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "seq" field.</summary>
     public const int SeqFieldNumber = 6;
     private ulong seq_;
-    /// <summary>
-    /// monotonic per registration; status updates may interleave across connections
-    /// and a stale report must not regress newer state
-    /// </summary>
+    /**
+     * <summary>
+     *  monotonic per registration; status updates may interleave across connections
+     *  and a stale report must not regress newer state
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong Seq {
@@ -7188,9 +7284,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "request_id" field.</summary>
     public const int RequestIdFieldNumber = 1;
     private string requestId_ = "";
-    /// <summary>
-    /// echoed in the response
-    /// </summary>
+    /**
+     * <summary>
+     *  echoed in the response
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string RequestId {
@@ -7215,10 +7313,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "claims" field.</summary>
     public const int ClaimsFieldNumber = 3;
     private string claims_ = "";
-    /// <summary>
-    /// The claims of the token the job wants, as JSON, in the same shape as an
-    /// access token's payload: identity, name, attributes, video, sip, and so on.
-    /// </summary>
+    /**
+     * <summary>
+     *  The claims of the token the job wants, as JSON, in the same shape as an
+     *  access token's payload: identity, name, attributes, video, sip, and so on.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Claims {
@@ -7492,9 +7592,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "expires_at" field.</summary>
     public const int ExpiresAtFieldNumber = 3;
     private long expiresAt_;
-    /// <summary>
-    /// Unix seconds
-    /// </summary>
+    /**
+     * <summary>
+     *  Unix seconds
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long ExpiresAt {
@@ -7507,9 +7609,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "error" field.</summary>
     public const int ErrorFieldNumber = 4;
     private string error_ = "";
-    /// <summary>
-    /// empty on success; otherwise why the token was refused, naming any refused claim
-    /// </summary>
+    /**
+     * <summary>
+     *  empty on success; otherwise why the token was refused, naming any refused claim
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Error {
@@ -7732,50 +7836,52 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// ----- agent HTTP endpoints data plane -----
-  ///
-  /// AgentHttp namespaces the data plane: workers expose HTTP endpoints served at
-  /// /agents/{agent_name}/{deployment}/{path} without binding any local listener.
-  /// The worker opens ONE WebTransport (QUIC) session to /agent that carries both
-  /// its control stream (the same WorkerMessage/ServerMessage exchange as the
-  /// WebSocket control connection, length-delimited) and every HTTP exchange: the
-  /// node opens one bidirectional QUIC stream per request. QUIC provides the
-  /// multiplexing and per-stream flow control, so there is no credit accounting
-  /// and no attach handshake.
-  ///
-  /// Each exchange stream is:
-  ///
-  ///   [len:u32be][StreamPreamble]   the only LiveKit framing
-  ///   [ ... opaque bytes ... ]      one HTTP/1.1 exchange, to FIN or RESET_STREAM
-  ///
-  /// After the preamble the stream is byte-transparent: the node writes a
-  /// canonical HTTP/1.1 request and the worker replies with an HTTP/1.1 response,
-  /// each parsed by whatever HTTP implementation the side already has. A WebSocket
-  /// upgrade is therefore an ordinary request whose response is a 101, after which
-  /// the stream is a byte pipe. The protocol evolves by version negotiation at
-  /// registration, so the preamble carries no version of its own.
-  ///
-  /// Bodies use ordinary HTTP/1.1 framing, Content-Length or chunked, and are
-  /// unbounded: a body may be many gigabytes and must be streamed. Request and
-  /// response size limits are policy for the layer above.
-  ///
-  /// How one direction ends:
-  ///
-  ///   success             end of message per the body's own framing, then FIN.
-  ///   failed mid-body     chunked trailer fields x-lk-completion and x-lk-error,
-  ///                       in band, so the outcome cannot race the bytes it
-  ///                       describes.
-  ///   failed before any   RESET_STREAM carrying an HttpStreamResetCode, sound
-  ///   bytes               only here, where nothing is in flight.
-  ///
-  /// FIN before the body's own framing says it is complete is truncation, and a
-  /// receiver must surface it as such.
-  ///
-  /// The x-lk- header prefix is reserved for this signalling in both directions.
-  /// A node strips it from client-supplied request headers, so a client cannot
-  /// forge one, and strips it from responses, so it never reaches the end client.
-  /// </summary>
+  /**
+   * <summary>
+   *  ----- agent HTTP endpoints data plane -----
+   * 
+   *  AgentHttp namespaces the data plane: workers expose HTTP endpoints served at
+   *  /agents/{agent_name}/{deployment}/{path} without binding any local listener.
+   *  The worker opens ONE WebTransport (QUIC) session to /agent that carries both
+   *  its control stream (the same WorkerMessage/ServerMessage exchange as the
+   *  WebSocket control connection, length-delimited) and every HTTP exchange: the
+   *  node opens one bidirectional QUIC stream per request. QUIC provides the
+   *  multiplexing and per-stream flow control, so there is no credit accounting
+   *  and no attach handshake.
+   * 
+   *  Each exchange stream is:
+   * 
+   *    [len:u32be][StreamPreamble]   the only LiveKit framing
+   *    [ ... opaque bytes ... ]      one HTTP/1.1 exchange, to FIN or RESET_STREAM
+   * 
+   *  After the preamble the stream is byte-transparent: the node writes a
+   *  canonical HTTP/1.1 request and the worker replies with an HTTP/1.1 response,
+   *  each parsed by whatever HTTP implementation the side already has. A WebSocket
+   *  upgrade is therefore an ordinary request whose response is a 101, after which
+   *  the stream is a byte pipe. The protocol evolves by version negotiation at
+   *  registration, so the preamble carries no version of its own.
+   * 
+   *  Bodies use ordinary HTTP/1.1 framing, Content-Length or chunked, and are
+   *  unbounded: a body may be many gigabytes and must be streamed. Request and
+   *  response size limits are policy for the layer above.
+   * 
+   *  How one direction ends:
+   * 
+   *    success             end of message per the body's own framing, then FIN.
+   *    failed mid-body     chunked trailer fields x-lk-completion and x-lk-error,
+   *                        in band, so the outcome cannot race the bytes it
+   *                        describes.
+   *    failed before any   RESET_STREAM carrying an HttpStreamResetCode, sound
+   *    bytes               only here, where nothing is in flight.
+   * 
+   *  FIN before the body's own framing says it is complete is truncation, and a
+   *  receiver must surface it as such.
+   * 
+   *  The x-lk- header prefix is reserved for this signalling in both directions.
+   *  A node strips it from client-supplied request headers, so a client cannot
+   *  forge one, and strips it from responses, so it never reaches the end client.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class AgentHttp : pb::IMessage<AgentHttp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -7942,45 +8048,59 @@ namespace Livekit.Server.Sdk.Dotnet {
     public static partial class Types {
       public enum AgentEndpointKind {
         [pbr::OriginalName("AEK_HTTP")] AekHttp = 0,
-        /// <summary>
-        /// reserved for future text-mode endpoints
-        /// </summary>
+        /**
+         * <summary>
+         *  reserved for future text-mode endpoints
+         * </summary>
+         */
         [pbr::OriginalName("AEK_TEXT")] AekText = 1,
       }
 
-      /// <summary>
-      /// why a stream was reset before any HTTP bytes flowed. This travels as the
-      /// QUIC RESET_STREAM / STOP_SENDING error code, so it is a number with no room
-      /// for detail: the reason string is logged by the side that reset and joined
-      /// to this by request_id. An outcome after bytes have flowed travels in
-      /// trailers instead, where it cannot race them.
-      /// </summary>
+      /**
+       * <summary>
+       *  why a stream was reset before any HTTP bytes flowed. This travels as the
+       *  QUIC RESET_STREAM / STOP_SENDING error code, so it is a number with no room
+       *  for detail: the reason string is logged by the side that reset and joined
+       *  to this by request_id. An outcome after bytes have flowed travels in
+       *  trailers instead, where it cannot race them.
+       * </summary>
+       */
       public enum HttpStreamResetCode {
-        /// <summary>
-        /// no information. The ordinary cancel code, sent whenever a stream is torn
-        /// down without a specific outcome, so it must stay the zero value and must
-        /// not imply that anything was or was not applied.
-        /// </summary>
+        /**
+         * <summary>
+         *  no information. The ordinary cancel code, sent whenever a stream is torn
+         *  down without a specific outcome, so it must stay the zero value and must
+         *  not imply that anything was or was not applied.
+         * </summary>
+         */
         [pbr::OriginalName("HSR_ABORT")] HsrAbort = 0,
-        /// <summary>
-        /// the worker aborted before any application code observed the request, so
-        /// nothing was applied and the exchange is safe to retry. Requires that the
-        /// application was never entered; a 404 it returned is an ordinary response.
-        /// </summary>
+        /**
+         * <summary>
+         *  the worker aborted before any application code observed the request, so
+         *  nothing was applied and the exchange is safe to retry. Requires that the
+         *  application was never entered; a 404 it returned is an ordinary response.
+         * </summary>
+         */
         [pbr::OriginalName("HSR_REFUSED")] HsrRefused = 1,
-        /// <summary>
-        /// the application was entered and then failed before producing a response
-        /// head; side effects may already have happened, so this is not safe to
-        /// retry.
-        /// </summary>
+        /**
+         * <summary>
+         *  the application was entered and then failed before producing a response
+         *  head; side effects may already have happened, so this is not safe to
+         *  retry.
+         * </summary>
+         */
         [pbr::OriginalName("HSR_INTERNAL")] HsrInternal = 2,
-        /// <summary>
-        /// the deadline elapsed before a response head was produced
-        /// </summary>
+        /**
+         * <summary>
+         *  the deadline elapsed before a response head was produced
+         * </summary>
+         */
         [pbr::OriginalName("HSR_TIMEOUT")] HsrTimeout = 3,
-        /// <summary>
-        /// the peer's bytes were not valid HTTP/1.1
-        /// </summary>
+        /**
+         * <summary>
+         *  the peer's bytes were not valid HTTP/1.1
+         * </summary>
+         */
         [pbr::OriginalName("HSR_PROTOCOL")] HsrProtocol = 4,
       }
 
@@ -8035,11 +8155,13 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "path" field.</summary>
         public const int PathFieldNumber = 1;
         private string path_ = "";
-        /// <summary>
-        /// starlette-style path template rooted at '/': {name} (one segment, default),
-        /// {name:int}, {name:float}, {name:uuid} (constrained single segments),
-        /// {name:path} (multi-segment). Custom converters are rejected.
-        /// </summary>
+        /**
+         * <summary>
+         *  starlette-style path template rooted at '/': {name} (one segment, default),
+         *  {name:int}, {name:float}, {name:uuid} (constrained single segments),
+         *  {name:path} (multi-segment). Custom converters are rejected.
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public string Path {
@@ -8054,10 +8176,12 @@ namespace Livekit.Server.Sdk.Dotnet {
         private static readonly pb::FieldCodec<string> _repeated_methods_codec
             = pb::FieldCodec.ForString(18);
         private readonly pbc::RepeatedField<string> methods_ = new pbc::RepeatedField<string>();
-        /// <summary>
-        /// uppercase, exactly as the application routes them (FastAPI does not imply
-        /// HEAD from GET)
-        /// </summary>
+        /**
+         * <summary>
+         *  uppercase, exactly as the application routes them (FastAPI does not imply
+         *  HEAD from GET)
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public pbc::RepeatedField<string> Methods {
@@ -8079,9 +8203,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "public" field.</summary>
         public const int PublicFieldNumber = 4;
         private bool public_;
-        /// <summary>
-        /// reachable without a project token
-        /// </summary>
+        /**
+         * <summary>
+         *  reachable without a project token
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public bool Public {
@@ -8294,11 +8420,13 @@ namespace Livekit.Server.Sdk.Dotnet {
 
       }
 
-      /// <summary>
-      /// registration-level settings negotiated on the control connection, returned
-      /// in RegisterWorkerResponse when the worker declares endpoints and the server
-      /// supports the data plane.
-      /// </summary>
+      /**
+       * <summary>
+       *  registration-level settings negotiated on the control connection, returned
+       *  in RegisterWorkerResponse when the worker declares endpoints and the server
+       *  supports the data plane.
+       * </summary>
+       */
       [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
       public sealed partial class AgentEndpointSettings : pb::IMessage<AgentEndpointSettings>
       #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -8347,10 +8475,12 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "protocol" field.</summary>
         public const int ProtocolFieldNumber = 1;
         private uint protocol_;
-        /// <summary>
-        /// the negotiated data-plane protocol version; the worker speaks exactly this
-        /// or closes the session
-        /// </summary>
+        /**
+         * <summary>
+         *  the negotiated data-plane protocol version; the worker speaks exactly this
+         *  or closes the session
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public uint Protocol {
@@ -8501,11 +8631,13 @@ namespace Livekit.Server.Sdk.Dotnet {
 
       }
 
-      /// <summary>
-      /// the first thing on every exchange stream, node -> worker. It carries only
-      /// what the worker cannot derive from the HTTP bytes that follow and what it
-      /// must not infer from client-supplied headers - identity above all.
-      /// </summary>
+      /**
+       * <summary>
+       *  the first thing on every exchange stream, node -> worker. It carries only
+       *  what the worker cannot derive from the HTTP bytes that follow and what it
+       *  must not infer from client-supplied headers - identity above all.
+       * </summary>
+       */
       [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
       public sealed partial class StreamPreamble : pb::IMessage<StreamPreamble>
       #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -8560,10 +8692,12 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "kind" field.</summary>
         public const int KindFieldNumber = 1;
         private global::Livekit.Server.Sdk.Dotnet.AgentHttp.Types.AgentEndpointKind kind_ = global::Livekit.Server.Sdk.Dotnet.AgentHttp.Types.AgentEndpointKind.AekHttp;
-        /// <summary>
-        /// what the bytes after this preamble are. A field rather than a framing
-        /// tag, so a new stream semantic costs no new mechanism.
-        /// </summary>
+        /**
+         * <summary>
+         *  what the bytes after this preamble are. A field rather than a framing
+         *  tag, so a new stream semantic costs no new mechanism.
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public global::Livekit.Server.Sdk.Dotnet.AgentHttp.Types.AgentEndpointKind Kind {
@@ -8588,10 +8722,12 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "authorized" field.</summary>
         public const int AuthorizedFieldNumber = 3;
         private bool authorized_;
-        /// <summary>
-        /// the caller holds agent-endpoint call permission for this agent and
-        /// deployment. Always true on a non-public route.
-        /// </summary>
+        /**
+         * <summary>
+         *  the caller holds agent-endpoint call permission for this agent and
+         *  deployment. Always true on a non-public route.
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public bool Authorized {
@@ -8604,9 +8740,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "route" field.</summary>
         public const int RouteFieldNumber = 4;
         private string route_ = "";
-        /// <summary>
-        /// the manifest template that matched, e.g. "/items/{id}"
-        /// </summary>
+        /**
+         * <summary>
+         *  the manifest template that matched, e.g. "/items/{id}"
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public string Route {
@@ -8619,10 +8757,12 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "timeout_ms" field.</summary>
         public const int TimeoutMsFieldNumber = 5;
         private uint timeoutMs_;
-        /// <summary>
-        /// relative, because node and worker clocks are not synchronized. 0 imposes
-        /// no deadline.
-        /// </summary>
+        /**
+         * <summary>
+         *  relative, because node and worker clocks are not synchronized. 0 imposes
+         *  no deadline.
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public uint TimeoutMs {
@@ -8635,9 +8775,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "client_addr" field.</summary>
         public const int ClientAddrFieldNumber = 6;
         private string clientAddr_ = "";
-        /// <summary>
-        /// end client address, host only
-        /// </summary>
+        /**
+         * <summary>
+         *  end client address, host only
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public string ClientAddr {
@@ -8650,9 +8792,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "scheme" field.</summary>
         public const int SchemeFieldNumber = 7;
         private string scheme_ = "";
-        /// <summary>
-        /// "http" or "https" as the end client saw it; not derivable worker-side
-        /// </summary>
+        /**
+         * <summary>
+         *  "http" or "https" as the end client saw it; not derivable worker-side
+         * </summary>
+         */
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public string Scheme {
@@ -8947,10 +9091,12 @@ namespace Livekit.Server.Sdk.Dotnet {
 
       }
 
-      /// <summary>
-      /// the server is draining: the worker should re-register elsewhere; in-flight
-      /// HTTP exchanges run to completion
-      /// </summary>
+      /**
+       * <summary>
+       *  the server is draining: the worker should re-register elsewhere; in-flight
+       *  HTTP exchanges run to completion
+       * </summary>
+       */
       [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
       public sealed partial class GoAway : pb::IMessage<GoAway>
       #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE

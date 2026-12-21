@@ -40,40 +40,50 @@ namespace Livekit.Server.Sdk.Dotnet.Exposure {
   }
   /// <summary>Holder for extension identifiers generated from the top level of exposure/options.proto</summary>
   public static partial class OptionsExtensions {
-    /// <summary>
-    /// 1285 to 1294 are LiveKit's range in the global extension registry.
-    /// </summary>
+    /**
+     * <summary>
+     *  1285 to 1294 are LiveKit's range in the global extension registry.
+     * </summary>
+     */
     public static readonly pb::Extension<global::Google.Protobuf.Reflection.FieldOptions, global::Livekit.Server.Sdk.Dotnet.Exposure.Hide> Hide =
       new pb::Extension<global::Google.Protobuf.Reflection.FieldOptions, global::Livekit.Server.Sdk.Dotnet.Exposure.Hide>(1289, pb::FieldCodec.ForEnum(10312, x => (int) x, x => (global::Livekit.Server.Sdk.Dotnet.Exposure.Hide) x, global::Livekit.Server.Sdk.Dotnet.Exposure.Hide.Unspecified));
   }
 
   #region Enums
-  /// <summary>
-  /// Which public surfaces leave out a field. It is separate from
-  /// logger.sensitivity, which controls only what the logs record. A generator or
-  /// a server that serves one of these surfaces reads the option and applies it.
-  /// Internal services and the SDKs still take and return the field.
-  ///
-  /// The values are ordered: each one hides the field from every surface that
-  /// the values before it hide.
-  /// </summary>
+  /**
+   * <summary>
+   *  Which public surfaces leave out a field. It is separate from
+   *  logger.sensitivity, which controls only what the logs record. A generator or
+   *  a server that serves one of these surfaces reads the option and applies it.
+   *  Internal services and the SDKs still take and return the field.
+   * 
+   *  The values are ordered: each one hides the field from every surface that
+   *  the values before it hide.
+   * </summary>
+   */
   public enum Hide {
-    /// <summary>
-    /// Unannotated default: every surface shows the field.
-    /// </summary>
+    /**
+     * <summary>
+     *  Unannotated default: every surface shows the field.
+     * </summary>
+     */
     [pbr::OriginalName("HIDE_UNSPECIFIED")] Unspecified = 0,
-    /// <summary>
-    /// Left out of the tools that an AI agent calls, such as an MCP server: the
-    /// tool schemas, the arguments that a tool takes, and the results that it
-    /// returns. Use it for a credential that must not reach the context of a
-    /// model, such as a password or an access key.
-    /// </summary>
+    /**
+     * <summary>
+     *  Left out of the tools that an AI agent calls, such as an MCP server: the
+     *  tool schemas, the arguments that a tool takes, and the results that it
+     *  returns. Use it for a credential that must not reach the context of a
+     *  model, such as a password or an access key.
+     * </summary>
+     */
     [pbr::OriginalName("HIDE_AGENT_TOOLS")] AgentTools = 1,
-    /// <summary>
-    /// Not part of the public API: left out of the agent tools and of the
-    /// published API reference, such as an OpenAPI spec. The public API refuses a
-    /// request that sets the field and leaves it out of each response.
-    /// </summary>
+    /**
+     * <summary>
+     *  Not part of the public API: left out of the agent tools and of the
+     *  published API reference, such as an OpenAPI spec. The public API refuses a
+     *  request that sets the field and leaves it out of each response.
+     * </summary>
+     */
     [pbr::OriginalName("HIDE_AGENT_TOOLS_AND_API")] AgentToolsAndApi = 2,
   }
 

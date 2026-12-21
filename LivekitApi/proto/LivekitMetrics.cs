@@ -89,89 +89,131 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
   #region Enums
-  /// <summary>
-  /// index from [0: MAX_LABEL_PREDEFINED_MAX_VALUE) are for predefined labels (`MetricLabel`)
-  /// </summary>
+  /**
+   * <summary>
+   *  index from [0: MAX_LABEL_PREDEFINED_MAX_VALUE) are for predefined labels (`MetricLabel`)
+   * </summary>
+   */
   public enum MetricLabel {
-    /// <summary>
-    /// time to first token from LLM
-    /// </summary>
+    /**
+     * <summary>
+     *  time to first token from LLM
+     * </summary>
+     */
     [pbr::OriginalName("AGENTS_LLM_TTFT")] AgentsLlmTtft = 0,
-    /// <summary>
-    /// time to final transcription
-    /// </summary>
+    /**
+     * <summary>
+     *  time to final transcription
+     * </summary>
+     */
     [pbr::OriginalName("AGENTS_STT_TTFT")] AgentsSttTtft = 1,
-    /// <summary>
-    /// time to first byte
-    /// </summary>
+    /**
+     * <summary>
+     *  time to first byte
+     * </summary>
+     */
     [pbr::OriginalName("AGENTS_TTS_TTFB")] AgentsTtsTtfb = 2,
-    /// <summary>
-    /// Number of video freezes
-    /// </summary>
+    /**
+     * <summary>
+     *  Number of video freezes
+     * </summary>
+     */
     [pbr::OriginalName("CLIENT_VIDEO_SUBSCRIBER_FREEZE_COUNT")] ClientVideoSubscriberFreezeCount = 3,
-    /// <summary>
-    /// total duration of freezes
-    /// </summary>
+    /**
+     * <summary>
+     *  total duration of freezes
+     * </summary>
+     */
     [pbr::OriginalName("CLIENT_VIDEO_SUBSCRIBER_TOTAL_FREEZE_DURATION")] ClientVideoSubscriberTotalFreezeDuration = 4,
-    /// <summary>
-    /// number of video pauses
-    /// </summary>
+    /**
+     * <summary>
+     *  number of video pauses
+     * </summary>
+     */
     [pbr::OriginalName("CLIENT_VIDEO_SUBSCRIBER_PAUSE_COUNT")] ClientVideoSubscriberPauseCount = 5,
-    /// <summary>
-    /// total duration of pauses
-    /// </summary>
+    /**
+     * <summary>
+     *  total duration of pauses
+     * </summary>
+     */
     [pbr::OriginalName("CLIENT_VIDEO_SUBSCRIBER_TOTAL_PAUSES_DURATION")] ClientVideoSubscriberTotalPausesDuration = 6,
-    /// <summary>
-    /// number of concealed (synthesized) audio samples
-    /// </summary>
+    /**
+     * <summary>
+     *  number of concealed (synthesized) audio samples
+     * </summary>
+     */
     [pbr::OriginalName("CLIENT_AUDIO_SUBSCRIBER_CONCEALED_SAMPLES")] ClientAudioSubscriberConcealedSamples = 7,
-    /// <summary>
-    /// number of silent concealed samples
-    /// </summary>
+    /**
+     * <summary>
+     *  number of silent concealed samples
+     * </summary>
+     */
     [pbr::OriginalName("CLIENT_AUDIO_SUBSCRIBER_SILENT_CONCEALED_SAMPLES")] ClientAudioSubscriberSilentConcealedSamples = 8,
-    /// <summary>
-    /// number of concealment events
-    /// </summary>
+    /**
+     * <summary>
+     *  number of concealment events
+     * </summary>
+     */
     [pbr::OriginalName("CLIENT_AUDIO_SUBSCRIBER_CONCEALMENT_EVENTS")] ClientAudioSubscriberConcealmentEvents = 9,
-    /// <summary>
-    /// number of interruptions
-    /// </summary>
+    /**
+     * <summary>
+     *  number of interruptions
+     * </summary>
+     */
     [pbr::OriginalName("CLIENT_AUDIO_SUBSCRIBER_INTERRUPTION_COUNT")] ClientAudioSubscriberInterruptionCount = 10,
-    /// <summary>
-    /// total duration of interruptions
-    /// </summary>
+    /**
+     * <summary>
+     *  total duration of interruptions
+     * </summary>
+     */
     [pbr::OriginalName("CLIENT_AUDIO_SUBSCRIBER_TOTAL_INTERRUPTION_DURATION")] ClientAudioSubscriberTotalInterruptionDuration = 11,
-    /// <summary>
-    /// total time spent in jitter buffer
-    /// </summary>
+    /**
+     * <summary>
+     *  total time spent in jitter buffer
+     * </summary>
+     */
     [pbr::OriginalName("CLIENT_SUBSCRIBER_JITTER_BUFFER_DELAY")] ClientSubscriberJitterBufferDelay = 12,
-    /// <summary>
-    /// total time spent in jitter buffer
-    /// </summary>
+    /**
+     * <summary>
+     *  total time spent in jitter buffer
+     * </summary>
+     */
     [pbr::OriginalName("CLIENT_SUBSCRIBER_JITTER_BUFFER_EMITTED_COUNT")] ClientSubscriberJitterBufferEmittedCount = 13,
-    /// <summary>
-    /// total duration spent in bandwidth quality limitation
-    /// </summary>
+    /**
+     * <summary>
+     *  total duration spent in bandwidth quality limitation
+     * </summary>
+     */
     [pbr::OriginalName("CLIENT_VIDEO_PUBLISHER_QUALITY_LIMITATION_DURATION_BANDWIDTH")] ClientVideoPublisherQualityLimitationDurationBandwidth = 14,
-    /// <summary>
-    /// total duration spent in cpu quality limitation
-    /// </summary>
+    /**
+     * <summary>
+     *  total duration spent in cpu quality limitation
+     * </summary>
+     */
     [pbr::OriginalName("CLIENT_VIDEO_PUBLISHER_QUALITY_LIMITATION_DURATION_CPU")] ClientVideoPublisherQualityLimitationDurationCpu = 15,
-    /// <summary>
-    /// total duration spent in other quality limitation
-    /// </summary>
+    /**
+     * <summary>
+     *  total duration spent in other quality limitation
+     * </summary>
+     */
     [pbr::OriginalName("CLIENT_VIDEO_PUBLISHER_QUALITY_LIMITATION_DURATION_OTHER")] ClientVideoPublisherQualityLimitationDurationOther = 16,
-    /// <summary>
-    /// Publisher RTT (participant -> server)
-    /// </summary>
+    /**
+     * <summary>
+     *  Publisher RTT (participant -> server)
+     * </summary>
+     */
     [pbr::OriginalName("PUBLISHER_RTT")] PublisherRtt = 17,
-    /// <summary>
-    /// RTT between publisher node and subscriber node (could involve intermedia node(s))
-    /// </summary>
+    /**
+     * <summary>
+     *  RTT between publisher node and subscriber node (could involve intermedia node(s))
+     * </summary>
+     */
     [pbr::OriginalName("SERVER_MESH_RTT")] ServerMeshRtt = 18,
-    /// <summary>
-    /// Subscribe RTT (server -> participant)
-    /// </summary>
+    /**
+     * <summary>
+     *  Subscribe RTT (server -> participant)
+     * </summary>
+     */
     [pbr::OriginalName("SUBSCRIBER_RTT")] SubscriberRtt = 19,
     [pbr::OriginalName("METRIC_LABEL_PREDEFINED_MAX_VALUE")] PredefinedMaxValue = 4096,
   }
@@ -231,9 +273,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "timestamp_ms" field.</summary>
     public const int TimestampMsFieldNumber = 1;
     private long timestampMs_;
-    /// <summary>
-    /// time at which this batch is sent based on a monotonic clock (millisecond resolution)
-    /// </summary>
+    /**
+     * <summary>
+     *  time at which this batch is sent based on a monotonic clock (millisecond resolution)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long TimestampMs {
@@ -260,14 +304,16 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<string> _repeated_strData_codec
         = pb::FieldCodec.ForString(26);
     private readonly pbc::RepeatedField<string> strData_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// To avoid repeating string values, we store them in a separate list and reference them by index
-    /// This is useful for storing participant identities, track names, etc.
-    /// There is also a predefined list of labels that can be used to reference common metrics.
-    /// They have reserved indices from 0 to (METRIC_LABEL_PREDEFINED_MAX_VALUE - 1).
-    /// Indexes pointing at str_data should start from METRIC_LABEL_PREDEFINED_MAX_VALUE,
-    /// such that str_data[0] == index of METRIC_LABEL_PREDEFINED_MAX_VALUE.
-    /// </summary>
+    /**
+     * <summary>
+     *  To avoid repeating string values, we store them in a separate list and reference them by index
+     *  This is useful for storing participant identities, track names, etc.
+     *  There is also a predefined list of labels that can be used to reference common metrics.
+     *  They have reserved indices from 0 to (METRIC_LABEL_PREDEFINED_MAX_VALUE - 1).
+     *  Indexes pointing at str_data should start from METRIC_LABEL_PREDEFINED_MAX_VALUE,
+     *  such that str_data[0] == index of METRIC_LABEL_PREDEFINED_MAX_VALUE.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> StrData {
@@ -564,10 +610,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "label" field.</summary>
     public const int LabelFieldNumber = 1;
     private uint label_;
-    /// <summary>
-    /// Metric name e.g "speech_probablity". The string value is not directly stored in the message, but referenced by index
-    /// in the `str_data` field of `MetricsBatch`
-    /// </summary>
+    /**
+     * <summary>
+     *  Metric name e.g "speech_probablity". The string value is not directly stored in the message, but referenced by index
+     *  in the `str_data` field of `MetricsBatch`
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Label {
@@ -580,9 +628,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_identity" field.</summary>
     public const int ParticipantIdentityFieldNumber = 2;
     private uint participantIdentity_;
-    /// <summary>
-    /// index into `str_data`
-    /// </summary>
+    /**
+     * <summary>
+     *  index into `str_data`
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ParticipantIdentity {
@@ -595,9 +645,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "track_sid" field.</summary>
     public const int TrackSidFieldNumber = 3;
     private uint trackSid_;
-    /// <summary>
-    /// index into `str_data`
-    /// </summary>
+    /**
+     * <summary>
+     *  index into `str_data`
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TrackSid {
@@ -621,9 +673,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "rid" field.</summary>
     public const int RidFieldNumber = 5;
     private uint rid_;
-    /// <summary>
-    /// index into 'str_data'
-    /// </summary>
+    /**
+     * <summary>
+     *  index into 'str_data'
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Rid {
@@ -910,9 +964,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "timestamp_ms" field.</summary>
     public const int TimestampMsFieldNumber = 1;
     private long timestampMs_;
-    /// <summary>
-    /// time of metric based on a monotonic clock (in milliseconds)
-    /// </summary>
+    /**
+     * <summary>
+     *  time of metric based on a monotonic clock (in milliseconds)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long TimestampMs {
@@ -1214,9 +1270,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_identity" field.</summary>
     public const int ParticipantIdentityFieldNumber = 2;
     private uint participantIdentity_;
-    /// <summary>
-    /// index into `str_data`
-    /// </summary>
+    /**
+     * <summary>
+     *  index into `str_data`
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ParticipantIdentity {
@@ -1229,9 +1287,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "track_sid" field.</summary>
     public const int TrackSidFieldNumber = 3;
     private uint trackSid_;
-    /// <summary>
-    /// index into `str_data`
-    /// </summary>
+    /**
+     * <summary>
+     *  index into `str_data`
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TrackSid {
@@ -1244,9 +1304,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "start_timestamp_ms" field.</summary>
     public const int StartTimestampMsFieldNumber = 4;
     private long startTimestampMs_;
-    /// <summary>
-    /// start time of event based on a monotonic clock (in milliseconds)
-    /// </summary>
+    /**
+     * <summary>
+     *  start time of event based on a monotonic clock (in milliseconds)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long StartTimestampMs {
@@ -1261,9 +1323,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private readonly static long EndTimestampMsDefaultValue = 0L;
 
     private long endTimestampMs_;
-    /// <summary>
-    /// end time of event based on a monotonic clock (in milliseconds), if needed
-    /// </summary>
+    /**
+     * <summary>
+     *  end time of event based on a monotonic clock (in milliseconds), if needed
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long EndTimestampMs {
@@ -1325,9 +1389,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "rid" field.</summary>
     public const int RidFieldNumber = 9;
     private uint rid_;
-    /// <summary>
-    /// index into 'str_data'
-    /// </summary>
+    /**
+     * <summary>
+     *  index into 'str_data'
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Rid {
@@ -1757,9 +1823,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "duration" field.</summary>
     public const int DurationFieldNumber = 3;
     private ulong duration_;
-    /// <summary>
-    /// milliseconds
-    /// </summary>
+    /**
+     * <summary>
+     *  milliseconds
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong Duration {
@@ -1831,9 +1899,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "simulated" field.</summary>
     public const int SimulatedFieldNumber = 9;
     private bool simulated_;
-    /// <summary>
-    /// session is a simulation; the collector skips PII redaction for it unless redaction_enabled is set
-    /// </summary>
+    /**
+     * <summary>
+     *  session is a simulation; the collector skips PII redaction for it unless redaction_enabled is set
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Simulated {
@@ -1846,9 +1916,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "redaction_enabled" field.</summary>
     public const int RedactionEnabledFieldNumber = 10;
     private bool redactionEnabled_;
-    /// <summary>
-    /// force PII redaction on for this session (only ever enables, never disables)
-    /// </summary>
+    /**
+     * <summary>
+     *  force PII redaction on for this session (only ever enables, never disables)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool RedactionEnabled {
@@ -1861,11 +1933,13 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "session_summary" field.</summary>
     public const int SessionSummaryFieldNumber = 11;
     private string sessionSummary_ = "";
-    /// <summary>
-    /// JSON object of session facts for agent evals, at most 16 KiB. Its schema is
-    /// evalschema/session-summary.schema.json in livekit/cloud-protocol. The collector
-    /// stores it without reading individual keys.
-    /// </summary>
+    /**
+     * <summary>
+     *  JSON object of session facts for agent evals, at most 16 KiB. Its schema is
+     *  evalschema/session-summary.schema.json in livekit/cloud-protocol. The collector
+     *  stores it without reading individual keys.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string SessionSummary {

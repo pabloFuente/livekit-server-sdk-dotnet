@@ -169,9 +169,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "whatsapp_phone_number_id" field.</summary>
     public const int WhatsappPhoneNumberIdFieldNumber = 1;
     private string whatsappPhoneNumberId_ = "";
-    /// <summary>
-    /// Required - The phone number id of the business that is initiating the call
-    /// </summary>
+    /**
+     * <summary>
+     *  Required - The phone number id of the business that is initiating the call
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string WhatsappPhoneNumberId {
@@ -184,9 +186,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "whatsapp_to_phone_number" field.</summary>
     public const int WhatsappToPhoneNumberFieldNumber = 2;
     private string whatsappToPhoneNumber_ = "";
-    /// <summary>
-    /// Required - The number of the user that is supossed to receive the call
-    /// </summary>
+    /**
+     * <summary>
+     *  Required - The number of the user that is supossed to receive the call
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string WhatsappToPhoneNumber {
@@ -199,9 +203,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "whatsapp_api_key" field.</summary>
     public const int WhatsappApiKeyFieldNumber = 3;
     private string whatsappApiKey_ = "";
-    /// <summary>
-    /// Required - The API key of the business that is initiating the call
-    /// </summary>
+    /**
+     * <summary>
+     *  Required - The API key of the business that is initiating the call
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string WhatsappApiKey {
@@ -214,9 +220,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "whatsapp_cloud_api_version" field.</summary>
     public const int WhatsappCloudApiVersionFieldNumber = 12;
     private string whatsappCloudApiVersion_ = "";
-    /// <summary>
-    /// Required - WhatsApp Cloud API version, eg: 23.0, 24.0, etc.
-    /// </summary>
+    /**
+     * <summary>
+     *  Required - WhatsApp Cloud API version, eg: 23.0, 24.0, etc.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string WhatsappCloudApiVersion {
@@ -229,9 +237,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "whatsapp_biz_opaque_callback_data" field.</summary>
     public const int WhatsappBizOpaqueCallbackDataFieldNumber = 4;
     private string whatsappBizOpaqueCallbackData_ = "";
-    /// <summary>
-    /// Optional - An arbitrary string you can pass in that is useful for tracking and logging purposes.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional - An arbitrary string you can pass in that is useful for tracking and logging purposes.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string WhatsappBizOpaqueCallbackData {
@@ -244,9 +254,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_name" field.</summary>
     public const int RoomNameFieldNumber = 5;
     private string roomName_ = "";
-    /// <summary>
-    /// Optional - What LiveKit room should this participant be connected too
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional - What LiveKit room should this participant be connected too
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string RoomName {
@@ -261,9 +273,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch> _repeated_agents_codec
         = pb::FieldCodec.ForMessage(50, global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch> agents_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch>();
-    /// <summary>
-    /// Optional - Agents to dispatch the call to
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional - Agents to dispatch the call to
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch> Agents {
@@ -273,10 +287,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_identity" field.</summary>
     public const int ParticipantIdentityFieldNumber = 7;
     private string participantIdentity_ = "";
-    /// <summary>
-    /// Optional - Identity of the participant in LiveKit room
-    /// This is used for logging purposes, so it is advised to not put PII in this field.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional - Identity of the participant in LiveKit room
+     *  This is used for logging purposes, so it is advised to not put PII in this field.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantIdentity {
@@ -289,9 +305,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_name" field.</summary>
     public const int ParticipantNameFieldNumber = 8;
     private string participantName_ = "";
-    /// <summary>
-    /// Optional - Name of the participant in LiveKit room
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional - Name of the participant in LiveKit room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantName {
@@ -304,9 +322,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_metadata" field.</summary>
     public const int ParticipantMetadataFieldNumber = 9;
     private string participantMetadata_ = "";
-    /// <summary>
-    /// Optional - User-defined metadata. Will be attached to a created Participant in the room.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional - User-defined metadata. Will be attached to a created Participant in the room.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantMetadata {
@@ -321,9 +341,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_participantAttributes_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 82);
     private readonly pbc::MapField<string, string> participantAttributes_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Optional - User-defined attributes. Will be attached to a created Participant in the room.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional - User-defined attributes. Will be attached to a created Participant in the room.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> ParticipantAttributes {
@@ -333,9 +355,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "destination_country" field.</summary>
     public const int DestinationCountryFieldNumber = 11;
     private string destinationCountry_ = "";
-    /// <summary>
-    /// Optional - Country where the call terminates as ISO 3166-1 alpha-2 (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). This will be used by the livekit infrastructure to route calls.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional - Country where the call terminates as ISO 3166-1 alpha-2 (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). This will be used by the livekit infrastructure to route calls.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string DestinationCountry {
@@ -348,9 +372,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "ringing_timeout" field.</summary>
     public const int RingingTimeoutFieldNumber = 13;
     private global::Google.Protobuf.WellKnownTypes.Duration ringingTimeout_;
-    /// <summary>
-    /// Max time for the callee to answer the call.
-    /// </summary>
+    /**
+     * <summary>
+     *  Max time for the callee to answer the call.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Google.Protobuf.WellKnownTypes.Duration RingingTimeout {
@@ -827,9 +853,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "whatsapp_call_id" field.</summary>
     public const int WhatsappCallIdFieldNumber = 1;
     private string whatsappCallId_ = "";
-    /// <summary>
-    /// Call ID sent by Meta
-    /// </summary>
+    /**
+     * <summary>
+     *  Call ID sent by Meta
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string WhatsappCallId {
@@ -842,9 +870,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_name" field.</summary>
     public const int RoomNameFieldNumber = 2;
     private string roomName_ = "";
-    /// <summary>
-    /// The name of the LiveKit room that the call is connected to
-    /// </summary>
+    /**
+     * <summary>
+     *  The name of the LiveKit room that the call is connected to
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string RoomName {
@@ -1069,9 +1099,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "whatsapp_call_id" field.</summary>
     public const int WhatsappCallIdFieldNumber = 1;
     private string whatsappCallId_ = "";
-    /// <summary>
-    /// Required - Call ID sent by Meta
-    /// </summary>
+    /**
+     * <summary>
+     *  Required - Call ID sent by Meta
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string WhatsappCallId {
@@ -1084,11 +1116,13 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "whatsapp_api_key" field.</summary>
     public const int WhatsappApiKeyFieldNumber = 2;
     private string whatsappApiKey_ = "";
-    /// <summary>
-    /// The API key of the whatsapp business.
-    /// Required if the DisconnectReason is BUSINESS_INITIATED.
-    /// Optional for  USER_INITIATED as no API call to WhatsApp is needed.
-    /// </summary>
+    /**
+     * <summary>
+     *  The API key of the whatsapp business.
+     *  Required if the DisconnectReason is BUSINESS_INITIATED.
+     *  Optional for  USER_INITIATED as no API call to WhatsApp is needed.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string WhatsappApiKey {
@@ -1101,9 +1135,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "disconnect_reason" field.</summary>
     public const int DisconnectReasonFieldNumber = 3;
     private global::Livekit.Server.Sdk.Dotnet.DisconnectWhatsAppCallRequest.Types.DisconnectReason disconnectReason_ = global::Livekit.Server.Sdk.Dotnet.DisconnectWhatsAppCallRequest.Types.DisconnectReason.BusinessInitiated;
-    /// <summary>
-    /// The reason for disconnecting the call
-    /// </summary>
+    /**
+     * <summary>
+     *  The reason for disconnecting the call
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.DisconnectWhatsAppCallRequest.Types.DisconnectReason DisconnectReason {
@@ -1306,17 +1342,21 @@ namespace Livekit.Server.Sdk.Dotnet {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static partial class Types {
       public enum DisconnectReason {
-        /// <summary>
-        /// The call is being disconnected by the business
-        /// </summary>
+        /**
+         * <summary>
+         *  The call is being disconnected by the business
+         * </summary>
+         */
         [pbr::OriginalName("BUSINESS_INITIATED")] BusinessInitiated = 0,
-        /// <summary>
-        /// The call is disconnected by the user.
-        /// This can be tracked as part of call terminate webhook
-        /// https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/user-initiated-calls#call-terminate-webhook
-        /// Note that this webhook will also be sent when the call is disconnected by the business.
-        /// Calling the API twice in such cases will result in an error.
-        /// </summary>
+        /**
+         * <summary>
+         *  The call is disconnected by the user.
+         *  This can be tracked as part of call terminate webhook
+         *  https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/user-initiated-calls#call-terminate-webhook
+         *  Note that this webhook will also be sent when the call is disconnected by the business.
+         *  Calling the API twice in such cases will result in an error.
+         * </summary>
+         */
         [pbr::OriginalName("USER_INITIATED")] UserInitiated = 1,
       }
 
@@ -1536,9 +1576,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "whatsapp_call_id" field.</summary>
     public const int WhatsappCallIdFieldNumber = 1;
     private string whatsappCallId_ = "";
-    /// <summary>
-    /// Required - Call ID sent by Meta
-    /// </summary>
+    /**
+     * <summary>
+     *  Required - Call ID sent by Meta
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string WhatsappCallId {
@@ -1551,10 +1593,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sdp" field.</summary>
     public const int SdpFieldNumber = 2;
     private global::Livekit.Server.Sdk.Dotnet.SessionDescription sdp_;
-    /// <summary>
-    /// Required - The call connect webhook comes with SDP from Meta
-    /// It is the answer SDP for a business initiated call
-    /// </summary>
+    /**
+     * <summary>
+     *  Required - The call connect webhook comes with SDP from Meta
+     *  It is the answer SDP for a business initiated call
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SessionDescription Sdp {
@@ -1567,9 +1611,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "wait_until_answered" field.</summary>
     public const int WaitUntilAnsweredFieldNumber = 3;
     private bool waitUntilAnswered_;
-    /// <summary>
-    /// Wait for the answer for the call before returning.
-    /// </summary>
+    /**
+     * <summary>
+     *  Wait for the answer for the call before returning.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool WaitUntilAnswered {
@@ -2000,9 +2046,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "whatsapp_phone_number_id" field.</summary>
     public const int WhatsappPhoneNumberIdFieldNumber = 1;
     private string whatsappPhoneNumberId_ = "";
-    /// <summary>
-    /// Required - The phone number id of the business that is conencting the call
-    /// </summary>
+    /**
+     * <summary>
+     *  Required - The phone number id of the business that is conencting the call
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string WhatsappPhoneNumberId {
@@ -2015,9 +2063,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "whatsapp_api_key" field.</summary>
     public const int WhatsappApiKeyFieldNumber = 2;
     private string whatsappApiKey_ = "";
-    /// <summary>
-    /// Required - The API key of the business that is connecting the call
-    /// </summary>
+    /**
+     * <summary>
+     *  Required - The API key of the business that is connecting the call
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string WhatsappApiKey {
@@ -2030,9 +2080,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "whatsapp_cloud_api_version" field.</summary>
     public const int WhatsappCloudApiVersionFieldNumber = 13;
     private string whatsappCloudApiVersion_ = "";
-    /// <summary>
-    /// Required - WhatsApp Cloud API version, eg: 23.0, 24.0, etc.
-    /// </summary>
+    /**
+     * <summary>
+     *  Required - WhatsApp Cloud API version, eg: 23.0, 24.0, etc.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string WhatsappCloudApiVersion {
@@ -2045,9 +2097,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "whatsapp_call_id" field.</summary>
     public const int WhatsappCallIdFieldNumber = 3;
     private string whatsappCallId_ = "";
-    /// <summary>
-    /// Required - Call ID sent by Meta
-    /// </summary>
+    /**
+     * <summary>
+     *  Required - Call ID sent by Meta
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string WhatsappCallId {
@@ -2060,9 +2114,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "whatsapp_biz_opaque_callback_data" field.</summary>
     public const int WhatsappBizOpaqueCallbackDataFieldNumber = 4;
     private string whatsappBizOpaqueCallbackData_ = "";
-    /// <summary>
-    /// Optional - An arbitrary string you can pass in that is useful for tracking and logging purposes.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional - An arbitrary string you can pass in that is useful for tracking and logging purposes.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string WhatsappBizOpaqueCallbackData {
@@ -2075,10 +2131,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "sdp" field.</summary>
     public const int SdpFieldNumber = 5;
     private global::Livekit.Server.Sdk.Dotnet.SessionDescription sdp_;
-    /// <summary>
-    /// Required - The call accept webhook comes with SDP from Meta
-    /// It is the for a user initiated call
-    /// </summary>
+    /**
+     * <summary>
+     *  Required - The call accept webhook comes with SDP from Meta
+     *  It is the for a user initiated call
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.SessionDescription Sdp {
@@ -2091,9 +2149,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_name" field.</summary>
     public const int RoomNameFieldNumber = 6;
     private string roomName_ = "";
-    /// <summary>
-    /// Optional - What LiveKit room should this participant be connected too
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional - What LiveKit room should this participant be connected too
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string RoomName {
@@ -2108,9 +2168,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pb::FieldCodec<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch> _repeated_agents_codec
         = pb::FieldCodec.ForMessage(58, global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch.Parser);
     private readonly pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch> agents_ = new pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch>();
-    /// <summary>
-    /// Optional - Agents to dispatch the call to
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional - Agents to dispatch the call to
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Livekit.Server.Sdk.Dotnet.RoomAgentDispatch> Agents {
@@ -2120,10 +2182,12 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_identity" field.</summary>
     public const int ParticipantIdentityFieldNumber = 8;
     private string participantIdentity_ = "";
-    /// <summary>
-    /// Optional - Identity of the participant in LiveKit room
-    /// This is used for logging purposes, so it is advised to not put PII in this field.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional - Identity of the participant in LiveKit room
+     *  This is used for logging purposes, so it is advised to not put PII in this field.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantIdentity {
@@ -2136,9 +2200,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_name" field.</summary>
     public const int ParticipantNameFieldNumber = 9;
     private string participantName_ = "";
-    /// <summary>
-    /// Optional - Name of the participant in LiveKit room
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional - Name of the participant in LiveKit room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantName {
@@ -2151,9 +2217,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_metadata" field.</summary>
     public const int ParticipantMetadataFieldNumber = 10;
     private string participantMetadata_ = "";
-    /// <summary>
-    /// Optional - User-defined metadata. Will be attached to a created Participant in the room.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional - User-defined metadata. Will be attached to a created Participant in the room.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantMetadata {
@@ -2168,9 +2236,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     private static readonly pbc::MapField<string, string>.Codec _map_participantAttributes_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 90);
     private readonly pbc::MapField<string, string> participantAttributes_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Optional - User-defined attributes. Will be attached to a created Participant in the room.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional - User-defined attributes. Will be attached to a created Participant in the room.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> ParticipantAttributes {
@@ -2180,9 +2250,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "destination_country" field.</summary>
     public const int DestinationCountryFieldNumber = 12;
     private string destinationCountry_ = "";
-    /// <summary>
-    /// Optional - Country where the call terminates as ISO 3166-1 alpha-2 (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). This will be used by the livekit infrastructure to route calls.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional - Country where the call terminates as ISO 3166-1 alpha-2 (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). This will be used by the livekit infrastructure to route calls.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string DestinationCountry {
@@ -2195,9 +2267,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "ringing_timeout" field.</summary>
     public const int RingingTimeoutFieldNumber = 14;
     private global::Google.Protobuf.WellKnownTypes.Duration ringingTimeout_;
-    /// <summary>
-    /// Max time for the callee to answer the call.
-    /// </summary>
+    /**
+     * <summary>
+     *  Max time for the callee to answer the call.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Google.Protobuf.WellKnownTypes.Duration RingingTimeout {
@@ -2210,9 +2284,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "wait_until_answered" field.</summary>
     public const int WaitUntilAnsweredFieldNumber = 15;
     private bool waitUntilAnswered_;
-    /// <summary>
-    /// Wait for the answer for the call before returning.
-    /// </summary>
+    /**
+     * <summary>
+     *  Wait for the answer for the call before returning.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool WaitUntilAnswered {
@@ -2745,9 +2821,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "room_name" field.</summary>
     public const int RoomNameFieldNumber = 1;
     private string roomName_ = "";
-    /// <summary>
-    /// The name of the LiveKit room that the call is connected to
-    /// </summary>
+    /**
+     * <summary>
+     *  The name of the LiveKit room that the call is connected to
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string RoomName {
@@ -2947,9 +3025,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "whatsapp_call_id" field.</summary>
     public const int WhatsappCallIdFieldNumber = 1;
     private string whatsappCallId_ = "";
-    /// <summary>
-    /// list of call ids that are currently active
-    /// </summary>
+    /**
+     * <summary>
+     *  list of call ids that are currently active
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string WhatsappCallId {
@@ -2962,9 +3042,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "direction" field.</summary>
     public const int DirectionFieldNumber = 2;
     private global::Livekit.Server.Sdk.Dotnet.WhatsAppCallDirection direction_ = global::Livekit.Server.Sdk.Dotnet.WhatsAppCallDirection.Inbound;
-    /// <summary>
-    /// Direction of the call
-    /// </summary>
+    /**
+     * <summary>
+     *  Direction of the call
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.WhatsAppCallDirection Direction {
