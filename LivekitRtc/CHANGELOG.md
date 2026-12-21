@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- Update rust-sdks to [livekit-ffi/v0.20.0](https://github.com/livekit/rust-sdks/releases/tag/livekit-ffi%2Fv0.20.0) [PR #251](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/251)
+- New `RoomOptions.FlexFec` option to turn off FlexFEC negotiation for a room. With `false`,
+  FlexFEC is negotiated in neither direction: published video sends no repair packets whatever
+  `TrackPublishOptions.Fec` says, and subscribed video requests none. Unset keeps it negotiated.
+  See [Connection Options](https://github.com/pabloFuente/livekit-server-sdk-dotnet/blob/main/LivekitRtc/README.md#connection-options). [PR #251](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/251)
+- Changed with livekit-ffi v0.20.0:
+  - Video tracks published with `Simulcast = false` and no `TrackPublishOptions.Fec` now send
+    adaptive FlexFEC protection, which adds repair packets as the observed packet loss grows.
+    Before, unset meant disabled. To keep the previous behavior, set `Fec = new
+    FecProtectionOptions { Mode = Proto.FecProtectionMode.FecModeDisabled }` on the track, or
+    `RoomOptions.FlexFec = false` on the room. [PR #251](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/251)
+  - Every subscribed video track now asks the server for adaptive FlexFEC repair packets (none
+    with `RoomOptions.AdaptiveStream` enabled). The server only sends them when its downstream
+    FlexFEC is enabled. `RoomOptions.FlexFec = false` turns this off. [PR #251](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/251)
+  - Frames pushed with `LocalDataTrack.TryPush` on different data tracks at the same moment no
+    longer evict each other from the participant's shared send queue, which silently dropped
+    most of them (up to about half the frames of each track). [PR #251](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/251)
 - Update rust-sdks to [livekit-ffi/v0.19.0](https://github.com/livekit/rust-sdks/releases/tag/livekit-ffi%2Fv0.19.0) [PR #240](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/240)
 - Changed with livekit-ffi v0.19.0 (no public API change):
   - Data track dynacast: with `RoomOptions.Dynacast` enabled, once the server reports that no
@@ -23,15 +40,16 @@
   `Proto.FecProtectionMode` and a `Level` of type `Proto.FecProtectionLevel`) to protect a
   published video track against packet loss with FlexFEC repair packets: fixed, minimum or
   adaptive protection, at a low, medium or high level (about 15%, 25% or 35% overhead), as the
-  `fec` field of the Python SDK's `TrackPublishOptions`. Unset keeps FEC disabled. Simulcast
-  tracks do not negotiate FlexFEC, so a protected track needs `TrackPublishOptions.Simulcast =
-  false`. See [Publishing Video](https://github.com/pabloFuente/livekit-server-sdk-dotnet/blob/main/LivekitRtc/README.md#publishing-video). [PR #224](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/224)
+  `fec` field of the Python SDK's `TrackPublishOptions`. Unset uses adaptive protection since
+  livekit-ffi v0.20.0 (see above). Simulcast tracks do not negotiate FlexFEC, so a protected
+  track needs `TrackPublishOptions.Simulcast = false`. See [Publishing Video](https://github.com/pabloFuente/livekit-server-sdk-dotnet/blob/main/LivekitRtc/README.md#publishing-video). [PR #224](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/224)
 - Changed with livekit-ffi v0.18.0 (no public API change):
   - Every video track published with `Simulcast = false` now negotiates FlexFEC (`flexfec-03`)
-    with the server, and every subscription accepts FlexFEC repair streams. No repair packets are
-    sent unless `TrackPublishOptions.Fec` asks for them. A simulcast track published with a `Fec`
-    mode other than disabled logs the native warning `FEC protection ... has no effect on a
-    simulcast track; publish with simulcast disabled to send FlexFEC`. [PR #224](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/224)
+    with the server, and every subscription accepts FlexFEC repair streams. Which repair packets
+    are sent depends on `TrackPublishOptions.Fec` (adaptive by default since livekit-ffi v0.20.0).
+    A simulcast track published with a `Fec` mode other than disabled logs the native warning
+    `FEC protection ... has no effect on a simulcast track; publish with simulcast disabled to
+    send FlexFEC`. [PR #224](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/224)
 
 ## 0.1.9
 

@@ -1724,9 +1724,10 @@ namespace LiveKit.Rtc
         /// <summary>
         /// Proactive FlexFEC (forward error correction) protection for a video track: the sender
         /// adds repair packets that let subscribers recover lost packets without waiting for a
-        /// retransmission, at the cost of extra bandwidth. When null, the SDK default (disabled)
-        /// is used. Ignored for audio tracks and for simulcast video tracks, which do not
-        /// negotiate FlexFEC: set <see cref="Simulcast"/> to false to use it.
+        /// retransmission, at the cost of extra bandwidth. When null, the SDK default (adaptive,
+        /// which follows the observed packet loss) is used. Ignored for audio tracks, for
+        /// simulcast video tracks, which do not negotiate FlexFEC (set <see cref="Simulcast"/> to
+        /// false to use it), and when <see cref="RoomOptions.FlexFec"/> is false.
         /// </summary>
         public FecProtectionOptions? Fec { get; set; }
 
@@ -1835,7 +1836,9 @@ namespace LiveKit.Rtc
         /// <summary>
         /// How the protection is controlled: disabled, adaptive (follows the observed packet
         /// loss), fixed (constant at <see cref="Level"/>) or minimum (never below
-        /// <see cref="Level"/>, higher under heavier loss). Defaults to disabled.
+        /// <see cref="Level"/>, higher under heavier loss). Defaults to disabled, so an
+        /// <see cref="FecProtectionOptions"/> left as constructed turns the protection off; leave
+        /// <see cref="TrackPublishOptions.Fec"/> null to keep the SDK default, adaptive.
         /// </summary>
         public Proto.FecProtectionMode Mode { get; set; } = Proto.FecProtectionMode.FecModeDisabled;
 

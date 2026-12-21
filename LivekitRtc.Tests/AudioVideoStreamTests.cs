@@ -247,8 +247,12 @@ namespace LiveKit.Rtc.Tests
             _output.WriteLine($"[{DateTime.Now:HH:mm:ss.fff}] Test completed successfully!");
         }
 
-        [Fact]
-        public async Task VideoStream_ReceivesFrames_FromTrackPublishedWithFec()
+        // Null keeps FlexFEC negotiated (the native default); false turns it off for the room,
+        // which must ignore the track's protection and still deliver media
+        [Theory]
+        [InlineData(null)]
+        [InlineData(false)]
+        public async Task VideoStream_ReceivesFrames_FromTrackPublishedWithFec(bool? flexFec)
         {
             using var publisherRoom = new Room();
             using var subscriberRoom = new Room();
@@ -264,14 +268,17 @@ namespace LiveKit.Rtc.Tests
                     subscribedTcs.TrySetResult(remoteVideo);
             };
 
-            const string roomName = "test-room-video-fec";
+            var roomName = $"test-room-video-fec-{flexFec?.ToString() ?? "default"}";
+            var options = new RoomOptions { FlexFec = flexFec };
             await subscriberRoom.ConnectAsync(
                 _fixture.LiveKitUrl,
-                _fixture.CreateToken("video-subscriber-fec", roomName)
+                _fixture.CreateToken("video-subscriber-fec", roomName),
+                options
             );
             await publisherRoom.ConnectAsync(
                 _fixture.LiveKitUrl,
-                _fixture.CreateToken("video-publisher-fec", roomName)
+                _fixture.CreateToken("video-publisher-fec", roomName),
+                options
             );
             // FlexFEC is only negotiated for single-layer senders
             await publisherRoom.LocalParticipant!.PublishTrackAsync(

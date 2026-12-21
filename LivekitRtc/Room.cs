@@ -70,6 +70,17 @@ namespace LiveKit.Rtc
         /// </summary>
         public DataStreamOptions? DataStream { get; set; }
 
+        /// <summary>
+        /// Whether to negotiate FlexFEC (forward error correction) for video with the server. When
+        /// enabled, video tracks published without simulcast send the protection of
+        /// <see cref="TrackPublishOptions.Fec"/> (adaptive when unset) and subscribed video tracks
+        /// request adaptive repair packets from the server (with <see cref="AdaptiveStream"/>, they
+        /// request none, so the video layer the server picks is unchanged). When false, FlexFEC
+        /// is negotiated in neither direction and <see cref="TrackPublishOptions.Fec"/> has no
+        /// effect. Null, the default, keeps the default of the native SDK: enabled.
+        /// </summary>
+        public bool? FlexFec { get; set; }
+
         internal Proto.RoomOptions ToProto()
         {
             var proto = new Proto.RoomOptions
@@ -112,6 +123,11 @@ namespace LiveKit.Rtc
             if (DataStream != null)
             {
                 proto.DataStream = DataStream.ToProto();
+            }
+
+            if (FlexFec.HasValue)
+            {
+                proto.FlexFec = FlexFec.Value;
             }
 
             return proto;

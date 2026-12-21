@@ -110,6 +110,7 @@ var options = new RoomOptions
     ConnectTimeout = TimeSpan.FromSeconds(10), // each signal connection attempt (default 5 s)
     SinglePeerConnection = false,               // one peer connection for publishing and one for subscribing
     DataStream = new DataStreamOptions { MaxPayloadByteLength = 10 * 1024 * 1024 }, // incoming stream size limit
+    FlexFec = false,                            // do not negotiate FlexFEC for video (default: negotiated)
 };
 await room.ConnectAsync(url, token, options);
 ```
@@ -161,7 +162,7 @@ await room.LocalParticipant!.PublishTrackAsync(videoTrack, new TrackPublishOptio
 videoSource.CaptureFrame(videoFrame, metadata: new Proto.FrameMetadata { FrameId = 1, UserTimestamp = captureTimeUs });
 ```
 
-To protect a video track against packet loss with FlexFEC (forward error correction), set `Fec` when publishing. The sender adds repair packets that let the receiver recover lost packets without waiting for a retransmission, at the cost of extra bandwidth: `FecModeFixed` sends a constant amount set by the level (low, medium or high: about 15%, 25% or 35% overhead), `FecModeMinimum` follows the observed loss but never drops below the level, and `FecModeAdaptive` follows the observed loss and ignores the level. Unset, FEC is disabled. Simulcast tracks do not negotiate FlexFEC, so publish protected tracks with `Simulcast = false`:
+To protect a video track against packet loss with FlexFEC (forward error correction), set `Fec` when publishing. The sender adds repair packets that let the receiver recover lost packets without waiting for a retransmission, at the cost of extra bandwidth: `FecModeFixed` sends a constant amount set by the level (low, medium or high: about 15%, 25% or 35% overhead), `FecModeMinimum` follows the observed loss but never drops below the level, and `FecModeAdaptive` follows the observed loss and ignores the level. Unset, a video track published with `Simulcast = false` uses adaptive protection; set `Mode = Proto.FecProtectionMode.FecModeDisabled` to send no repair packets. Simulcast tracks do not negotiate FlexFEC, so publish protected tracks with `Simulcast = false`. Rooms negotiate FlexFEC unless `RoomOptions.FlexFec` is `false`, which also turns off the adaptive repair packets that subscribed video tracks request, and makes `Fec` ineffective:
 
 ```csharp
 await room.LocalParticipant!.PublishTrackAsync(videoTrack, new TrackPublishOptions
