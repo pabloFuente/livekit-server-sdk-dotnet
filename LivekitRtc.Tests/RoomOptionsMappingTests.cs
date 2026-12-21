@@ -24,6 +24,7 @@ public class RoomOptionsMappingTests
         Assert.False(proto.HasSinglePeerConnection);
         Assert.Null(proto.DataStream);
         Assert.Null(proto.Encryption);
+        Assert.False(proto.HasFlexFec);
         Assert.True(proto.AutoSubscribe);
         Assert.False(proto.Dynacast);
         Assert.False(proto.AdaptiveStream);
@@ -74,6 +75,17 @@ public class RoomOptionsMappingTests
         Assert.Equal(2500ul, proto.ConnectTimeoutMs);
         Assert.False(proto.SinglePeerConnection);
         Assert.Equal(1_000_000ul, proto.DataStream.MaxPayloadByteLength);
+        Assert.True(proto.HasFlexFec);
+        Assert.False(proto.FlexFec);
+    }
+
+    [Fact]
+    public void ToProto_MapsFlexFecEnabled()
+    {
+        var proto = new RoomOptions { FlexFec = true }.ToProto();
+
+        Assert.True(proto.HasFlexFec);
+        Assert.True(proto.FlexFec);
     }
 
     [Fact]
@@ -209,5 +221,6 @@ public class RoomOptionsMappingTests
             ConnectTimeout = TimeSpan.FromMilliseconds(2500),
             SinglePeerConnection = false,
             DataStream = new DataStreamOptions { MaxPayloadByteLength = 1_000_000 },
+            FlexFec = false,
         };
 }
