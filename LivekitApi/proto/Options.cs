@@ -53,24 +53,30 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   #region Enums
   public enum Sensitivity {
-    /// <summary>
-    /// Unannotated default — safe to log.
-    /// Identifiers, IDs, timestamps, enums, status fields.
-    /// </summary>
+    /**
+     * <summary>
+     *  Unannotated default — safe to log.
+     *  Identifiers, IDs, timestamps, enums, status fields.
+     * </summary>
+     */
     [pbr::OriginalName("SENSITIVITY_UNSPECIFIED")] Unspecified = 0,
-    /// <summary>
-    /// User-identifying or user-controlled data: display names, phone numbers,
-    /// metadata, attributes, custom headers, auth usernames, semi-public account
-    /// identifiers (AWS role ARNs, Azure account names).
-    /// Recorded under a sensitivity tag by a sink that can tag; redacted by one
-    /// that cannot.
-    /// </summary>
+    /**
+     * <summary>
+     *  User-identifying or user-controlled data: display names, phone numbers,
+     *  metadata, attributes, custom headers, auth usernames, semi-public account
+     *  identifiers (AWS role ARNs, Azure account names).
+     *  Recorded under a sensitivity tag by a sink that can tag; redacted by one
+     *  that cannot.
+     * </summary>
+     */
     [pbr::OriginalName("SENSITIVITY_PII")] Pii = 1,
-    /// <summary>
-    /// Credentials and authentication material: passwords, access keys, session
-    /// tokens, signing keys, API keys, ICE credentials.
-    /// ALWAYS redacted: no sink may record it.
-    /// </summary>
+    /**
+     * <summary>
+     *  Credentials and authentication material: passwords, access keys, session
+     *  tokens, signing keys, API keys, ICE credentials.
+     *  ALWAYS redacted: no sink may record it.
+     * </summary>
+     */
     [pbr::OriginalName("SENSITIVITY_SECRET")] Secret = 2,
   }
 

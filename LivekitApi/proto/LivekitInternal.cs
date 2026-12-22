@@ -708,9 +708,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "started_at" field.</summary>
     public const int StartedAtFieldNumber = 1;
     private long startedAt_;
-    /// <summary>
-    /// when server was started
-    /// </summary>
+    /**
+     * <summary>
+     *  when server was started
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long StartedAt {
@@ -723,9 +725,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "updated_at" field.</summary>
     public const int UpdatedAtFieldNumber = 2;
     private long updatedAt_;
-    /// <summary>
-    /// when server last reported its status
-    /// </summary>
+    /**
+     * <summary>
+     *  when server last reported its status
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long UpdatedAt {
@@ -738,9 +742,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "num_rooms" field.</summary>
     public const int NumRoomsFieldNumber = 3;
     private int numRooms_;
-    /// <summary>
-    /// room
-    /// </summary>
+    /**
+     * <summary>
+     *  room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int NumRooms {
@@ -913,9 +919,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "bytes_in" field.</summary>
     public const int BytesInFieldNumber = 7;
     private ulong bytesIn_;
-    /// <summary>
-    /// packet
-    /// </summary>
+    /**
+     * <summary>
+     *  packet
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong BytesIn {
@@ -1040,9 +1048,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "num_cpus" field.</summary>
     public const int NumCpusFieldNumber = 17;
     private uint numCpus_;
-    /// <summary>
-    /// system
-    /// </summary>
+    /**
+     * <summary>
+     *  system
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint NumCpus {
@@ -1203,9 +1213,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "retransmit_bytes_out" field.</summary>
     public const int RetransmitBytesOutFieldNumber = 22;
     private ulong retransmitBytesOut_;
-    /// <summary>
-    /// retransmissions
-    /// </summary>
+    /**
+     * <summary>
+     *  retransmissions
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong RetransmitBytesOut {
@@ -1256,9 +1268,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_signal_connected" field.</summary>
     public const int ParticipantSignalConnectedFieldNumber = 26;
     private ulong participantSignalConnected_;
-    /// <summary>
-    /// participant joins
-    /// </summary>
+    /**
+     * <summary>
+     *  participant joins
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong ParticipantSignalConnected {
@@ -1384,9 +1398,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "forward_latency" field.</summary>
     public const int ForwardLatencyFieldNumber = 48;
     private uint forwardLatency_;
-    /// <summary>
-    /// forward metrics
-    /// </summary>
+    /**
+     * <summary>
+     *  forward metrics
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ForwardLatency {
@@ -1412,9 +1428,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "forward_processing_per_write" field.</summary>
     public const int ForwardProcessingPerWriteFieldNumber = 57;
     private uint forwardProcessingPerWrite_;
-    /// <summary>
-    /// mean forwarding work per write to a subscriber, in ns: (end of fan-out - dequeue) / writes
-    /// </summary>
+    /**
+     * <summary>
+     *  mean forwarding work per write to a subscriber, in ns: (end of fan-out - dequeue) / writes
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ForwardProcessingPerWrite {
@@ -2910,9 +2928,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// rates of different node stats (per second)
-  /// </summary>
+  /**
+   * <summary>
+   *  rates of different node stats (per second)
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class NodeStatsRate : pb::IMessage<NodeStatsRate>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3289,9 +3309,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "cpu_load" field.</summary>
     public const int CpuLoadFieldNumber = 20;
     private float cpuLoad_;
-    /// <summary>
-    /// time weighted averages across stats windows forming part of a rate measurement interval
-    /// </summary>
+    /**
+     * <summary>
+     *  time weighted averages across stats windows forming part of a rate measurement interval
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float CpuLoad {
@@ -4260,9 +4282,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "reconnect" field.</summary>
     public const int ReconnectFieldNumber = 4;
     private bool reconnect_;
-    /// <summary>
-    /// if a client is reconnecting (i.e. resume instead of restart)
-    /// </summary>
+    /**
+     * <summary>
+     *  if a client is reconnecting (i.e. resume instead of restart)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Reconnect {
@@ -4364,9 +4388,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "grants_json" field.</summary>
     public const int GrantsJsonFieldNumber = 14;
     private string grantsJson_ = "";
-    /// <summary>
-    /// A user's ClaimGrants serialized in JSON
-    /// </summary>
+    /**
+     * <summary>
+     *  A user's ClaimGrants serialized in JSON
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string GrantsJson {
@@ -4391,9 +4417,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "participant_id" field.</summary>
     public const int ParticipantIdFieldNumber = 16;
     private string participantId_ = "";
-    /// <summary>
-    ///if reconnect, client will set current sid
-    /// </summary>
+    /**
+     * <summary>
+     * if reconnect, client will set current sid
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantId {
@@ -4528,9 +4556,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "api_key" field.</summary>
     public const int ApiKeyFieldNumber = 27;
     private string apiKey_ = "";
-    /// <summary>
-    /// API key that issued the join token, for correlating sessions with the key
-    /// </summary>
+    /**
+     * <summary>
+     *  API key that issued the join token, for correlating sessions with the key
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ApiKey {
@@ -4543,9 +4573,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "candidate_protocol" field.</summary>
     public const int CandidateProtocolFieldNumber = 28;
     private global::Livekit.Server.Sdk.Dotnet.CandidateProtocol candidateProtocol_ = global::Livekit.Server.Sdk.Dotnet.CandidateProtocol.Udp;
-    /// <summary>
-    /// client preferred ICE candidate protocol, UDP means no preference
-    /// </summary>
+    /**
+     * <summary>
+     *  client preferred ICE candidate protocol, UDP means no preference
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Livekit.Server.Sdk.Dotnet.CandidateProtocol CandidateProtocol {
@@ -4558,9 +4590,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "last_pong_timestamp" field.</summary>
     public const int LastPongTimestampFieldNumber = 29;
     private long lastPongTimestamp_;
-    /// <summary>
-    /// `timestamp` of the last Pong the client processed before a resume, 0 if not known
-    /// </summary>
+    /**
+     * <summary>
+     *  `timestamp` of the last Pong the client processed before a resume, 0 if not known
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long LastPongTimestamp {
@@ -5313,9 +5347,11 @@ namespace Livekit.Server.Sdk.Dotnet {
 
   }
 
-  /// <summary>
-  /// room info that should not be returned to clients
-  /// </summary>
+  /**
+   * <summary>
+   *  room info that should not be returned to clients
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class RoomInternal : pb::IMessage<RoomInternal>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE

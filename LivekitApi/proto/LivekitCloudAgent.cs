@@ -9452,9 +9452,11 @@ namespace Livekit.Server.Sdk.Dotnet {
     /// <summary>Field number for the "deployment" field.</summary>
     public const int DeploymentFieldNumber = 3;
     private string deployment_ = "";
-    /// <summary>
-    /// optional
-    /// </summary>
+    /**
+     * <summary>
+     *  optional
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Deployment {
@@ -11445,9 +11447,11 @@ namespace Livekit.Server.Sdk.Dotnet {
         /// <summary>Field number for the "endpoint" field.</summary>
         public const int EndpointFieldNumber = 1;
         private string endpoint_ = "";
-        /// <summary>
-        /// Use the generic "endpoint" instead
-        /// </summary>
+        /**
+         * <summary>
+         *  Use the generic "endpoint" instead
+         * </summary>
+         */
         [global::System.ObsoleteAttribute]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
