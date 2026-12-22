@@ -59,14 +59,28 @@
     <PackageReference Include="Microsoft.Bcl.Cryptography" />
     <None Include="README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
+  <!-- Only the section of this version: nuget.org rejects a package whose release notes have more than
+       35000 characters, which the whole changelog would exceed -->
   <Target
     Name="InjectPackageReleaseNotesFromFile"
     BeforeTargets="GenerateNuspec"
     Condition="Exists('CHANGELOG.md')"
   >
     <PropertyGroup>
-      <PackageReleaseNotes>
-        $([System.IO.File]::ReadAllText("$(MSBuildProjectDirectory)/CHANGELOG.md"))</PackageReleaseNotes>
+      <_Changelog>$([System.IO.File]::ReadAllText("$(MSBuildProjectDirectory)/CHANGELOG.md"))</_Changelog>
+      <_VersionPattern>$([System.Text.RegularExpressions.Regex]::Escape('$(Version)'))</_VersionPattern>
+      <_VersionNotes>$([System.Text.RegularExpressions.Regex]::Match($(_Changelog), '(?ms)^## $(_VersionPattern)\r?\n.*?(?=^## |\z)').Value.Trim())</_VersionNotes>
+      <PackageReleaseNotes>$(_VersionNotes)
+
+Full changelog: $(PackageProjectUrl)/blob/main/LivekitApi/CHANGELOG.md</PackageReleaseNotes>
     </PropertyGroup>
+    <Error
+      Condition="'$(_VersionNotes.Length)' == '0'"
+      Text="CHANGELOG.md has no '## $(Version)' section to use as the package release notes"
+    />
+    <Error
+      Condition="$(PackageReleaseNotes.Length) &gt; 35000"
+      Text="The package release notes have $(PackageReleaseNotes.Length) characters and nuget.org accepts 35000 at most"
+    />
   </Target>
 </Project>
