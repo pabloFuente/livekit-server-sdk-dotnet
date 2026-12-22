@@ -17,4 +17,4 @@ FROM redis:8.12.1 AS redis
 FROM nginx:1.31.10-alpine AS nginx
 # The browser version tag (its grid is 4.54.0): Selenium.WebDriver in Directory.Packages.props
 # talks to that grid
-FROM selenium/standalone-chrome:158.0 AS chrome
+FROM selenium/standalone-chrome:159.0 AS chrome
