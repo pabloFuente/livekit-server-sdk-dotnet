@@ -1,6 +1,10 @@
 # Changelog (Release Notes)
 
-## Unreleased
+## 1.0.0
+
+This is version 1.0.0 because the library is now considered stable and battle-tested. The new major
+version brings no breaking changes to the public API of 0.1.9, only the additions and behavior
+changes listed below.
 
 - Update rust-sdks to [livekit-ffi/v0.20.0](https://github.com/livekit/rust-sdks/releases/tag/livekit-ffi%2Fv0.20.0) [PR #251](https://github.com/pabloFuente/livekit-server-sdk-dotnet/pull/251)
 - New `RoomOptions.FlexFec` option to turn off FlexFEC negotiation for a room. With `false`,
