@@ -563,7 +563,9 @@ two commits. As with `sync-protocol.yml`, a version whose branch exists is skipp
   `# Changelog (Release Notes)`, newest first. It is embedded into the NuGet package as the release
   notes, so entries are user-facing: what changed for someone using the package, naming the public
   members involved in backticks, with links to README sections, PRs or issues. Internal refactors
-  and test-only changes do not get entries.
+  and test-only changes do not get entries. nuget.org rejects release notes over 35000 characters,
+  so `LivekitRtc` embeds only the section of its `<Version>`, and packing it fails when that section
+  is missing or too long. `LivekitApi` still embeds its whole changelog.
 - Bug-fix bullets state the user-visible symptom first (crash, dropped event, the exact log
   line), then the cause and the fix. The RTC changelog has examples.
 - Unreleased work goes under a `## Unreleased` heading at the top. Add a bullet in the same
