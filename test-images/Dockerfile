@@ -8,7 +8,7 @@
 # release that breaks a test fails only that pull request. The API tests run
 # livekit/livekit-server:master instead, a branch, because they follow features that
 # livekit/protocol releases before a server release ships them (ServiceClientFixture.cs).
-FROM livekit/livekit-server:v1.14.0 AS livekit-server
+FROM livekit/livekit-server:v1.14.1 AS livekit-server
 FROM livekit/egress:v1.15.0 AS egress
 FROM livekit/ingress:v1.6.0 AS ingress
 FROM livekit/sip:v1.29.0 AS sip
