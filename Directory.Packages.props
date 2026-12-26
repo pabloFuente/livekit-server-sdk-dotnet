@@ -10,7 +10,7 @@
   <ItemGroup>
     <!-- Libraries -->
     <PackageVersion Include="DotNet.ReproducibleBuilds" Version="2.0.5" />
-    <PackageVersion Include="Google.Protobuf" Version="3.37.0" />
+    <PackageVersion Include="Google.Protobuf" Version="3.37.1" />
     <!-- Transitive through System.IdentityModel.Tokens.Jwt; see LivekitApi.csproj -->
     <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
