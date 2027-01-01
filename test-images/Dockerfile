@@ -9,9 +9,9 @@
 # livekit/livekit-server:master instead, a branch, because they follow features that
 # livekit/protocol releases before a server release ships them (ServiceClientFixture.cs).
 FROM livekit/livekit-server:v1.14.1 AS livekit-server
-FROM livekit/egress:v1.15.0 AS egress
-FROM livekit/ingress:v1.6.0 AS ingress
-FROM livekit/sip:v1.29.0 AS sip
+FROM livekit/egress:v1.16.0 AS egress
+FROM livekit/ingress:v1.7.0 AS ingress
+FROM livekit/sip:v1.30.0 AS sip
 FROM livekit/livekit-cli:v3.0.2 AS livekit-cli
 FROM redis:8.12.1 AS redis
 FROM nginx:1.31.11-alpine AS nginx
